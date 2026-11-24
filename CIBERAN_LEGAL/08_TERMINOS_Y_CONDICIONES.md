@@ -51,7 +51,7 @@ Debes cumplir las [Normas de moderación y uso aceptable]. En particular, **no p
 
 ### 9. Cómo funciona una colaboración en la plataforma
 Estas son las **reglas de funcionamiento de CIBERAN**; el contenido del acuerdo lo pactan las partes.
-1. **Propuestas y contraofertas.** Cualquiera de las partes puede proponer; la otra puede aceptar, rechazar o contraproponer. Las solicitudes **caducan** `[POR COMPLETAR: plazo de caducidad real]` si no se responden.
+1. **Propuestas y contraofertas.** Cualquiera de las partes puede proponer; la otra puede aceptar, rechazar o contraproponer. Las solicitudes **caducan a los 7 días de crearse** `[valor fijado hoy por el sistema al crear la solicitud; no verificado si las contraofertas lo renuevan]` si no se responden.
 2. **Aceptación.** Al **aceptar**, las condiciones pactadas **quedan fijadas** y no se pueden modificar unilateralmente; cualquier cambio exige un nuevo acuerdo.
 3. **Entregables y publicaciones.** El creador gestiona sus entregas; las enviadas a revisión son visibles para la otra parte. El partner puede **aprobar o pedir cambios** (con comentario). Si el contenido cambia de forma sustancial tras una aprobación, **vuelve a producción** y requiere nueva aprobación.
 4. **Cancelación de común acuerdo.** Una parte puede proponerla y la otra aceptarla o rechazarla.
@@ -64,7 +64,7 @@ Estas son las **reglas de funcionamiento de CIBERAN**; el contenido del acuerdo 
 2. CIBERAN puede **retirar o limitar la visibilidad** de un contenido, **suspender** o **cerrar** una cuenta cuando incumpla estos Términos o la ley, o a petición de una autoridad.
 3. Cuando adoptemos una de estas medidas, te enviaremos una **declaración de motivos** (qué decidimos, hechos que la justifican, si fue por una notificación o por iniciativa propia, el fundamento legal o contractual y **cómo recurrirla**), salvo que la ley lo impida o no tengamos tu contacto.
 4. Puedes **pedir la revisión** de la decisión en `[POR COMPLETAR: buzón de contacto]`.
-5. **El equipo solo accede a mensajes o archivos privados** cuando hay un reporte o un requerimiento legal, y **deja registro** del acceso.
+5. **El equipo solo accede a mensajes o archivos privados** cuando hay un reporte o un requerimiento legal, y **deja registro** del acceso. `[NO PUBLICAR esta mención hasta implantar el registro de lecturas de contenido; hoy no existe función de lectura de mensajes en el panel ni registro de ese tipo de acceso; auditoría 24-nov.]`
 
 ### 11. Responsabilidad
 1. **Responsabilidad de CIBERAN.** CIBERAN responde de los daños que cause por **dolo o negligencia propios** en la prestación de su servicio y de lo que la ley no permita excluir. **No excluimos ni limitamos** derechos irrenunciables de personas consumidoras.
@@ -90,7 +90,7 @@ Consulta la [Política de privacidad] y la [Política de cookies y almacenamient
 
 ### 17. Controversias
 1. **Con CIBERAN.** Escríbenos a `[POR COMPLETAR: buzón]`; tramitamos tu reclamación y te respondemos `[POR COMPLETAR: plazo]`.
-2. **Entre creador y partner.** CIBERAN **no es mediador ni árbitro** (§2 y §9.7). Antes de acudir a los tribunales, las partes deberán **intentar negociar de buena fe** y **dejar constancia** del intento, como exige la ley: ver el procedimiento y los requisitos de acreditación en las **Condiciones de colaboración (§ Controversias)**. La plataforma puede servir como **canal**, pero **su uso no sustituye** a esa negociación.
+2. **Entre creador y partner.** CIBERAN **no es mediador ni árbitro** (§2 y §9.7). Antes de acudir a los tribunales, las partes deberán **intentar negociar de buena fe** y **dejar constancia** del intento, como exige la ley: ver el procedimiento y los requisitos de acreditación en las **Condiciones de colaboración (§12 Controversias)**. La plataforma puede servir como **canal**, pero **su uso no sustituye** a esa negociación.
 3. **Consumidores.** Si eres consumidor frente a CIBERAN, conservas los derechos y fueros que la ley te reconoce.
 
 ### 18. Legislación aplicable y jurisdicción

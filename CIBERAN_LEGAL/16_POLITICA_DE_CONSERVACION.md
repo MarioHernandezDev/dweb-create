@@ -33,7 +33,7 @@ Conservamos tus datos **mientras tengas cuenta**. Si dejas de usar CIBERAN o la 
 | 16 | **Notificaciones de contenido ilícito y decisiones** (DSA) | Registro de moderación (Fase 6) | `[POR COMPLETAR: plazo — ASE]` | Borrado | **[ASE]** |
 | 17 | **Solicitudes de derechos y su respuesta** | Registro de derechos (doc. 18) | `[POR COMPLETAR: plazo — ASE]` | Borrado | **[ASE]** |
 | 18 | **Registro de brechas** | Registro interno | `[POR COMPLETAR: plazo — ASE]` | — | **[OLC]** documentar (RGPD art. 33.5 [A]) |
-| 19 | **Registros técnicos del servidor y de seguridad** | Netlify y Supabase | **Los de cada proveedor**; **no se guardan IP en la base de datos** | Los del proveedor | Verificar (**V07**) |
+| 19 | **Registros técnicos del servidor y de seguridad** | Netlify y Supabase | **Los de cada proveedor**; **las tablas de la aplicación no guardan IP**, pero **el servicio de autenticación (esquema `auth` de Supabase) guarda IP y agente de usuario en sus sesiones y registros de auditoría** (verificado en el esquema el 24-nov); su plazo lo fija el proveedor `[POR COMPLETAR: V07]` | Los del proveedor | Verificar (**V07**) |
 | 20 | **Errores** (Sentry, si se activa) | Sentry | **Objetivo: máximo 90 días** `[DEP: V09]` | Borrado | [REC] |
 | 21 | **Lista de espera** | Proveedor `[DEP: D20]` | Hasta el lanzamiento de su cohorte o **12 meses**; **baja inmediata** a petición | Borrado | [REC] |
 | 22 | **Consentimiento de cookies (landing)** | Navegador | **12 meses** | Se vuelve a pedir | Ya declarado en la landing |

@@ -1,5 +1,7 @@
 # CIBERAN — Fase 3: mapa de riesgos y matriz de cumplimiento
 
+> **NOTA DE VIGENCIA (auditoría final, 24-nov-2026):** este documento es **histórico**. Varias afirmaciones fueron **corregidas o superadas** por fases posteriores y por la auditoría cruzada final (`21_AUDITORIA_CRUZADA_FINAL.md`, §2 y §3). **En caso de contradicción prevalecen el documento 21, el documento 04 (decisiones) y los borradores de la Fase 5.**
+
 **Fecha:** 24-nov-2026 · **Versión:** 0.8 (incluye respuestas de los fundadores: §12; app no desplegada y separación de roles: §13–§15; efecto de las decisiones de la Fase 4: §17, con D17–D19 el 24-nov) · **Estado:** borrador interno de trabajo. **No es asesoramiento jurídico ni fiscal definitivo.**
 **Límites respetados:** no se ha modificado código, base de datos, RLS, funciones, triggers ni configuración; no se ha activado Stripe ni cobros; no se ha publicado ningún documento legal. Solo se han hecho lecturas (repositorio, esquema de la base, la web pública `ciberan.com`, registro público del dominio y fuentes oficiales).
 

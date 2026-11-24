@@ -1,5 +1,7 @@
 # CIBERAN — Fase 1: descubrimiento jurídico
 
+> **NOTA DE VIGENCIA (auditoría final, 24-nov-2026):** este documento es **histórico**. Varias afirmaciones fueron **corregidas o superadas** por fases posteriores y por la auditoría cruzada final (`21_AUDITORIA_CRUZADA_FINAL.md`, §2 y §3). **En caso de contradicción prevalecen el documento 21, el documento 04 (decisiones) y los borradores de la Fase 5.**
+
 **Fecha:** 24-nov-2026 · **Versión:** 0.1 (borrador interno) · **Alcance:** solo lectura del repositorio, de la documentación del proyecto y del esquema real de la base de datos (Supabase `qymqzddqrnsxjnwbqlgq`). No se ha modificado código ni datos. No se ha consultado legislación todavía (eso es la Fase 2).
 
 > Este documento no es asesoramiento jurídico. Separa tres niveles: **[V] verificado** en código/base de datos de hoy, **[D] declarado** en la documentación del proyecto o en conversaciones, **[?] no verificable** con lo que hay en el repositorio.

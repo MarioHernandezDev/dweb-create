@@ -38,7 +38,7 @@
    - **Decisión por prevención `[REC]`:** **confirmar siempre dentro de la plataforma** (28.1.b) **y enviar copia por correo**, sin aplicar la exclusión por acuerdo, porque la condición del creador **puede no ser verificable** (§1.3). **Esto es una elección preventiva, no una obligación en todos los casos.**
    - **Estado actual:** **esa confirmación y la información del art. 27 NO están implantadas hoy** (ver Anexo B). **No se afirma que CIBERAN las cumpla.** `[ASE: quién es «oferente» cuando la propuesta la hace una parte y la acepta la otra, y qué papel le corresponde a CIBERAN como prestador]`.
 5. **Evidencias**: lo que debe registrar la plataforma está en el **Anexo B** (**requisitos técnicos futuros**, no implantados).
-6. Las solicitudes **caducan** `[POR COMPLETAR: plazo real]` si no se responden.
+6. Las solicitudes **caducan a los 7 días de crearse** si no se responden `[valor fijado hoy por el sistema al crear la solicitud; no verificado si las contraofertas lo renuevan]`.
 
 ### 3. Objeto, entregables y revisiones
 1. **Objeto y alcance:** los de la propuesta aceptada (brief, entregables, plazos, revisiones incluidas).

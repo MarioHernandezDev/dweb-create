@@ -30,11 +30,11 @@ No puedes usar CIBERAN para publicar, enviar o gestionar:
 1. **Herramientas y medios:** `[POR COMPLETAR según lo implantado: hoy la moderación es **manual**; no se usan decisiones automatizadas. Si se introdujeran, se informará aquí (DSA art. 14.1).]`
 2. **Revisión humana:** las decisiones las toman **personas del equipo** (`[POR COMPLETAR: responsables; D04c]`).
 3. **Imparcialidad:** tratamos las notificaciones **en tiempo oportuno y de manera diligente, no arbitraria y objetiva** (DSA art. 16.6 [A]).
-4. **Acceso a mensajes y archivos privados:** **solo** cuando hay **un reporte de un usuario o un requerimiento legal**, **limitado a la conversación o archivo afectado**, y **con registro** de quién accede, cuándo y por qué. **No leemos mensajes de forma general.**
+4. **Acceso a mensajes y archivos privados:** **solo** cuando hay **un reporte de un usuario o un requerimiento legal**, **limitado a la conversación o archivo afectado**, y **con registro** de quién accede, cuándo y por qué. **No leemos mensajes de forma general.** `[NO PUBLICAR la mención al registro de accesos hasta implantarlo (ver auditoría 24-nov).]`
 
 ### 4. Cómo reportar
 #### 4.1 Si eres usuario
-- **Reporte de una persona:** desde la colaboración o el perfil, con el botón de **reportar** y el motivo (por ejemplo, incumplimiento, suplantación, fraude).
+- **Reporte de una persona:** **desde una colaboración**, con el botón de **reportar** y el motivo (por ejemplo, incumplimiento, suplantación, fraude). `[Hoy un reporte siempre va ligado a una colaboración; no existe reporte desde un perfil ni sin colaboración (verificado en la base de datos y el código, 24-nov); para terceros y perfiles hará falta el canal público de la §4.2 — requisito futuro.]`
 - **Terminación por incumplimiento:** abre automáticamente un reporte.
 
 #### 4.2 Si no eres usuario, o quieres notificar un contenido ilícito (para cualquier persona)

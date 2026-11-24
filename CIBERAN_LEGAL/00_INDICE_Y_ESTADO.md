@@ -16,6 +16,7 @@
 | `01_FASE2_INVESTIGACION_NORMATIVA.md` | Normas aplicables y verificación | 0.1 | Referencia |
 | `03_FASE3_MAPA_RIESGOS_CUMPLIMIENTO.md` | Riesgos, matriz, estructura, roles | **0.6** | Actualizado (§17, §17.1) |
 | `04_FASE4_DECISIONES.md` | Decisiones **D01–D19** y tareas | **0.6** | D17–D19 cerradas; referencias oficiales de LO 1/2025 y TRLPI incorporadas |
+| `21_AUDITORIA_CRUZADA_FINAL.md` | **Auditoría cruzada final**: contraste con código y base de datos, hallazgos F01–F20, correcciones y estado técnico de 36 medidas | **1.0** | Cierra la preparación interna (24-nov-2026) |
 
 ### 1.2 Borradores de la Fase 5 (todos **NO PUBLICABLES**)
 | N.º | Archivo | Público / interno | Estado | Dependencias que bloquean la publicación |
@@ -41,6 +42,17 @@
 | 19 Checklist de prelanzamiento / 20 Revisión jurídica pendiente | **Cubiertos** por §2 y §3 de este índice | — |
 | Acuerdo del art. 26 entre corresponsables; acuerdo de fundadores; cesión de PI; declaración de tenencia del dominio | **No redactados** | Requieren **abogado**; no son documentos públicos |
 | Contratos de encargo (DPA) | **No redactados** | Se **descargan y archivan** de cada proveedor (V07) |
+
+
+### 1.4 Expediente para abogado y gestor (entregables de la auditoría final)
+| Archivo | Qué es |
+|---|---|
+| `EXPEDIENTE_PROFESIONAL_CIBERAN_ABOGADO_GESTOR.pdf` | **Expediente en PDF** (21 páginas): resumen, situación, decisiones, auditoría, estado técnico, cuestiones priorizadas para abogado y gestor, hoja de ruta, riesgos y fuentes |
+| `EXPEDIENTE_COMPLEMENTARIO_CIBERAN.zip` | **Copias** del PDF, de este índice, de los documentos 00 a 04, 21 y de los nueve borradores; **los originales no se han movido ni sustituido** |
+| `_herramientas_pdf/` | Script y contenido para **regenerar el PDF** (`node CIBERAN_LEGAL/_herramientas_pdf/generar_expediente.mjs`); incluye las tipografías del propio proyecto; **no forma parte de la aplicación** |
+
+### 1.5 Registro de cambios de la auditoría final (24-nov-2026)
+Correcciones puntuales en 00, 01, 03 (nota de vigencia), 06, 08, 11, 15, 16 y 17 y nueva decisión pendiente **D23** en 04. Detalle en `21_AUDITORIA_CRUZADA_FINAL.md` §4. No se eliminó ni sustituyó ninguna versión anterior.
 
 ---
 

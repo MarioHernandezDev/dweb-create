@@ -44,7 +44,7 @@ Los datos personales los tratan, **conjuntamente**, los dos titulares de CIBERAN
 | Categoría | Datos | Cuándo |
 |---|---|---|
 | **Cuenta** | Nombre, correo, contraseña (almacenada cifrada por el proveedor de autenticación), **rol** (creador o partner), **declaración de ser mayor de 18 años** (con versión y fecha), **aceptación de los términos** (versión y fecha) | Al registrarte |
-| **Perfil** | Foto, portada, descripción, nicho/sector, ubicación, categorías, tarifas orientativas, paquetes, web | Lo que añadas; **visible públicamente solo si activas tu ficha pública** |
+| **Perfil** | Foto, portada, descripción, nicho/sector, ubicación, categorías, tarifas orientativas, paquetes, web | Lo que añadas; **visible sin iniciar sesión mientras no desactives tu ficha pública** `[DEP: hoy el valor por defecto de la base de datos es «visible»; decisión pendiente sobre privacidad por defecto, RGPD art. 25 [D]; ASE]` |
 | **Datos de empresa (partners)** | Tipo de entidad, razón social o nombre profesional, **NIF/CIF o equivalente**, **declaración de actuar en el ejercicio de su actividad** (con versión y fecha), estado de verificación | Al registrarte como partner |
 | **Colaboraciones** | Propuestas, contraofertas, brief, alcance, condiciones de uso, entregables, publicaciones y versiones, aprobaciones, valoraciones, archivos adjuntos, cronología | Cuando colaboras |
 | **Mensajes** | Conversaciones y ofertas dentro del chat | Cuando escribes |
@@ -52,7 +52,7 @@ Los datos personales los tratan, **conjuntamente**, los dos titulares de CIBERAN
 | **Uso de la plataforma** | Búsquedas y filtros del buscador, perfiles guardados, búsquedas guardadas | Durante el uso |
 | **Calendario** | Enlace secreto de suscripción a tu calendario | Si lo generas |
 | **Moderación** | Reportes, notas internas, acciones del equipo | Si hay un reporte o incidencia |
-| **Técnicos** | Registros del servidor y de seguridad (incluida la dirección IP) | Siempre, en el proveedor |
+| **Técnicos** | Registros del servidor y de seguridad (incluida la dirección IP) y, asociados a tus **sesiones de acceso**, **IP y navegador** que guarda el servicio de autenticación | Siempre, en los proveedores |
 | **Lista de espera** | Correo y rol de interés `[DEP: D20, campos finales]` | Solo si te apuntas |
 
 **No pedimos datos de categorías especiales** (salud, ideología, orientación…). **Te pedimos que no los incluyas** en textos libres o archivos.
@@ -73,8 +73,8 @@ Los datos personales los tratan, **conjuntamente**, los dos titulares de CIBERAN
 **No tomamos decisiones automatizadas con efectos jurídicos sobre ti** y **no elaboramos perfiles** para decidirlas. `[ASE: confirmar el uso de las búsquedas como «perfilado»; si se mantiene, informar expresamente (LOPDGDD art. 11)]`.
 
 ### 4. Quién puede ver tus datos
-- **Otras personas de la plataforma:** tu ficha pública (si la activas), tu nombre y foto en conversaciones y colaboraciones, los mensajes y archivos que compartas con la otra parte y, **cuando envías una publicación a revisión**, su contenido a la marca de esa colaboración. **Tu ficha no es pública por defecto.**
-- **Equipo de CIBERAN:** **solo accede** a una conversación o archivos concretos cuando hay **un reporte de un usuario o un requerimiento legal**, con **registro** de quién accede, cuándo y por qué. **No leemos mensajes de forma general.**
+- **Otras personas de la plataforma:** tu ficha pública (mientras no la desactives), tu nombre y foto en conversaciones y colaboraciones, los mensajes y archivos que compartas con la otra parte y, **cuando envías una publicación a revisión**, su contenido a la marca de esa colaboración. **Tu ficha no es pública por defecto.**
+- **Equipo de CIBERAN:** **solo accede** a una conversación o archivos concretos cuando hay **un reporte de un usuario o un requerimiento legal**, con **registro** de quién accede, cuándo y por qué. **No leemos mensajes de forma general.** `[NO PUBLICAR la mención al «registro» de accesos hasta implantarlo: hoy el panel de administración no tiene función de lectura de mensajes y el registro de acciones del equipo no cubre lecturas de contenido; auditoría 24-nov.]`
 - **Autoridades:** cuando la ley lo exija.
 
 ### 5. Proveedores que tratan datos por nuestra cuenta (encargados)
@@ -92,7 +92,7 @@ No vendemos datos. **Si activamos nuevas funciones** (por ejemplo, pagos o intel
 Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo; en ese caso nos apoyamos en una **decisión de adecuación** o en **garantías adecuadas** (art. 44–46 RGPD). `[POR COMPLETAR: detalle por proveedor tras V07]`.
 
 ### 7. Cuánto tiempo conservamos los datos
-Resumen (detalle en la [Política de conservación]): **mientras tengas la cuenta**; cuentas inactivas, avisos tras 24 meses de inactividad y baja 30 días después; **búsquedas: 12 meses**; avisos leídos: 6 meses; mensajes y archivos de colaboración hasta 12 meses tras el cierre de la colaboración o la baja de una parte; **reportes y registros de acciones del equipo**: `[POR COMPLETAR: plazo validado por el asesor]`; datos que la ley obligue a conservar, **bloqueados** y solo para atender responsabilidades. *Plazos propuestos, pendientes de validar.*
+Resumen (detalle en la [Política de conservación]): **mientras tengas la cuenta**; cuentas inactivas: aviso previo a los 24 meses sin acceso y baja 30 días después; **búsquedas: 12 meses**; avisos leídos: 6 meses; mensajes y archivos de colaboración hasta 12 meses tras el cierre de la colaboración o la baja de una parte; **reportes y registros de acciones del equipo**: `[POR COMPLETAR: plazo validado por el asesor]`; datos que la ley obligue a conservar, **bloqueados** y solo para atender responsabilidades. *Plazos propuestos, pendientes de validar.*
 
 ### 8. Tus derechos
 Puedes ejercer **acceso, rectificación, supresión, oposición, limitación y portabilidad**, y **retirar tu consentimiento** cuando lo hayas dado. Cómo: escribe a `[POR COMPLETAR: buzón de privacidad]` indicando qué quieres; podemos pedirte que confirmes tu identidad. **Respondemos en el plazo de un mes**, ampliable en dos meses más por complejidad, avisándote dentro del primer mes (art. 12.3 RGPD). Algunas funciones ya te permiten **descargar tus datos** y **solicitar la eliminación de tu cuenta** desde tu perfil.

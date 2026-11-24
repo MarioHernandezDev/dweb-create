@@ -327,6 +327,7 @@ D01, D02, D03 (con disparador), D04a, D04b, D05, D06a, D06b, D07, D08, D09, D10,
 | D04c | **Ámbitos de cada fundador** y confidencialidad/no competencia | Acuerdo de fundadores (T02) |
 | D20 | **Proveedor de la lista de espera y del envío de correo** (y dónde se almacenan los correos) | Política de privacidad y registro de encargados |
 | D21 | **Cohortes**: tamaño y reglas de ampliación | Planificación, no redacción |
+| **D23** | **Privacidad por defecto de la ficha pública** (hoy `public_profile_enabled` es «visible» por defecto en la base de datos; el borrador 06 lo reflejaba al revés) | Condiciona el texto de privacidad y la apertura; **ASE** (RGPD art. 25 [D]); **requiere cambio técnico (Fase 6)** |
 | **D22** | **Alcance territorial de usuarios en esta fase** (solo España, España y UE, o cualquier país) | **No bloquea** la redacción, que se hará para usuarios establecidos en España; condiciona ley aplicable con consumidores de otros países, IVA y DAC7 |
 | V01–V09 | Datos por comprobar | V01, V02, V07 afectan a lo que se declara en privacidad |
 

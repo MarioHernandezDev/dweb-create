@@ -1,5 +1,7 @@
 # CIBERAN — Fase 2: investigación normativa y obligaciones aplicables
 
+> **NOTA DE VIGENCIA (auditoría final, 24-nov-2026):** este documento es **histórico**. Varias afirmaciones fueron **corregidas o superadas** por fases posteriores y por la auditoría cruzada final (`21_AUDITORIA_CRUZADA_FINAL.md`, §2 y §3). **En caso de contradicción prevalecen el documento 21, el documento 04 (decisiones) y los borradores de la Fase 5.**
+
 **Fecha de la investigación:** 24-nov-2026 · **Versión:** 0.1 (borrador interno, no es asesoramiento jurídico)
 **Base:** hechos de la Fase 1 (`00_FASE1_DESCUBRIMIENTO.md`). Se asume lo que consta ahí: lanzamiento gratuito, pagos/IA/Google apagados, redes sociales aplazadas, titular sin definir.
 
