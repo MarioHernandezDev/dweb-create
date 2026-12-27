@@ -133,12 +133,13 @@
   --dur-sheet: 420ms;
 
   /* ---- Controles --------------------------------------------------------- */
-  --control-sm: 2.25rem;   /* 36 px */
+  --control-sm: 2.75rem;   /* 44 px en móvil (mínimo táctil); 36 px desde tablet, abajo */
   --control-md: 2.75rem;   /* 44 px · mínimo táctil */
   --control-lg: 3.25rem;   /* 52 px */
   --field-height: 3rem;    /* 48 px */
 
   @media (width >= 48rem) {
+    --control-sm: 2.25rem;
     --section: 4rem;
     --card-padding: 1.5rem;
   }

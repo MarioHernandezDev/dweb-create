@@ -229,7 +229,10 @@ async function saveDraft(): Promise<string> {
   return createdPostId.value
 }
 
+const { errors, check, reset: resetCheck } = useFormCheck(() => [{ id: 'post-title', missing: !title.value.trim(), message: 'Ponle un título para reconocerla en tu tablero.' }])
+
 async function predict() {
+  if (!check()) return
   stage.value = 'predicting'
   error.value = ''
   try {
@@ -262,6 +265,7 @@ async function predict() {
 // para quien solo quiere dejarla anotada y predecirla más tarde desde su
 // propia página (donde "Predecir" sigue disponible).
 async function saveOnly() {
+  if (!check()) return
   stage.value = 'saving'
   error.value = ''
   try {
@@ -288,6 +292,7 @@ watch(open, (value) => {
   }
   if (value) {
     navigated.value = false
+    resetCheck()
     if (!createdPostId.value) templateChecklist.value = []
     // Llegar desde una colaboración («Crear publicación») debe dejarla ya elegida: antes el valor
     // solo se aplicaba al cerrar la hoja, así que la primera vez salía «Contenido propio».
@@ -343,8 +348,8 @@ watch(open, (value) => {
 
         <div class="composer__cols">
           <section class="composer__col" aria-label="Contenido">
-            <BaseField label="Título interno" hint="Solo para reconocerla en tu tablero." v-slot="f">
-              <BaseInput v-bind="f" v-model="title" placeholder="Reel: rutina de escritorio" maxlength="120" autofocus />
+            <BaseField label="Título interno" hint="Solo para reconocerla en tu tablero." :error="errors['post-title']" v-slot="f">
+              <BaseInput v-bind="f" id="post-title" v-model="title" placeholder="Reel: rutina de escritorio" maxlength="120" autofocus />
             </BaseField>
             <BaseField label="Texto de la publicación" optional :count="caption.length" :max="2200" v-slot="f">
               <BaseTextarea v-bind="f" v-model="caption" rows="5" placeholder="Escribe el texto que acompañará a tu publicación…" maxlength="2200" />
@@ -397,6 +402,7 @@ watch(open, (value) => {
           </section>
         </div>
 
+        <ProposalTemplateBar part="save" kind="post" :current="templateCurrent" />
         <p v-if="error" class="composer__error" role="alert">{{ error }}</p>
 
         <div class="composer__foot">
@@ -413,14 +419,14 @@ watch(open, (value) => {
             <BaseButton
               :variant="predictionsEnabled ? 'secondary' : 'primary'" size="lg"
               :icon="stage === 'saving' ? 'ph:circle-notch-bold' : 'ph:note-pencil-fill'" :icon-spin="stage === 'saving'"
-              :disabled="!title || stage === 'predicting' || stage === 'saving'" @click="saveOnly"
+              :disabled="stage === 'predicting' || stage === 'saving'" @click="saveOnly"
             >
               {{ stage === 'saving' ? 'Guardando…' : predictionsEnabled ? 'Guardar sin predecir' : 'Guardar publicación' }}
             </BaseButton>
             <BaseButton
               v-if="predictionsEnabled" variant="primary" size="lg"
               :icon="stage === 'predicting' ? 'ph:circle-notch-bold' : 'ph:sparkle-fill'" :icon-spin="stage === 'predicting'"
-              :disabled="!title || stage === 'predicting' || stage === 'saving' || creditBalance === 0" @click="predict"
+              :disabled="stage === 'predicting' || stage === 'saving' || creditBalance === 0" @click="predict"
             >
               {{ stage === 'predicting' ? 'Analizando…' : 'Predecir éxito' }}
             </BaseButton>

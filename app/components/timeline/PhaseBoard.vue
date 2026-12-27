@@ -285,13 +285,13 @@ async function bulkDelete() {
               </span>
               <button
                 type="button" aria-label="Límite de la columna"
-                class="size-5 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
+                class="size-11 lg:size-6 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
                 @click="toggleWipEditor(phase)"
               >
                 <Icon name="ph:gear-six-bold" class="size-3" />
               </button>
               <button
-                type="button" class="lg:hidden size-5 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
+                type="button" class="lg:hidden size-11 lg:size-6 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
                 :aria-label="isPhaseOpen(phase) ? `Plegar ${statusMeta[phase].label}` : `Desplegar ${statusMeta[phase].label}`" :aria-expanded="isPhaseOpen(phase)"
                 @click="togglePhaseOpen(phase)"
               >

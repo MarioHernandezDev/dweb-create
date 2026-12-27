@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Pestañas o selector de vista. El indicador se mueve con CSS a partir de dos
- * variables (--tab-count, --tab-index); aquí no se mide ningún elemento.
+ * Pestañas o selector de vista. El fondo de la elegida es el de la propia pestaña: antes era una pieza aparte que
+ * suponía anchos iguales y, con pestañas de distinto ancho (móvil), caía en el sitio equivocado.
  * Admite flechas izquierda/derecha (patrón de pestañas WAI-ARIA).
  */
 const props = defineProps<{ options: { value: string; label: string }[]; modelValue: string; label?: string }>()
@@ -48,8 +48,7 @@ function move(step: number, event: KeyboardEvent) {
 </script>
 
 <template>
-  <div ref="el" class="tabs" @scroll.passive="updateMore" role="tablist" :class="[more.left && 'has-more-left', more.right && 'has-more-right']" :aria-label="label" :style="{ '--tab-count': options.length, '--tab-index': index }">
-    <span class="tabs__indicator" aria-hidden="true" />
+  <div ref="el" class="tabs" @scroll.passive="updateMore" role="tablist" :class="[more.left && 'has-more-left', more.right && 'has-more-right']" :aria-label="label">
     <button
       v-for="opt in options" :key="opt.value" type="button" role="tab"
       class="tabs__tab" :aria-selected="modelValue === opt.value" :tabindex="modelValue === opt.value ? 0 : -1"

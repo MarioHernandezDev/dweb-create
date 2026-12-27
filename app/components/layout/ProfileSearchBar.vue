@@ -83,7 +83,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
 
   <!-- Móvil: solo un icono, la búsqueda real vive en una hoja aparte -->
   <button
-    type="button" aria-label="Buscar perfiles" class="sm:hidden shrink-0 size-9 flex items-center justify-center rounded-full text-[var(--color-text-muted)] hover:bg-[var(--color-ink-overlay)] hover:text-[var(--color-text)]"
+    type="button" aria-label="Buscar perfiles" class="sm:hidden shrink-0 size-11 flex items-center justify-center rounded-full text-[var(--color-text-muted)] hover:bg-[var(--color-ink-overlay)] hover:text-[var(--color-text)]"
     @click="mobileSheetOpen = true"
   >
     <Icon name="ph:magnifying-glass-bold" class="size-[1.15rem]" />

@@ -205,8 +205,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--control-md);
+    height: var(--control-md);
     flex-shrink: 0;
     border-radius: var(--radius-pill);
     color: var(--text-muted);

@@ -350,12 +350,14 @@ useHead({ title: computed(() => title.value || 'Colaboración') })
 
       <CollabStepper v-if="phase" :phase="phase" :pay-label="payLabel === 'Pago' ? 'Pagada' : 'Cobrada'" :completed="view.status === 'completed'" />
 
-      <p v-if="expiry.label" class="cwork__expiry" :data-expired="expiry.expired" role="status">
+      <p v-if="expiry.label && (expiry.expired || section !== 'resumen')" class="cwork__expiry" :data-expired="expiry.expired" role="status">
         <Icon :name="expiry.expired ? 'ph:clock-countdown-fill' : 'ph:clock'" class="size-4" />
         {{ expiry.expired ? (view.initiatedBy === role ? 'Esta propuesta ha caducado: ya no se puede aceptar. Puedes retirarla y enviar una nueva.' : 'Esta propuesta ha caducado: ya no se puede aceptar. Puedes rechazarla o pedir que te la envíen de nuevo.') : `${expiry.label}: pasado ese plazo ya no se podrá aceptar.` }}
       </p>
 
+      <!-- Al responder una propuesta manda la tarjeta de abajo (importe, condiciones y botones juntos): repetirlo aquí la empujaba fuera de la pantalla. -->
       <CollabNextStep
+        v-if="!(section === 'resumen' && work.tasks[0]?.kind === 'respond_request')"
         :tasks="work.tasks" :waiting="work.waiting" :closed-text="closedText"
         :inline-kinds="section === 'resumen' ? ['respond_request', 'respond_cancel', 'close_collaboration'] : []" @go="goTask"
       />
@@ -369,7 +371,7 @@ useHead({ title: computed(() => title.value || 'Colaboración') })
             <div class="collab-actions">
               <NegotiationPanel
                 :collaboration-id="view.id" :initial-budget-cents="view.budgetCents" :status="view.status"
-                :my-role="role" :initiated-by="view.initiatedBy" :expired="expiry.expired"
+                :my-role="role" :initiated-by="view.initiatedBy" :expired="expiry.expired" :expiry-label="expiry.label" :counterpart-name="view.counterpartName" :terms="view" :package-deliverables="view.packageDeliverables"
                 @accept="handleAccept" @decline="handleDecline" @countered="onCountered"
               />
               <BaseButton

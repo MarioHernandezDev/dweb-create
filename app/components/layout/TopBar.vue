@@ -70,7 +70,7 @@ const { avatarUrl, initials: myInitials, hue: myHue } = useMyAvatar()
       <span v-if="unreadCount" class="badge badge--on-light badge--corner">{{ badgeText(unreadCount) }}</span>
     </NuxtLink>
 
-    <NuxtLink :to="`/${role}/profile`" class="shrink-0" title="Perfil">
+    <NuxtLink :to="`/${role}/profile`" class="shrink-0 grid place-items-center size-11" title="Perfil">
       <BaseAvatar :initials="myInitials" :src="avatarUrl" :hue="myHue" size="sm" />
       <span class="sr-only">Perfil</span>
     </NuxtLink>

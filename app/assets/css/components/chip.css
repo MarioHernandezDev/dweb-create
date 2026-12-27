@@ -31,7 +31,7 @@
     &.chip--cielo { background: var(--color-cielo); }
     &.chip--rosa { background: var(--color-rosa); }
 
-    &:is(button) { cursor: pointer; }
+    &:is(button), &.chip--sm:is(button) { cursor: pointer; @media (width < 48rem) { height: var(--control-md); padding-inline: 0.875rem; font-size: var(--text-sm); } }
     &:is(button):hover { background: var(--color-hueso-300); }
     &:is(button).chip--outline:hover { background: var(--surface-sunken); }
     &[aria-pressed="true"] {

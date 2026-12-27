@@ -47,9 +47,11 @@
     gap: 0.25rem;
     padding-right: 0.5rem;
     cursor: pointer;
+    @media (width < 48rem) { height: var(--control-md); padding-inline: 0.875rem 0.625rem; }
     & select {
       appearance: none;
       max-width: 100%;
+      height: 100%;
       padding: 0;
       border: 0;
       background: transparent;

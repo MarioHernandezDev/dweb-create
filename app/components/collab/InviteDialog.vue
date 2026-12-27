@@ -60,11 +60,22 @@ function applyTemplate(raw: unknown) {
   termsOpen.value = !!(t.scopeNotes || t.usageRights || t.campaignGoal || t.targetAudience || t.tone || t.revisionsIncluded !== null || t.exclusivity)
 }
 
+const sendError = ref('')
+const { errors, check, reset: resetCheck } = useFormCheck(() => [
+  { id: 'brief', missing: !message.value.trim(), message: 'Cuenta qué necesitas: es lo primero que leerá.' },
+  { id: 'budget', missing: !budgetEuros.value || budgetEuros.value <= 0, message: 'Indica el importe que propones.' }
+])
+watch(sheetOpen, (isOpen) => { if (isOpen) { resetCheck(); sendError.value = '' } })
+
 async function send() {
   const target = props.target
-  if (!target || !message.value || !budgetEuros.value || sending.value) return
+  if (!target || sending.value || !check() || !budgetEuros.value) return
+  sendError.value = ''
   const me = partner.value
-  if (!me) return
+  if (!me) {
+    sendError.value = 'No hemos podido cargar tu cuenta. Recarga la página e inténtalo de nuevo.'
+    return
+  }
 
   sending.value = true
   const { error: insertError } = await client.from('collaborations').insert({
@@ -86,6 +97,7 @@ async function send() {
 
   if (insertError) {
     console.error('[contactar] fallo al enviar la solicitud:', insertError.message)
+    sendError.value = 'No se ha podido enviar la solicitud. Inténtalo de nuevo.'
     return
   }
   sheetStage.value = 'sent'
@@ -102,14 +114,16 @@ async function send() {
         <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5" for="brief">Cuéntales tu campaña</label>
         <textarea
           id="brief" v-model="message" rows="4" placeholder="Qué necesitas y para cuándo…"
-          class="textarea w-full resize-none"
+          class="textarea w-full resize-none" :aria-invalid="!!errors.brief" aria-describedby="brief-error"
         />
+        <FieldError for="brief" :message="errors.brief" />
 
         <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5 mt-4" for="budget">Presupuesto (€)</label>
         <input
           id="budget" v-model.number="budgetEuros" type="number" min="1" step="1" placeholder="Ej. 300"
-          class="input w-full h-11"
+          class="input w-full h-11" :aria-invalid="!!errors.budget" aria-describedby="budget-error"
         >
+        <FieldError for="budget" :message="errors.budget" />
         <p class="text-micro text-[var(--color-text-faint)] mt-1.5">{{ paymentsEnabled ? 'Lo pagas desde CIBERAN cuando acordéis los detalles — el dinero llega directo, descontando la comisión de la plataforma.' : 'Es el importe que propones. Durante el lanzamiento CIBERAN es gratis y no gestiona pagos: lo pagáis entre vosotros.' }}</p>
 
         <button
@@ -173,8 +187,10 @@ async function send() {
           <p class="text-micro text-[var(--color-text-faint)]">Quedan fijadas tal cual al enviar — no se pueden editar después.</p>
         </div>
 
+        <ProposalTemplateBar part="save" kind="invite" :current="{ ...templateData }" class="mt-4" />
+        <p v-if="sendError" class="field__error mt-4" role="alert">{{ sendError }}</p>
         <BaseButton
-          variant="primary" size="lg" class="w-full mt-4" :icon-spin="sending" :disabled="!message || !budgetEuros || sending"
+          variant="primary" size="lg" class="w-full mt-4" :icon-spin="sending" :disabled="sending"
           @click="send"
         >
           {{ sending ? 'Enviando…' : 'Enviar solicitud' }}
