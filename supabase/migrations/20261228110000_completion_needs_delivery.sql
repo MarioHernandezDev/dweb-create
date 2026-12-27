@@ -3,7 +3,7 @@
 -- ============================================================================
 --   mark_collaboration_completed
 --     · En modo libre (sin entregables confirmados), el creador ya no puede
---       completar una colaboración sin ninguna publicación aprobada o publicada.
+--       completar una colaboración sin ninguna publicación aprobada por la marca.
 --       La marca sigue pudiendo cerrarla cuando quiera. Con entregables
 --       confirmados no cambia nada: ya se exigía resolverlos todos.
 --   approve_post
@@ -57,7 +57,15 @@ begin
     if coll.creator_id is not distinct from public.current_creator_id()
        and coll.partner_id is distinct from public.current_partner_id()
        and not exists (select 1 from public.collaboration_deliverable_status s where s.collaboration_id = coll.id and s.enforceable)
-       and not exists (select 1 from public.posts p where p.collaboration_id = coll.id and p.status in ('scheduled', 'published')) then
+       -- El estado no basta: una publicación personal ya publicada, o creada antes de aceptar, llega aquí sin que la marca
+       -- la haya visto. Tiene que constar la aprobación de esta marca, dada durante esta colaboración.
+       and not exists (
+           select 1
+           from public.posts p
+           join public.post_revision_notes n on n.post_id = p.id and n.kind = 'approved' and n.created_at >= coll.created_at
+           join public.partners pa on pa.id = coll.partner_id and pa.profile_id = n.author_profile_id
+           where p.collaboration_id = coll.id and p.status in ('scheduled', 'published')
+       ) then
         raise exception 'Todavía no hay ninguna entrega aprobada. Envía una publicación a revisión, o pide a la marca que cierre la colaboración.';
     end if;
 

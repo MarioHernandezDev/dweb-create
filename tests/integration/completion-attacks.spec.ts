@@ -57,9 +57,9 @@ describe.skipIf(!isLocal || !ANON || !SERVICE)('completar y aprobar exigen una e
   const statusOf = async (table: 'collaborations' | 'posts', id: string) =>
     ((await admin.from(table).select('status').eq('id', id).single()).data as { status: string }).status
 
-  async function collab() {
+  async function collab(status = 'accepted') {
     const res = await admin.from('collaborations').insert({
-      creator_id: creator.rowId, partner_id: partner.rowId, initiated_by: 'partner', brief: `[cierre] ${run}`, budget_cents: 10000, status: 'accepted'
+      creator_id: creator.rowId, partner_id: partner.rowId, initiated_by: 'partner', brief: `[cierre] ${run}`, budget_cents: 10000, status
     } as never).select('id').single()
     if (res.error) throw res.error
     return (res.data as { id: string }).id
@@ -83,6 +83,27 @@ describe.skipIf(!isLocal || !ANON || !SERVICE)('completar y aprobar exigen una e
     await submitted(id, { caption: 'Texto listo' })
     expect((await complete(creator, id)).error?.message).toMatch(/ninguna entrega aprobada/i)
     expect(await statusOf('collaborations', id)).toBe('accepted')
+  })
+
+  // Una pieza «publicada» que la marca nunca aprobó no cuenta como entrega, entre por donde entre.
+  const ownPost = (status: string, collaborationId: string | null) => creator.client.from('posts').insert({
+    creator_id: creator.rowId, collaboration_id: collaborationId, title: '[cierre] ajena', caption: 'Nada que ver', content_type: 'reel', platform: 'instagram',
+    status, due_date: new Date().toISOString()
+  } as never).select('id').single()
+
+  it('no vale enganchar a la colaboración una publicación personal ya publicada', async () => {
+    const id = await collab()
+    const own = await ownPost('published', null)
+    expect(own.error).toBeNull()
+    await creator.client.from('posts').update({ collaboration_id: id } as never).eq('id', (own.data as unknown as { id: string }).id)
+    expect((await complete(creator, id)).error?.message).toMatch(/ninguna entrega aprobada/i)
+  })
+
+  it.each(['scheduled', 'published'])('no vale colar una pieza «%s» mientras la solicitud aún está pendiente', async (status) => {
+    const id = await collab('requested')
+    await ownPost(status, id)
+    expect((await creator.client.rpc('accept_collaboration_request', { p_collaboration_id: id, p_agreed_budget_cents: 10000 })).error).toBeNull()
+    expect((await complete(creator, id)).error?.message).toMatch(/ninguna entrega aprobada/i)
   })
 
   it('con una entrega aprobada, el creador sí completa', async () => {
