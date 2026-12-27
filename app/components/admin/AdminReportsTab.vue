@@ -192,7 +192,7 @@ async function resolveDeletion(d: DeletionItem, status: 'done' | 'cancelled') {
               <span class="text-micro text-[var(--color-text-faint)] text-right">{{ REPORT_STATUS_LABELS[report.status] }} · {{ formatDate(report.createdAt) }}<template v-if="report.status === 'open' || report.status === 'reviewing'"> · hace {{ ageLabel(report.createdAt) }}</template></span>
             </div>
             <p class="text-sm text-[var(--color-text-muted)] mt-1">
-              Reportado por <NuxtLink :to="`/admin/users/${report.reporterProfileId}`" class="underline">{{ report.reporterName }}</NuxtLink> ({{ report.reporterRole === 'creator' ? 'creador' : 'partner' }})
+              Reportado por <NuxtLink :to="`/admin/users/${report.reporterProfileId}`" class="underline">{{ report.reporterName }}</NuxtLink> ({{ report.reporterRole === 'creator' ? 'creador' : 'marca' }})
               <template v-if="report.reportedName"> contra
                 <NuxtLink v-if="report.reportedProfileId" :to="`/admin/users/${report.reportedProfileId}`" class="underline">{{ report.reportedName }}</NuxtLink><template v-else>{{ report.reportedName }}</template></template>
             </p>
@@ -239,7 +239,7 @@ async function resolveDeletion(d: DeletionItem, status: 'done' | 'cancelled') {
       <BaseCard v-for="d in deletions.items.value" :key="d.id" radius="lg" padding="md" data-deletion-request>
         <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
           <div class="min-w-0">
-            <p class="text-sm font-medium text-[var(--color-text)]">{{ d.name }} <span class="text-micro text-[var(--color-text-faint)]">{{ d.role === 'creator' ? 'creador' : 'partner' }}</span></p>
+            <p class="text-sm font-medium text-[var(--color-text)]">{{ d.name }} <span class="text-micro text-[var(--color-text-faint)]">{{ d.role === 'creator' ? 'creador' : 'marca' }}</span></p>
             <p class="text-micro text-[var(--color-text-muted)]">{{ d.email }} · pedida el {{ formatDate(d.createdAt) }}<template v-if="d.status === 'pending'"> · hace {{ ageLabel(d.createdAt) }}</template><template v-else> · {{ d.status === 'done' ? 'atendida' : 'descartada' }} el {{ formatDate(d.resolvedAt) }}</template></p>
           </div>
           <span class="text-micro text-[var(--color-text-faint)]">Responsable: {{ d.assignedName ?? 'sin asignar' }}</span>

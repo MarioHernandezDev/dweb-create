@@ -77,7 +77,7 @@
     &[data-status="scheduled"] { --phase: var(--color-phase-scheduled); }
     &[data-status="published"] { --phase: var(--color-phase-published); }
   }
-  .board-col__title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); letter-spacing: -0.01em; color: var(--text-strong); }
+  .board-col__title { white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); letter-spacing: -0.01em; color: var(--text-strong); }
   .board-col__empty {
     display: grid; place-items: center; height: 3.5rem;
     border: 1px dashed var(--line-strong); border-radius: var(--radius-sm);

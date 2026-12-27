@@ -12,7 +12,7 @@ const router = useRouter()
 const account = useAccountState()
 // Solo la animación inicial le pasa por delante: el aviso de lanzamiento es una tarjeta que no bloquea.
 const { pending: welcomePending, phase: welcomePhase } = useLoginWelcome()
-const welcomeBlocking = computed(() => welcomePending.value || welcomePhase.value === 'intro')
+const welcomeBlocking = computed(() => account.termsPending.value || welcomePending.value || welcomePhase.value === 'intro')
 const visible = computed(() => open.value && !!current.value && !welcomeBlocking.value)
 
 const primaryBtn = ref<{ $el: HTMLElement } | null>(null)

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({
   title: 'Ayuda y manuales',
-  meta: [{ name: 'description', content: 'Manual de usuario y guías rápidas de CIBERAN para creadores y partners, en PDF.' }]
+  meta: [{ name: 'description', content: 'Manual de usuario y guías rápidas de CIBERAN para creadores y marcas, en PDF.' }]
 })
 
 // Pública, pero con sesión se ve dentro del panel (con su menú) en vez de con la cabecera de la portada.

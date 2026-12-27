@@ -22,6 +22,9 @@ import { serverSupabaseServiceRole, serverSupabaseUser } from '#supabase/server'
  */
 
 type ViewerRole = 'creator' | 'partner'
+export type AiStatus = 'off' | 'ok' | 'no_match' | 'unavailable'
+/** Por debajo de esta afinidad, ningún perfil responde de verdad a lo que se ha escrito. */
+const AI_MATCH_MIN = 40
 
 interface DiscoverBody {
   mode?: 'filters' | 'ai'
@@ -312,11 +315,12 @@ export default defineEventHandler(async (event) => {
   enforceRateLimit(event, `discover-search:${user.sub}`, 20, 60_000)
 
   const body = await readBody<DiscoverBody>(event)
-  const mode = body.mode === 'ai' ? 'ai' : 'filters'
-  const queryText = body.queryText?.trim() || null
-  const filterCategories = body.filters?.categories ?? []
-  const minBudgetCents = body.filters?.minBudgetCents ?? null
-  const maxBudgetCents = body.filters?.maxBudgetCents ?? null
+  const mode = body?.mode === 'ai' ? 'ai' : 'filters'
+  const queryText = typeof body?.queryText === 'string' ? body.queryText.trim().slice(0, 500) || null : null
+  // El filtro se guarda tal cual en `discovery_searches`: solo entra lo que tiene la forma esperada.
+  const filterCategories = stringList(body?.filters?.categories)
+  const minBudgetCents = finiteOrNull(body?.filters?.minBudgetCents)
+  const maxBudgetCents = finiteOrNull(body?.filters?.maxBudgetCents)
 
   const client = serverSupabaseServiceRole(event)
 
@@ -329,7 +333,7 @@ export default defineEventHandler(async (event) => {
   if (ownCreator) {
     viewerRole = 'creator'
   } else {
-    if (!ownPartner) throw createError({ statusCode: 403, statusMessage: 'No tienes una ficha de creador ni de partner.' })
+    if (!ownPartner) throw createError({ statusCode: 403, statusMessage: 'No tienes una ficha de creador ni de marca.' })
     viewerRole = 'partner'
   }
 
@@ -416,6 +420,8 @@ export default defineEventHandler(async (event) => {
   await enrichActivity(client, viewerRole, results)
 
   let aiExtracted: { categories: string[]; summary: string | null } | null = null
+  // Para que la pantalla lo diga en vez de enseñar la lista de siempre como si la IA la hubiera ordenado.
+  let aiStatus: AiStatus = mode === 'ai' && queryText ? 'unavailable' : 'off'
 
   if (mode === 'ai' && queryText) {
     const config = useRuntimeConfig(event)
@@ -437,6 +443,7 @@ export default defineEventHandler(async (event) => {
           })
           .sort((a, b) => b.score - a.score)
         aiExtracted = { categories: evaluation.extractedCategories, summary: evaluation.summary }
+        aiStatus = evaluation.ranked.some((r) => r.score >= AI_MATCH_MIN) ? 'ok' : 'no_match'
       } else {
         console.error('[discover/search] el LLM no devolvió ningún candidato puntuado (se sigue solo con el orden por filtros).')
       }
@@ -476,5 +483,5 @@ export default defineEventHandler(async (event) => {
   // `aiExtracted` antes se calculaba solo para el registro de analíticas y
   // se tiraba — la ficha-resumen de Destacados en el cliente lo necesita de
   // verdad para explicar qué ha entendido la IA de la búsqueda.
-  return { viewerRole, results, aiSummary: aiExtracted?.summary ?? null, aiCategories: aiExtracted?.categories ?? [] }
+  return { viewerRole, results, aiSummary: aiExtracted?.summary ?? null, aiCategories: aiExtracted?.categories ?? [], aiStatus }
 })

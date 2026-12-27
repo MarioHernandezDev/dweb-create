@@ -24,7 +24,7 @@ export const helpDocs: HelpDoc[] = [
   {
     id: 'manual',
     title: 'Manual de usuario completo',
-    audience: 'Creadores y partners',
+    audience: 'Creadores y marcas',
     description: 'Todo CIBERAN explicado paso a paso, para quien nunca ha usado una plataforma así. Es el documento de consulta.',
     highlights: ['Registro, acceso y perfil', 'Colaboraciones de principio a fin', 'Preguntas frecuentes y glosario'],
     href: '/manuales/MANUAL_USUARIO_CIBERAN.pdf',
@@ -47,8 +47,8 @@ export const helpDocs: HelpDoc[] = [
   },
   {
     id: 'partners',
-    title: 'Guía rápida para partners',
-    audience: 'Marcas, empresas y agencias',
+    title: 'Guía rápida para marcas',
+    audience: 'Marcas y agencias',
     description: 'Para empezar en pocos minutos: de encontrar creadores a aprobar el contenido y cerrar la colaboración.',
     highlights: ['Cómo encontrar y contactar creadores', 'Negociar, definir entregables y revisar', 'Necesidades y resultados'],
     href: '/manuales/GUIA_RAPIDA_PARTNERS.pdf',

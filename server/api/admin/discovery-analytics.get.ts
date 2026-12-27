@@ -14,7 +14,7 @@ interface SearchRow {
   searcher_role: 'creator' | 'partner'
   mode: 'filters' | 'ai'
   query_text: string | null
-  filters: { categories?: string[]; aiExtractedCategories?: string[] } | null
+  filters: { categories?: unknown; aiExtractedCategories?: unknown } | null
   results_count: number
   created_at: string
 }
@@ -57,7 +57,7 @@ export default defineEventHandler(async (event) => {
 
   const categoryCounts = new Map<string, number>()
   for (const row of rows) {
-    const cats = [...(row.filters?.categories ?? []), ...(row.filters?.aiExtractedCategories ?? [])]
+    const cats = [...stringList(row.filters?.categories), ...stringList(row.filters?.aiExtractedCategories)]
     for (const cat of new Set(cats)) categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1)
   }
   const topCategories = [...categoryCounts.entries()]

@@ -27,7 +27,7 @@ await load()
 const work = useMyWork()
 onMounted(() => work.refreshIfStale(15_000))
 const fallbackHint = (c: HubItem) =>
-  c.status !== 'requested' ? null : c.initiatedBy === props.role ? { text: `Esperando al ${isPartner ? 'creador' : 'partner'}`, tone: 'waiting' as const } : { text: 'Te toca responder', tone: 'action' as const }
+  c.status !== 'requested' ? null : c.initiatedBy === props.role ? { text: `Esperando ${isPartner ? 'al creador' : 'a la marca'}`, tone: 'waiting' as const } : { text: 'Te toca responder', tone: 'action' as const }
 const hintOf = (c: HubItem) => work.hintFor(c.id) ?? fallbackHint(c)
 
 const who = isPartner ? { one: 'creador', all: 'Todos los creadores', cobro: 'Por pagar', cobrado: 'Pagado', cobroCol: 'Pago' } : { one: 'marca', all: 'Todas las marcas', cobro: 'Por cobrar', cobrado: 'Cobrado', cobroCol: 'Cobro' }

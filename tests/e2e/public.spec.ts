@@ -43,9 +43,10 @@ test.describe('Páginas públicas', () => {
     }
   })
 
-  test('una ruta inexistente sin sesión lleva al login', async ({ page }) => {
-    await page.goto('/esta-ruta-no-existe-e2e')
-    await expect(page).toHaveURL(/\/login/, { timeout: 15_000 })
+  test('una ruta inexistente sin sesión dice que no existe, sin mandar al login', async ({ page }) => {
+    const res = await page.goto('/esta-ruta-no-existe-e2e')
+    expect(res?.status()).toBe(404)
+    await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible()
   })
 })
 
@@ -57,9 +58,9 @@ test.describe('Ayuda y manuales', () => {
     await expect(page.getByRole('heading', { name: 'Ayuda y manuales.' })).toBeVisible()
     const docs = page.locator('[data-help-doc]')
     await expect(docs).toHaveCount(3)
-    await expect(docs.nth(0)).toContainText('Para: Creadores y partners')
+    await expect(docs.nth(0)).toContainText('Para: Creadores y marcas')
     await expect(page.locator('[data-help-doc=creadores]')).toContainText('Para: Creadores de contenido')
-    await expect(page.locator('[data-help-doc=partners]')).toContainText('Para: Marcas, empresas y agencias')
+    await expect(page.locator('[data-help-doc=partners]')).toContainText('Para: Marcas y agencias')
   })
 
   test('cada botón «Descargar PDF» devuelve un PDF', async ({ page, request }) => {

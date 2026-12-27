@@ -9,6 +9,7 @@ const { pending, phase, noticeHidden, hideNoticeForever } = useLoginWelcome()
 const { resolveMyProfileId } = useMyProfileId()
 // Mientras el recorrido está abierto, el aviso espera (reaparece al cerrarlo) para no tener dos cosas a la vez.
 const { open: tourOpen } = useOnboardingTour()
+const { termsPending } = useAccountState()
 
 const INTRO_MS = 2600
 const INTRO_REDUCED_MS = 900
@@ -85,7 +86,7 @@ onUnmounted(() => {
       leave-active-class="transition-opacity duration-150 ease-[var(--ease-spring)]" leave-to-class="opacity-0"
     >
       <div
-        v-if="phase === 'notice' && !tourOpen" class="launch-notice" role="status" aria-labelledby="launch-notice-title" data-launch-notice
+        v-if="phase === 'notice' && !tourOpen && !termsPending" class="launch-notice" role="status" aria-labelledby="launch-notice-title" data-launch-notice
       >
         <!-- Ya no es un diálogo que bloquea la pantalla: es un aviso en la esquina que se puede ignorar o cerrar. -->
         <span class="launch-notice__icon"><Icon name="ph:gift-bold" class="size-5" /></span>

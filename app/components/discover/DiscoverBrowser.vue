@@ -38,7 +38,7 @@ const noun = computed(() => (props.kind === 'partner'
   ? { one: 'marca', many: 'marcas', budget: 'Presupuesto', none: 'Ninguna marca encaja con esta búsqueda' }
   : { one: 'creador', many: 'creadores', budget: 'Tarifa', none: 'Ningún creador encaja con esta búsqueda' }))
 
-const { results, loading, searched, error, aiLoading, aiSummary, aiCategories, search, cancelAi } = useDiscover()
+const { results, loading, searched, error, aiLoading, aiSummary, aiCategories, aiNotice, search, cancelAi } = useDiscover()
 const { savedPartnerIds, savedCreatorIds, ensureIdsLoaded } = useSavedProfiles()
 ensureIdsLoaded()
 const savedCount = computed(() => (props.kind === 'partner' ? savedPartnerIds.value.size : savedCreatorIds.value.size))
@@ -255,6 +255,10 @@ useIntersectionObserver(sentinel, ([entry]) => { if (entry?.isIntersecting && ha
           <Icon name="ph:circle-notch-bold" class="size-5 animate-spin shrink-0" />
           <p class="flex-1">La IA está ordenando los resultados por afinidad…</p>
           <BaseButton variant="ghost" size="sm" @click="cancelAi">Cancelar</BaseButton>
+        </BaseCard>
+        <BaseCard v-else-if="aiNotice" tone="overlay" padding="sm" class="discover__ai-state" data-ai-notice>
+          <Icon name="ph:info-bold" class="size-5 shrink-0 mt-0.5" />
+          <p class="min-w-0 flex-1">{{ aiNotice }}</p>
         </BaseCard>
         <BaseCard v-else-if="aiSummary" tone="overlay" padding="sm" class="discover__ai-state">
           <Icon name="ph:sparkle-fill" class="size-5 shrink-0 mt-0.5" />

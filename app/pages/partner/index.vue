@@ -26,7 +26,7 @@ ensureConversations()
 // primer pintado — mismo criterio que creator/index.vue.
 const { results: discoverResults, loading: discoverLoading, error: discoverError, search: runDiscoverSearch } = useDiscover()
 runDiscoverSearch('filters', '', { categories: [], minBudgetCents: null, maxBudgetCents: null })
-const suggestedCreators = computed(() => discoverResults.value.slice(0, 3))
+const suggestedCreators = computed(() => discoverResults.value.filter((r) => !isFichaIncomplete(r)).slice(0, 3))
 // Paquetes de cada sugerencia («2 paquetes · desde 150 €»): lo que de verdad decide a quién contactar.
 const { summarizePackagesOf } = usePackages()
 const suggestedPackages = ref<Record<string, { count: number; minCents: number }>>({})

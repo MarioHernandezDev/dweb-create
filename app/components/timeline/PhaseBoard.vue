@@ -270,7 +270,7 @@ async function bulkDelete() {
 
       <section v-for="phase in phases" :key="phase" :ref="(el) => setPhaseSectionRef(phase, el)" class="board-col flex flex-col min-w-0 xl:max-w-[20rem]" :data-status="phase">
         <div class="mb-3">
-          <div class="flex items-center gap-2 px-0.5">
+          <div class="flex items-center gap-1.5 px-0.5">
             <h2 class="board-col__title">{{ statusMeta[phase].label }}</h2>
             <span
               class="flex items-center justify-center size-4 rounded-full text-[var(--color-text-faint)] cursor-help" role="img" tabindex="0"

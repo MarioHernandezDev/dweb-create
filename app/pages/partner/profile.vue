@@ -172,7 +172,7 @@ const accountOwnerLine = computed(() => {
   if (!owner || owner === 'Usuario') return email ?? 'Cuenta de partner'
   return `Cuenta de ${owner}`
 })
-const previewName = computed(() => partner.value?.name || user.value?.email || 'Tu empresa')
+const previewName = computed(() => partner.value?.name || user.value?.email || 'Tu marca')
 function rangeText(min: number | string | null, max: number | string | null) {
   const a = Number(min) || 0
   const b = Number(max) || 0
@@ -207,7 +207,7 @@ const heroRange = computed(() => rangeText(
   <AppShell role="partner" title="Perfil" full-width>
     <div class="settings">
       <ProfileHero
-        :name="partner?.name || 'Tu empresa'" :subtitle="accountOwnerLine"
+        :name="partner?.name || 'Tu marca'" :subtitle="accountOwnerLine"
         :cover-url="partner?.coverUrl ?? null" :cover-seed="partner?.id ?? 'partner'"
         :avatar-url="avatarUrl" :initials="initialsFromName(partner?.name ?? '?')" :hue="hueFromString(partner?.name ?? '')"
         :upload="uploadAvatar" :remove="removeAvatar"

@@ -60,7 +60,7 @@ function mapRow(row: CollabRequestRow): CollabRequest {
     budgetCents: row.budget_cents,
     paidAt: row.paid_at,
     partnerId: row.partner_id,
-    partnerName: row.partners?.company_name ?? 'Partner',
+    partnerName: row.partners?.company_name ?? 'Marca',
     partnerProfileId: row.partners?.profile_id ?? null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,

@@ -16,8 +16,8 @@ export const roleMeta: Record<Role, { label: string; description: string; home: 
     icon: 'ph:sparkle-fill'
   },
   partner: {
-    label: 'Partner',
-    description: 'Contactas a un creador de contenido y apruebas el contenido.',
+    label: 'Marca',
+    description: 'Encuentras creadores, acuerdas las condiciones y apruebas cada entrega.',
     home: '/partner',
     icon: 'ph:user-circle-fill'
   }

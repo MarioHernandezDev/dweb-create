@@ -212,7 +212,7 @@ async function send() {
   }
 }
 
-const roleLabel = computed(() => (conversation.value?.otherRole === 'partner' ? 'Empresa' : 'Creador de contenido'))
+const roleLabel = computed(() => (conversation.value?.otherRole === 'partner' ? 'Marca' : 'Creador de contenido'))
 </script>
 
 <template>

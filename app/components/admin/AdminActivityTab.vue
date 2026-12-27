@@ -32,7 +32,7 @@ function exportCsv() {
       <div class="relative">
         <Icon name="ph:magnifying-glass-bold" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[var(--color-text-faint)]" />
         <label class="sr-only" for="a-q">Buscar en la actividad</label>
-        <input id="a-q" v-model="filters.q" type="search" class="input w-full pl-9" placeholder="Buscar nombre, empresa, acción…">
+        <input id="a-q" v-model="filters.q" type="search" class="input w-full pl-9" placeholder="Buscar nombre, marca, acción…">
       </div>
       <label class="grid gap-1 text-micro text-[var(--color-text-faint)]">Desde<input v-model="filters.from" type="date" class="input"></label>
       <label class="grid gap-1 text-micro text-[var(--color-text-faint)]">Hasta<input v-model="filters.to" type="date" class="input"></label>

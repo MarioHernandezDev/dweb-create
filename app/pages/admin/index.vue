@@ -214,7 +214,7 @@ async function logout() {
             <p class="font-display text-lg text-[var(--color-text)]">{{ discoveryAnalytics.byMode.filters }} / {{ discoveryAnalytics.byMode.ai }}</p>
           </BaseCard>
           <BaseCard radius="lg" padding="md">
-            <p class="text-micro text-[var(--color-text-faint)] mb-1">Creadores vs. partners</p>
+            <p class="text-micro text-[var(--color-text-faint)] mb-1">Creadores / marcas</p>
             <p class="font-display text-lg text-[var(--color-text)]">{{ discoveryAnalytics.byRole.creator }} / {{ discoveryAnalytics.byRole.partner }}</p>
           </BaseCard>
         </div>
@@ -245,7 +245,7 @@ async function logout() {
             <div v-for="(q, i) in discoveryAnalytics.recentQueries" :key="i" class="flex items-start justify-between gap-3 py-2 border-b border-[var(--color-hairline)] last:border-0">
               <div class="min-w-0">
                 <p class="text-sm text-[var(--color-text)]">"{{ q.queryText }}"</p>
-                <p class="text-micro text-[var(--color-text-faint)] mt-0.5">{{ q.role === 'creator' ? 'Creador' : 'Partner' }} · {{ relativeTime(q.createdAt) }}</p>
+                <p class="text-micro text-[var(--color-text-faint)] mt-0.5">{{ q.role === 'creator' ? 'Creador' : 'Marca' }} · {{ relativeTime(q.createdAt) }}</p>
               </div>
               <span class="shrink-0 text-micro text-[var(--color-text-faint)]">{{ q.resultsCount }} resultado{{ q.resultsCount === 1 ? '' : 's' }}</span>
             </div>

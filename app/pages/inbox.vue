@@ -85,7 +85,7 @@ async function open(n: NotificationGroup<AppNotification>) {
 </script>
 
 <template>
-  <AppShell :role="myRole" title="Bandeja de entrada" subtitle="Lo que te toca y los avisos de tu cuenta">
+  <AppShell :role="myRole" title="Bandeja" subtitle="Lo que te toca y los avisos de tu cuenta">
     <div class="list-toolbar">
       <SegmentedTabs v-model="tab" :options="tabs" />
       <BaseButton v-if="hasUnread && tab !== 'tasks'" variant="ghost" size="sm" icon="ph:checks-bold" @click="markAllRead">Marcar todo como leído</BaseButton>

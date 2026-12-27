@@ -22,9 +22,9 @@ const summary = computed(() => weekDaysSummary(props.days) + (props.overdue ? ` 
         v-for="(d, i) in days" :key="d.full" class="week-chart__col" :class="d.today && 'is-today'"
         :style="{ '--pending': d.pending, '--done': d.done, '--i': i }"
       >
-        <span class="week-chart__value">{{ d.pending + d.done || '' }}</span>
         <div class="week-chart__track">
           <span class="week-chart__bar">
+            <span class="week-chart__value">{{ d.pending + d.done || '' }}</span>
             <span class="week-chart__seg week-chart__seg--done" />
             <span class="week-chart__seg week-chart__seg--pending" />
           </span>
