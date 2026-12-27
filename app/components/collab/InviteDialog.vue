@@ -7,7 +7,7 @@ import { sanitizeInviteTemplate, type InviteTemplateData } from '~/utils/proposa
  * «Proponer colaboración» de una marca a un creador (hoja con el formulario de solicitud). Compartido por Descubrir y por el
  * perfil público del creador («Proponer colaboración»). Las condiciones opcionales quedan fijadas al enviar.
  */
-const props = defineProps<{ target: DiscoveryResult | null }>()
+const props = defineProps<{ target: DiscoveryResult | null; packageId?: string | null }>()
 const sheetOpen = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ sent: [] }>()
 
@@ -61,19 +61,18 @@ function applyTemplate(raw: unknown) {
   termsOpen.value = !!(t.scopeNotes || t.usageRights || t.campaignGoal || t.targetAudience || t.tone || t.revisionsIncluded !== null || t.exclusivity)
 }
 
-// Partir de un paquete suyo: importe y entregables salen de él; el mensaje solo si aún está vacío (o era el automático).
-let autoMessage = ''
+// Partir de un paquete suyo: rellena mensaje, importe y entregables.
+// Al cambiar o quitar el paquete se va lo que él puso; lo que la persona haya escrito se respeta.
+let auto = { message: '', budget: null as number | null, scope: '' }
 function applyPackage(pkg: Package | null) {
-  if (!pkg) {
-    if (message.value === autoMessage) message.value = ''
-    return
-  }
-  budgetEuros.value = Math.round(pkg.priceCents / 100)
-  scopeNotes.value = pkg.deliverables.join(', ')
-  if (scopeNotes.value) termsOpen.value = true
-  const text = `Me interesa tu paquete «${pkg.title}».`
-  if (!message.value.trim() || message.value === autoMessage) message.value = text
-  autoMessage = text
+  const next = pkg
+    ? { message: `Me interesa tu paquete «${pkg.title}».`, budget: Math.round(pkg.priceCents / 100), scope: pkg.deliverables.join(', ') }
+    : { message: '', budget: null, scope: '' }
+  if (!message.value.trim() || message.value === auto.message) message.value = next.message
+  if (!budgetEuros.value || budgetEuros.value === auto.budget) budgetEuros.value = next.budget
+  if (!scopeNotes.value.trim() || scopeNotes.value === auto.scope) scopeNotes.value = next.scope
+  if (next.scope) termsOpen.value = true
+  auto = next
 }
 
 const sendError = ref('')
@@ -124,7 +123,7 @@ async function send() {
 <template>
   <BottomSheet v-model="sheetOpen" :title="target ? `Proponer colaboración a ${target.name}` : 'Proponer colaboración'">
       <template v-if="sheetStage === 'form'">
-        <PackagePicker v-if="sheetOpen" :profile-id="target?.profileId ?? null" kind="paquetes" @pick="applyPackage" />
+        <PackagePicker v-if="sheetOpen" :profile-id="target?.profileId ?? null" :initial-id="packageId" kind="paquetes" @pick="applyPackage" />
         <ProposalTemplateBar kind="invite" :current="{ ...templateData }" @apply="applyTemplate" />
         <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5" for="campaign-name">Nombre de la campaña <span class="font-normal">(opcional)</span></label>
         <input id="campaign-name" v-model="campaignName" maxlength="80" placeholder="Ej.: Lanzamiento de primavera" class="input w-full h-11 mb-4">

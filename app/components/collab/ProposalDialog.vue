@@ -15,7 +15,7 @@ import { sanitizeProposalTemplate, type ProposalTemplateData } from '~/utils/pro
  * Los entregables y el uso se guardan en los campos que ya tiene la colaboración (`scope_notes`,
  * `usage_rights`): quedan fijados al enviar, como el resto de condiciones (un trigger lo garantiza).
  */
-const props = defineProps<{ target: DiscoveryResult | null }>()
+const props = defineProps<{ target: DiscoveryResult | null; packageId?: string | null }>()
 const open = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ sent: [] }>()
 
@@ -77,16 +77,13 @@ function applyTemplate(raw: unknown) {
 }
 
 // Responder a una necesidad suya: el importe que publicó y un mensaje de partida, todo editable.
-let autoMessage = ''
+// Al cambiarla o quitarla se va lo que ella puso; lo que la persona haya escrito se respeta.
+let auto = { message: '', rate: null as number | null }
 function applyPackage(pkg: Package | null) {
-  if (!pkg) {
-    if (message.value === autoMessage) message.value = ''
-    return
-  }
-  rateEuros.value = Math.round(pkg.priceCents / 100)
-  const text = `Respondo a vuestra necesidad «${pkg.title}».`
-  if (!message.value.trim() || message.value === autoMessage) message.value = text
-  autoMessage = text
+  const next = pkg ? { message: `Respondo a vuestra necesidad «${pkg.title}».`, rate: Math.round(pkg.priceCents / 100) } : { message: '', rate: null }
+  if (!message.value.trim() || message.value === auto.message) message.value = next.message
+  if (!rateEuros.value || rateEuros.value === auto.rate) rateEuros.value = next.rate
+  auto = next
 }
 
 const loEuros = computed(() => (props.target?.minCents ? Math.round(props.target.minCents / 100) : null))
@@ -176,7 +173,7 @@ async function send() {
     <div v-if="stage === 'form' && target" class="proposal">
       <div class="proposal__form">
         <p class="proposal__sub">{{ target.categories.slice(0, 2).join(' · ') }}{{ target.categories.length ? ' · ' : '' }}Rango habitual {{ rangeLabel }}</p>
-        <PackagePicker v-if="open" :profile-id="target.profileId" kind="necesidades" @pick="applyPackage" />
+        <PackagePicker v-if="open" :profile-id="target.profileId" :initial-id="packageId" kind="necesidades" @pick="applyPackage" />
         <ProposalTemplateBar kind="proposal" :current="{ ...templateData }" @apply="applyTemplate" />
 
         <div class="proposal__rate">

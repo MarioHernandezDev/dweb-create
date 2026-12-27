@@ -4,7 +4,7 @@ import type { Package } from '~/composables/usePackages'
 
 /**
  * Paquete de un perfil: lo que se ofrece, qué incluye y el precio. En el perfil
- * público lleva «Hacer oferta»; en el propio (`editable`), el interruptor de
+ * público lleva «Proponer»; en el propio (`editable`), el interruptor de
  * activo y las acciones de gestión. Aspecto en assets/css/components/package.css.
  */
 const props = defineProps<{ pkg: Package; editable?: boolean; pendingOffers?: number; dragHandle?: boolean; showcase?: boolean }>()
@@ -31,7 +31,7 @@ const isShowcase = computed(() => props.showcase || !props.editable)
       </ul>
     </div>
     <div v-if="!showcase" class="package__foot">
-      <BaseButton variant="primary" size="md" block data-make-offer @click="$emit('offer', pkg)">Hacer oferta</BaseButton>
+      <BaseButton variant="primary" size="md" block data-make-offer @click="$emit('offer', pkg)">Proponer</BaseButton>
     </div>
   </article>
 
@@ -78,7 +78,7 @@ const isShowcase = computed(() => props.showcase || !props.editable)
           <BaseButton variant="destructive" size="sm" @click="$emit('delete', pkg)">Eliminar</BaseButton>
         </span>
       </template>
-      <BaseButton v-else variant="primary" size="sm" block @click="$emit('offer', pkg)">Hacer oferta</BaseButton>
+      <BaseButton v-else variant="primary" size="sm" block @click="$emit('offer', pkg)">Proponer</BaseButton>
     </div>
   </article>
 </template>

@@ -6,7 +6,7 @@ import type { Package } from '~/composables/usePackages'
  * «Partir de uno de sus paquetes» dentro de la propuesta (los dos roles). Opcional: solo rellena el formulario, que
  * se puede cambiar antes de enviar. Si la otra parte no tiene paquetes publicados, no ocupa sitio.
  */
-const props = defineProps<{ profileId: string | null; kind: 'paquetes' | 'necesidades' }>()
+const props = defineProps<{ profileId: string | null; kind: 'paquetes' | 'necesidades'; initialId?: string | null }>()
 const emit = defineEmits<{ pick: [pkg: Package | null] }>()
 
 const { listPackagesOf } = usePackages()
@@ -18,7 +18,11 @@ watch(() => props.profileId, async (id) => {
   picked.value = null
   if (!id) return
   const found = await listPackagesOf(id)
-  if (props.profileId === id) list.value = found
+  if (props.profileId !== id) return
+  list.value = found
+  // Se llega desde el botón de un paquete concreto: ya viene elegido.
+  const initial = found.find((p) => p.id === props.initialId)
+  if (initial) pick(initial)
 }, { immediate: true })
 
 function pick(pkg: Package) {

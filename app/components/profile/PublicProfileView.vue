@@ -241,7 +241,7 @@ const websiteHost = computed(() => { try { return new URL(props.profile.website 
             <EmptyState v-if="!packages.length" icon="ph:package" :title="isOwnProfile ? 'Aún no has publicado ningún paquete' : 'Sin paquetes publicados'" :description="isOwnProfile ? 'Los paquetes son lo que permite que te hagan ofertas directas: crea el primero en un minuto, con una plantilla.' : `Todavía no se le puede hacer una oferta — ${isPartner ? 'la marca' : 'el creador'} no ha publicado ningún paquete.`">
               <BaseButton v-if="isOwnProfile" :to="`/${profile.role}/packages?nuevo=1`" variant="primary" size="sm" icon="ph:plus-bold">{{ isPartner ? 'Crear una necesidad' : 'Crear mi primer paquete' }}</BaseButton>
             </EmptyState>
-            <div v-else class="pub__packages"><PackageCard v-for="pkg in packages" :key="pkg.id" :pkg="pkg" :showcase="isOwnProfile" @offer="emit('offer', $event)" /></div>
+            <div v-else class="pub__packages"><PackageCard v-for="pkg in packages" :key="pkg.id" :pkg="pkg" :showcase="!canCollaborate" @offer="emit('offer', $event)" /></div>
           </section>
         </template>
 
