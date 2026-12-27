@@ -422,9 +422,9 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('entregables y reglas de apr
     expect((await rpc(partner, 'reopen_deliverable', { p_deliverable_id: d2!.id, p_reason: 'ya está completada' })).error).not.toBeNull()
   })
 
-  it('modo libre: sin entregables el cierre funciona como siempre', async () => {
+  it('modo libre: sin entregables, la marca puede cerrar directamente', async () => {
     const cid = await newCollab()
-    expect((await rpc(creator, 'mark_collaboration_completed', { p_collaboration_id: cid })).error).toBeNull()
+    expect((await rpc(partner, 'mark_collaboration_completed', { p_collaboration_id: cid })).error).toBeNull()
   })
 
   it('D1: la marca define entregables una vez; el creador los confirma antes de que sean exigibles', async () => {

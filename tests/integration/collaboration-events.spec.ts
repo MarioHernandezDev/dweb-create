@@ -67,7 +67,7 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('cronología de colaboracion
 
     // Entrega: envío, cambios pedidos, reenvío, aprobación
     const post = await creator.client.from('posts').insert({
-      creator_id: creatorRowId, collaboration_id: id, title: '[test-eventos] pieza', content_type: 'reel', platform: 'instagram',
+      creator_id: creatorRowId, collaboration_id: id, title: '[test-eventos] pieza', caption: 'Texto de la pieza', content_type: 'reel', platform: 'instagram',
       status: 'in_production', due_date: new Date(Date.now() + 5 * 86400000).toISOString()
     } as never).select('id').single()
     expect(post.error).toBeNull()

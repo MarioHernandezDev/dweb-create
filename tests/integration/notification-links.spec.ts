@@ -48,6 +48,7 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('enlaces de notificación (S
     if (!admin) return
     for (const id of collabIds) {
       await admin.from('collaboration_ratings').delete().eq('collaboration_id', id)
+      await admin.from('posts').delete().eq('collaboration_id', id)
       await admin.from('collaborations').delete().eq('id', id)
     }
   })
@@ -82,7 +83,17 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('enlaces de notificación (S
 
   it('mark_collaboration_completed por el CREADOR notifica al partner con link a la colaboración', async () => {
     if (!creator) return
+    if (!partner) return
     const id = await makeCollab('accepted')
+    // El creador cierra con una entrega aprobada (ver 20261228110000_completion_needs_delivery.sql).
+    const post = await creator.client.from('posts').insert({
+      creator_id: creatorRowId, collaboration_id: id, title: '[TEST notification-links] pieza', caption: 'Texto', content_type: 'reel', platform: 'instagram',
+      status: 'in_production', due_date: new Date(Date.now() + 86_400_000).toISOString()
+    }).select('id').single()
+    if (post.error) throw post.error
+    const postId = (post.data as { id: string }).id
+    expect((await creator.client.from('posts').update({ status: 'ready_for_review' }).eq('id', postId)).error).toBeNull()
+    expect((await partner.client.rpc('approve_post', { target_post_id: postId })).error).toBeNull()
     const since = await serverMark()
 
     const { error } = await creator.client.rpc('mark_collaboration_completed', { p_collaboration_id: id })

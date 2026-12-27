@@ -187,8 +187,8 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('flujo de colaboraciones · 
   it('C-09: completar dos veces — la segunda falla sin tocar nada', async () => {
     if (!creator || !partner) return
     const collabId = await makeCollab('accepted')
-    expect((await creator.client.rpc('mark_collaboration_completed', { p_collaboration_id: collabId })).error).toBeNull()
-    const again = await partner.client.rpc('mark_collaboration_completed', { p_collaboration_id: collabId })
+    expect((await partner.client.rpc('mark_collaboration_completed', { p_collaboration_id: collabId })).error).toBeNull()
+    const again = await creator.client.rpc('mark_collaboration_completed', { p_collaboration_id: collabId })
     expect(again.error?.message).toMatch(/aceptada o en curso/i)
   })
 })
