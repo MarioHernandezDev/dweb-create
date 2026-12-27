@@ -11,6 +11,9 @@ const { resolveMyProfileId } = useMyProfileId()
 const { open: tourOpen } = useOnboardingTour()
 const { termsPending } = useAccountState()
 
+// Solo cuando se ve de verdad: el Escape que cierra el recorrido no debe llevarse también este aviso.
+const noticeVisible = computed(() => phase.value === 'notice' && !tourOpen.value && !termsPending.value)
+
 const INTRO_MS = 2600
 const INTRO_REDUCED_MS = 900
 
@@ -42,7 +45,7 @@ function closeNotice() {
 function onKeydown(e: KeyboardEvent) {
   if (e.key !== 'Escape') return
   if (phase.value === 'intro') afterIntro()
-  else if (phase.value === 'notice') closeNotice()
+  else if (noticeVisible.value) closeNotice()
 }
 
 onMounted(async () => {
@@ -86,7 +89,7 @@ onUnmounted(() => {
       leave-active-class="transition-opacity duration-150 ease-[var(--ease-spring)]" leave-to-class="opacity-0"
     >
       <div
-        v-if="phase === 'notice' && !tourOpen && !termsPending" class="launch-notice" role="status" aria-labelledby="launch-notice-title" data-launch-notice
+        v-if="noticeVisible" class="launch-notice" role="status" aria-labelledby="launch-notice-title" data-launch-notice
       >
         <!-- Ya no es un diálogo que bloquea la pantalla: es un aviso en la esquina que se puede ignorar o cerrar. -->
         <span class="launch-notice__icon"><Icon name="ph:gift-bold" class="size-5" /></span>
