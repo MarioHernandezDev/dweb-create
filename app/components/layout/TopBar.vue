@@ -44,7 +44,7 @@ const { avatarUrl, initials: myInitials, hue: myHue } = useMyAvatar()
 <template>
   <header class="topbar">
     <IconButton v-if="showBack" icon="ph:arrow-left-bold" label="Volver" class="md:hidden -ml-1" @click="router.back()" />
-    <BrandMark v-else :wordmark="false" :size="32" label="" class="md:hidden" />
+    <BrandMark v-else :wordmark="false" :size="32" label="" class="md:hidden mr-2" />
 
     <div class="min-w-0 flex-1">
       <h1 class="topbar__title">{{ title }}</h1>

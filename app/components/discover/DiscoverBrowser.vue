@@ -5,6 +5,7 @@ import type { PackageSummary } from '~/composables/usePackages'
 import type { DiscoveryResult } from '~/composables/useDiscover'
 import { platformMeta } from '~/utils/mock-data'
 import { prefersReducedMotion } from '~/composables/useGsap'
+import { completeFirst, isFichaIncomplete } from '~/utils/ficha'
 import { matchesClientFilters, sortResults, SORT_LABELS, COLLAB_TYPES, type DiscoverSort, type ResponseFilter } from '~/utils/discover-view'
 import type { SavedSearch } from '~/composables/useSavedSearches'
 
@@ -150,7 +151,9 @@ const platformCounts = computed(() => {
   }
   return counts
 })
-const filtered = computed(() => sortResults(
+// Por afinidad, las fichas a medias van al final y nunca salen como recomendadas: proponerles a ciegas no ayuda a nadie.
+const filtered = computed(() => (sort.value === 'affinity' ? completeFirst(sorted.value) : sorted.value))
+const sorted = computed(() => sortResults(
   byName.value
     .filter((r) => matchesClientFilters(r, { platforms: platforms.value, response: response.value, types: types.value, verifiedOnly: verifiedOnly.value }))
     .filter((r) => !withPackages.value || !!pkgSummary.value[r.profileId]),
@@ -177,7 +180,7 @@ const countNote = computed(() => (sort.value === 'affinity'
   : `orden: ${SORT_LABELS[sort.value].toLowerCase()}`))
 const scoreMeaningful = computed(() => selectedCategories.value.length > 0 || results.value.some((r) => r.reason))
 // Recomendados: los 3 primeros, solo con criterio y sin búsqueda por nombre.
-const featured = computed(() => (scoreMeaningful.value && sort.value === 'affinity' && !nameQuery.value.trim() ? filtered.value.slice(0, 3) : []))
+const featured = computed(() => (scoreMeaningful.value && sort.value === 'affinity' && !nameQuery.value.trim() ? filtered.value.filter((r) => !isFichaIncomplete(r)).slice(0, 3) : []))
 const rest = computed(() => filtered.value.slice(featured.value.length))
 const visibleRest = computed(() => rest.value.slice(0, visibleCount.value))
 const hasMore = computed(() => rest.value.length > visibleCount.value)

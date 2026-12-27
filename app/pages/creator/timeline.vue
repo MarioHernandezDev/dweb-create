@@ -70,7 +70,7 @@ async function onMove(post: Post, status: PostStatus) {
   await changeStatus(post, status)
 }
 
-// El resumen y el calendario trabajan sobre lo mismo que el tablero: mismos filtros, sin el de estado.
+// La semana y el calendario trabajan sobre lo mismo que el tablero: mismos filtros, sin el de estado.
 const visiblePosts = computed(() => filterPosts(posts.value, filters.value, { ignoreStatus: true }))
 
 // Ficha rápida al pulsar una publicación del resumen semanal o del calendario (el tablero tiene la suya).
@@ -102,12 +102,11 @@ async function onRemove(post: Post) {
       </p>
     </div>
 
-    <PostSummary v-if="view !== 'lista' && posts.length" :posts="visiblePosts" @open="openEdit" />
-
     <PhaseBoard v-if="view === 'tablero'" v-model:filters="filters" @create="composerOpen = true" />
 
     <template v-else-if="view === 'calendario'">
       <PostFilterBar v-if="posts.length" v-model:filters="filters" :collabs="collabRequests" :posts="posts" class="mb-4" />
+      <PostSummary v-if="posts.length" :posts="visiblePosts" @open="openEdit" />
       <PostCalendar :posts="visiblePosts" @open="openEdit" @reschedule="reschedule" @create="createOn" />
     </template>
 

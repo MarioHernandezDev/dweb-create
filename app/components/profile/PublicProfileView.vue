@@ -57,31 +57,35 @@ const { isSaved, toggleSave, toggling, ensureIdsLoaded } = useSavedProfiles()
 onMounted(() => { if (!props.guest) ensureIdsLoaded() })
 const saved = computed(() => isSaved(props.profile.role, props.profile.id))
 
+// ---- Audiencia declarada ----
+const audience = computed(() => audienceFromDb(props.profile.audience))
+const audienceDeclared = computed(() => hasAudience(props.profile.audience))
+const typeLabels = computed(() => props.profile.collaborationTypes.map((v) => COLLAB_TYPES.find((c) => c.value === v)?.label ?? v))
+
 // ---- Pestañas ----
 type Tab = 'content' | 'about' | 'audience' | 'packages' | 'collabs' | 'similar'
+// Una pestaña vacía solo la ve el dueño (le dice qué falta por rellenar); a los demás se les esconde.
 const tabs = computed(() => {
-  const t: { value: Tab; label: string }[] = isPartner.value
-    ? [{ value: 'about', label: 'Sobre la marca' }]
-    : [{ value: 'content', label: 'Contenido' }, { value: 'audience', label: 'Audiencia' }]
-  // Sin sesión solo se enseña lo público: ni audiencia, ni catálogo con precios, ni colaboraciones.
-  if (props.guest) return t.filter((x) => x.value !== 'audience')
-  if (!props.isOwnProfile || props.packages.length) {
-    // Los paquetes son lo que permite colaborar: cuando existen van PRIMERO (y son la pestaña con la que se abre el
-    // perfil), no escondidos como una pestaña más detrás del contenido.
-    const pkgTab = { value: 'packages' as Tab, label: `${isPartner.value ? 'Necesidades' : 'Paquetes'}${props.packages.length ? ` (${props.packages.length})` : ''}` }
-    if (props.packages.length) t.unshift(pkgTab)
-    else t.push(pkgTab)
-  }
-  t.push({ value: 'collabs', label: isPartner.value ? 'Creadores colaboradores' : 'Marcas colaboradoras' })
-  t.push({ value: 'similar', label: isPartner.value ? 'Marcas similares' : 'Creadores similares' })
-  return t
+  const own = props.isOwnProfile
+  const packagesLabel = `${isPartner.value ? 'Necesidades' : 'Paquetes'}${props.packages.length ? ` (${props.packages.length})` : ''}`
+  const t: { value: Tab; label: string; show: boolean }[] = [
+    // Los paquetes son lo que permite colaborar: cuando existen van PRIMERO y son la pestaña con la que se abre el perfil.
+    { value: 'packages', label: packagesLabel, show: !props.guest && props.packages.length > 0 },
+    { value: 'about', label: 'Sobre la marca', show: isPartner.value && (own || !!props.profile.lookingFor || typeLabels.value.length > 0) },
+    { value: 'content', label: 'Contenido', show: !isPartner.value && (own || props.content.length > 0) },
+    { value: 'audience', label: 'Audiencia', show: !isPartner.value && !props.guest && (own || audienceDeclared.value) },
+    { value: 'collabs', label: isPartner.value ? 'Creadores colaboradores' : 'Marcas colaboradoras', show: !props.guest && (own || props.collabs.length > 0) },
+    { value: 'similar', label: isPartner.value ? 'Marcas similares' : 'Creadores similares', show: !props.guest && props.similar.length > 0 }
+  ]
+  return t.filter((x) => x.show).map(({ value, label }) => ({ value, label }))
 })
 // Resumen para la tarjeta lateral: cuántos paquetes y desde cuánto.
 const packagesFrom = computed(() => (props.packages.length ? Math.min(...props.packages.map((p) => p.priceCents)) : null))
 const route = useRoute()
 const router = useRouter()
-const tab = ref<Tab>(tabs.value.find((t) => t.value === route.query.seccion)?.value ?? tabs.value[0]!.value)
-function setTab(v: string) { tab.value = v as Tab; router.replace({ query: { ...route.query, seccion: v } }) }
+const picked = ref(String(route.query.seccion ?? ''))
+const tab = computed<Tab | null>(() => tabs.value.find((t) => t.value === picked.value)?.value ?? tabs.value[0]?.value ?? null)
+function setTab(v: string) { picked.value = v; router.replace({ query: { ...route.query, seccion: v } }) }
 
 // ---- Contenido destacado ----
 const typeFilter = ref('')
@@ -90,13 +94,9 @@ const TYPE_LABEL: Record<string, string> = { video: 'Vídeo', reel: 'Reel', caro
 const shownContent = computed(() => props.content.filter((c) => !typeFilter.value || c.contentType === typeFilter.value))
 const isVideo = (c: PublicContentItem) => c.contentType === 'video' || c.contentType === 'reel'
 
-// ---- Audiencia declarada ----
-const audience = computed(() => audienceFromDb(props.profile.audience))
-const audienceDeclared = computed(() => hasAudience(props.profile.audience))
 const genderRows = computed(() => [{ k: 'Mujeres', v: audience.value.gender.female }, { k: 'Hombres', v: audience.value.gender.male }, { k: 'Otros', v: audience.value.gender.other }].filter((g) => g.v > 0))
 
 const fmtMonth = (d: string) => new Date(d).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })
-const typeLabels = computed(() => props.profile.collaborationTypes.map((v) => COLLAB_TYPES.find((c) => c.value === v)?.label ?? v))
 const websiteHost = computed(() => { try { return new URL(props.profile.website ?? '').host.replace(/^www\./, '') } catch { return props.profile.website } })
 </script>
 
@@ -184,13 +184,14 @@ const websiteHost = computed(() => { try { return new URL(props.profile.website 
           <p v-if="chatError" class="pub__error" role="alert">{{ chatError }}</p>
           <p v-if="!packages.length" class="pp__muted pp__nopkg" data-no-packages-note>{{ isPartner ? 'Todavía no ha publicado necesidades' : 'Todavía no ha publicado paquetes' }}: aún no se le puede hacer una oferta directa, pero puedes {{ canCollaborate ? 'proponerle una colaboración o ' : '' }}escribirle.</p>
         </div>
-        <SegmentedTabs :model-value="tab" :options="tabs" label="Secciones del perfil" class="pp__tabs" @update:model-value="setTab" />
+        <SegmentedTabs v-if="tab && tabs.length > 1" :model-value="tab" :options="tabs" label="Secciones del perfil" class="pp__tabs" @update:model-value="setTab" />
       </header>
 
       <!-- Contenido -->
       <div class="pp__content">
+        <p v-if="!tab" class="pp__empty" data-profile-empty>{{ profile.name }} todavía está completando su perfil.</p>
         <!-- Contenido destacado (creador) -->
-        <template v-if="tab === 'content'">
+        <template v-else-if="tab === 'content'">
           <section class="pp__panel" aria-labelledby="pp-content">
             <header class="pp__panel-head">
               <h2 id="pp-content">Contenido del creador</h2>

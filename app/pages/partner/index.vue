@@ -102,7 +102,7 @@ const hero = computed(() => {
       eyebrow: 'Solicitud pendiente',
       title: lastProposers.value[request.id] ? `${request.creatorName ?? 'El creador'} te ha respondido con otro presupuesto` : `${request.creatorName ?? 'Un creador'} quiere colaborar contigo`,
       description: proposalLine(request.id, request.budgetCents, request.brief),
-      ctaLabel: 'Responder', ctaTo: '/partner/requests', actionPostId: undefined
+      ctaLabel: 'Responder', ctaTo: `/partner/collaborations/${request.id}`, actionPostId: undefined
     }
   }
   if (!collaborations.value[0]?.creatorName) {

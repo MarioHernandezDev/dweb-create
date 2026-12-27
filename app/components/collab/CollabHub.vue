@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { collaborationStatusMeta } from '~/utils/status'
 import { formatMoney } from '~/utils/money'
-import { COLLAB_PHASES, readyPostCount } from '~/utils/collab-phase'
+import { collabColumn, collabColumns, readyPostCount } from '~/utils/collab-phase'
 import { toCsv, downloadCsv } from '~/utils/csv'
 import { buildIcs } from '~/utils/ics'
 import { downloadIcs } from '~/utils/ics-download'
@@ -135,7 +135,7 @@ function exportIcs() {
 function exportCsv() {
   const list = view.value === 'solicitudes' ? [...pendingShown.value, ...historyShown.value] : activeShown.value
   const rows = list.map((c) => [
-    c.counterpart, c.title, collaborationStatusMeta[c.status].label, COLLAB_PHASES.find((p) => p.value === c.phase)?.label ?? '',
+    c.counterpart, c.title, collaborationStatusMeta[c.status].label, collabColumns(true, true).find((p) => p.value === collabColumn(c))?.label ?? '',
     c.budgetCents != null ? c.budgetCents / 100 : '', c.payment === 'paid' ? 'Pagado' : c.payment === 'pending' ? 'Por pagar' : '',
     c.createdAt.slice(0, 10), c.expiresAt?.slice(0, 10) ?? '', c.dueDate ?? '', c.scopeNotes ?? '', c.usageRights ?? ''
   ])

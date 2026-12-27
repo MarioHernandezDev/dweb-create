@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { formatEuros } from '~/utils/mock-data'
 import { PLATFORM_SHORT, fitSummary, responseLabel } from '~/utils/discover-view'
+import { initialsFromName, hueFromString } from '~/utils/avatar'
 import type { PackageSummary } from '~/composables/usePackages'
 import type { DiscoveryResult } from '~/composables/useDiscover'
 
 /**
  * Tarjeta de un perfil en Descubrir (creador o partner). Toda la tarjeta abre
  * el perfil (enlace extendido sobre el nombre: un solo enlace real, sin
- * botones dentro de botones); guardar, escribir y contactar quedan por encima.
+ * botones dentro de botones); guardar y contactar quedan por encima. Escribir se hace desde el perfil.
  * La portada carga optimizada y diferida; sin foto o mientras carga se ve el
- * tinte de CoverArt con la inicial.
+ * tinte de CoverArt.
  *
  * Los datos de actividad (responde en, colaboraciones, redes) vienen del servidor y
  * solo se enseñan cuando existen: nada se rellena por defecto.
@@ -47,35 +48,16 @@ const budgetLabel = computed(() => {
 const budgetCaption = computed(() => (props.kind === 'partner' ? 'Presupuesto' : 'Tarifa'))
 const fitText = computed(() => (props.fit ? fitSummary(props.result, props.fit) : null))
 const response = computed(() => responseLabel(props.result.responseHours))
-const initial = computed(() => (props.result.name.trim()[0] ?? '?').toUpperCase())
 // Ficha casi vacía (sin foto, texto, categorías ni importes): una tarjeta más baja, para que no ocupe tanto
 // espacio ni parezca rota entre las completas.
 const sparse = computed(() => !props.result.coverUrl && !props.result.bio && !props.result.categories.length && !budgetLabel.value)
 const imageFailed = ref(false)
-
-// «Enviar mensaje»: la misma RPC que «Iniciar chat» del perfil (respeta la privacidad del chat).
-const { openConversationWith } = useChat()
-const toast = useToast()
-const opening = ref(false)
-async function message() {
-  if (opening.value) return
-  opening.value = true
-  try {
-    const conversationId = await openConversationWith(props.result.profileId)
-    await navigateTo(`/chat/${conversationId}`)
-  } catch (e) {
-    toast.error(errorMessage(e, 'No se ha podido abrir el chat.'))
-  } finally {
-    opening.value = false
-  }
-}
 </script>
 
 <template>
   <article class="dcard" :class="[featured && 'dcard--featured', sparse && 'dcard--sparse']">
     <div class="dcard__media">
       <CoverArt :seed="result.id" />
-      <span class="dcard__initial" aria-hidden="true">{{ initial }}</span>
       <SmartImage
         v-if="result.coverUrl && !imageFailed" :src="result.coverUrl" :width="featured ? 640 : 440" :height="featured ? 400 : 275"
         :priority="priority" class="dcard__photo" @error="imageFailed = true"
@@ -97,8 +79,11 @@ async function message() {
       </div>
 
       <h3 class="dcard__name">
+        <BaseAvatar :initials="initialsFromName(result.name)" :hue="hueFromString(result.name)" size="sm" />
+        <span>
         <NuxtLink :to="`/profile/${kind}/${result.id}`" class="dcard__link">{{ result.name }}</NuxtLink>
         <Icon v-if="result.verified" name="ph:seal-check-fill" class="dcard__verified" title="Marca verificada por CIBERAN" aria-label="Marca verificada" />
+        </span>
       </h3>
 
       <p v-if="fitText" class="dcard__fit" data-card-fit><Icon name="ph:target-bold" class="size-4 shrink-0" />{{ fitText }}</p>
@@ -115,27 +100,15 @@ async function message() {
         <span v-for="p in result.platforms" :key="p" class="dcard__platform">{{ PLATFORM_SHORT[p] ?? p }}</span>
       </div>
 
-      <p v-if="packages" class="dcard__pkgs" data-card-packages>
-        <Icon name="ph:package-fill" class="size-4 shrink-0" />
-        <span v-if="packages.featured" class="truncate" data-card-featured>Destacado: {{ packages.featured.title }} · {{ formatEuros(packages.featured.priceCents) }}<template v-if="packages.count > 1"> · +{{ packages.count - 1 }} más</template></span>
-        <span v-else>{{ packages.count }} {{ kind === 'partner' ? (packages.count === 1 ? 'necesidad' : 'necesidades') : (packages.count === 1 ? 'paquete' : 'paquetes') }} · desde {{ formatEuros(packages.minCents) }}</span>
-      </p>
-      <!-- Siempre hay línea de importe: así las tarjetas se comparan fila a fila, también las que no lo indican. -->
-      <p v-if="budgetLabel" class="dcard__budget"><span>{{ budgetCaption }}</span><strong>{{ budgetLabel }}</strong></p>
+      <!-- Un solo importe por tarjeta, siempre en la misma línea: el de sus paquetes si los tiene; si no, su rango. -->
+      <p v-if="packages" class="dcard__budget" data-card-packages><span>{{ packages.count }} {{ kind === 'partner' ? (packages.count === 1 ? 'necesidad' : 'necesidades') : (packages.count === 1 ? 'paquete' : 'paquetes') }}{{ packages.count > 1 ? ' desde' : '' }}</span><strong>{{ formatEuros(packages.minCents) }}</strong></p>
+      <p v-else-if="budgetLabel" class="dcard__budget"><span>{{ budgetCaption }}</span><strong>{{ budgetLabel }}</strong></p>
       <p v-else class="dcard__budget dcard__budget--none"><span>{{ budgetCaption }}</span><span>Sin indicar</span></p>
     </div>
 
     <div class="dcard__foot">
       <span v-if="isPending" class="collab-status" data-status="requested">Pendiente de respuesta</span>
-      <template v-else>
-        <button
-          type="button" class="dcard__msg" :disabled="opening" :aria-label="`Enviar un mensaje a ${result.name}`" title="Enviar mensaje"
-          @click="message"
-        >
-          <Icon :name="opening ? 'ph:circle-notch-bold' : 'ph:envelope-simple'" class="size-5" :class="opening && 'animate-spin'" />
-        </button>
-        <BaseButton variant="primary" size="md" class="dcard__cta" @click="$emit('contact')">{{ ctaLabel }}</BaseButton>
-      </template>
+      <BaseButton v-else variant="primary" size="md" class="dcard__cta" @click="$emit('contact')">{{ ctaLabel }}</BaseButton>
     </div>
   </article>
 </template>
