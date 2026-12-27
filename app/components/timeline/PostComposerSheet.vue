@@ -348,8 +348,8 @@ watch(open, (value) => {
 
         <div class="composer__cols">
           <section class="composer__col" aria-label="Contenido">
-            <BaseField label="Título interno" hint="Solo para reconocerla en tu tablero." :error="errors['post-title']" v-slot="f">
-              <BaseInput v-bind="f" id="post-title" v-model="title" placeholder="Reel: rutina de escritorio" maxlength="120" autofocus />
+            <BaseField label="Título interno" field-id="post-title" hint="Solo para reconocerla en tu tablero." :error="errors['post-title']" v-slot="f">
+              <BaseInput v-bind="f" v-model="title" placeholder="Reel: rutina de escritorio" maxlength="120" autofocus />
             </BaseField>
             <BaseField label="Texto de la publicación" optional :count="caption.length" :max="2200" v-slot="f">
               <BaseTextarea v-bind="f" v-model="caption" rows="5" placeholder="Escribe el texto que acompañará a tu publicación…" maxlength="2200" />

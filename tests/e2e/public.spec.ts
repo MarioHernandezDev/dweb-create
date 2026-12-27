@@ -32,7 +32,8 @@ test.describe('Páginas públicas', () => {
     await page.goto('/login')
     await page.locator('[data-forgot-link]').click()
     await expect(page).toHaveURL(/\/forgot-password/)
-    await expect(page.getByLabel('Email')).toBeVisible()
+    // Durante la transición conviven las dos pantallas: se mira el formulario de la nueva.
+    await expect(page.getByRole('main').filter({ hasText: 'Recupera tu contraseña' }).getByLabel('Email')).toBeVisible()
   })
 
   test('páginas legales accesibles', async ({ page }) => {

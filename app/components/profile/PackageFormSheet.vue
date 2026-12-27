@@ -185,8 +185,8 @@ async function save() {
           </div>
         </section>
 
-        <BaseField label="Título" :error="errors['pkg-title']" v-slot="f">
-          <BaseInput v-bind="f" id="pkg-title" v-model="title" :placeholder="isCreator ? 'Ej. 1 Reel + 3 Stories' : 'Ej. Lanzamiento de producto'" maxlength="80" />
+        <BaseField label="Título" field-id="pkg-title" :error="errors['pkg-title']" v-slot="f">
+          <BaseInput v-bind="f" v-model="title" :placeholder="isCreator ? 'Ej. 1 Reel + 3 Stories' : 'Ej. Lanzamiento de producto'" maxlength="80" />
         </BaseField>
 
         <BaseField label="Descripción" optional hint="Qué incluye y cómo trabajas: es lo que decide a quien lo lee." v-slot="f">
@@ -210,8 +210,8 @@ async function save() {
           </div>
         </div>
 
-        <BaseField :label="isCreator ? 'Precio del paquete' : 'Presupuesto'" :hint="isCreator ? 'Lo que cobras por el paquete completo.' : 'Lo que estás dispuesto a invertir.'" :error="errors['pkg-price']" v-slot="f">
-          <BaseInput v-bind="f" id="pkg-price" v-model="priceInput" type="number" min="1" step="1" suffix="€" placeholder="300" />
+        <BaseField field-id="pkg-price" :label="isCreator ? 'Precio del paquete' : 'Presupuesto'" :hint="isCreator ? 'Lo que cobras por el paquete completo.' : 'Lo que estás dispuesto a invertir.'" :error="errors['pkg-price']" v-slot="f">
+          <BaseInput v-bind="f" v-model="priceInput" type="number" min="1" step="1" suffix="€" placeholder="300" />
         </BaseField>
 
         <div class="pform__group">
