@@ -19,7 +19,7 @@ function openContact(creator: DiscoveryResult) {
 
 <template>
   <AppShell role="partner" title="Descubrir" subtitle="Contacta directo con un creador de contenido" full-width>
-    <DiscoverBrowser kind="creator" cta-label="Contactar" :pending-ids="pendingCreatorIds" @contact="openContact" />
+    <DiscoverBrowser kind="creator" cta-label="Proponer" :pending-ids="pendingCreatorIds" @contact="openContact" />
 
     <InviteDialog v-model="sheetOpen" :target="target" @sent="refreshCollaborations" />
   </AppShell>

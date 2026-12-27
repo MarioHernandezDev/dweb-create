@@ -37,7 +37,7 @@ const emit = defineEmits<{ chat: []; offer: [pkg: Package]; copy: []; collaborat
 const isPartner = computed(() => props.profile.role === 'partner')
 const counterpartRole = computed<Role>(() => (isPartner.value ? 'creator' : 'partner'))
 const canCollaborate = computed(() => !props.isOwnProfile && !!props.myRole && props.myRole !== props.profile.role)
-const collaborateLabel = computed(() => (props.myRole === 'partner' ? 'Invitar a colaborar' : 'Proponer colaboración'))
+const collaborateLabel = 'Proponer colaboración'
 const backHref = computed(() => `/${props.myRole ?? 'creator'}/discover`)
 const editHref = computed(() => `/${props.profile.role}/profile?tab=ficha`)
 

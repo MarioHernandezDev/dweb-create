@@ -64,7 +64,7 @@ async function send() {
 
 <template>
   <BottomSheet
-    :model-value="modelValue" :title="stage === 'pick' ? 'Elige un paquete' : `Ofertar: ${selected?.title}`"
+    :model-value="modelValue" :title="stage === 'pick' ? 'Elige un paquete' : `Oferta por «${selected?.title}»`"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <template v-if="stage === 'pick'">

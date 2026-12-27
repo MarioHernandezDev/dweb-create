@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DiscoveryResult } from '~/composables/useDiscover'
 import { formatEuros } from '~/utils/mock-data'
+import type { Package } from '~/composables/usePackages'
 import { MARKETPLACE_FEE_RATE, platformFeeCents } from '~/utils/fees'
 import { responseLabel } from '~/utils/discover-view'
 import { buildDeliverablesSummary, USAGE_OPTIONS, type UsageOption } from '~/utils/proposal'
@@ -73,6 +74,19 @@ function applyTemplate(raw: unknown) {
   revisionsIncluded.value = t.revisionsIncluded
   exclusivity.value = t.exclusivity
   termsOpen.value = !!(t.campaignGoal || t.targetAudience || t.tone || t.revisionsIncluded !== null || t.exclusivity)
+}
+
+// Responder a una necesidad suya: el importe que publicó y un mensaje de partida, todo editable.
+let autoMessage = ''
+function applyPackage(pkg: Package | null) {
+  if (!pkg) {
+    if (message.value === autoMessage) message.value = ''
+    return
+  }
+  rateEuros.value = Math.round(pkg.priceCents / 100)
+  const text = `Respondo a vuestra necesidad «${pkg.title}».`
+  if (!message.value.trim() || message.value === autoMessage) message.value = text
+  autoMessage = text
 }
 
 const loEuros = computed(() => (props.target?.minCents ? Math.round(props.target.minCents / 100) : null))
@@ -158,10 +172,11 @@ async function send() {
 </script>
 
 <template>
-  <BottomSheet v-model="open" wide :title="target ? `Proponer a ${target.name}` : 'Proponer colaboración'">
+  <BottomSheet v-model="open" wide :title="target ? `Proponer colaboración a ${target.name}` : 'Proponer colaboración'">
     <div v-if="stage === 'form' && target" class="proposal">
       <div class="proposal__form">
         <p class="proposal__sub">{{ target.categories.slice(0, 2).join(' · ') }}{{ target.categories.length ? ' · ' : '' }}Rango habitual {{ rangeLabel }}</p>
+        <PackagePicker v-if="open" :profile-id="target.profileId" kind="necesidades" @pick="applyPackage" />
         <ProposalTemplateBar kind="proposal" :current="{ ...templateData }" @apply="applyTemplate" />
 
         <div class="proposal__rate">
@@ -259,7 +274,10 @@ async function send() {
       </span>
       <p class="text-base text-[var(--color-text)]">Propuesta enviada a {{ target?.name }}</p>
       <p class="text-sm text-[var(--color-text-muted)]">Te avisamos en cuanto responda.</p>
-      <BaseButton variant="secondary" @click="open = false">Cerrar</BaseButton>
+      <div class="flex flex-wrap justify-center gap-2 mt-2">
+        <BaseButton variant="secondary" @click="open = false">Cerrar</BaseButton>
+        <BaseButton to="/creator/requests?vista=solicitudes" variant="outline">Ver mis propuestas</BaseButton>
+      </div>
     </div>
   </BottomSheet>
 </template>

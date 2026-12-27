@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { DiscoveryResult } from '~/composables/useDiscover'
+import type { Package } from '~/composables/usePackages'
 import { sanitizeInviteTemplate, type InviteTemplateData } from '~/utils/proposal-templates'
 
 /**
- * «Contactar» de una marca a un creador (hoja con el formulario de solicitud). Compartido por Descubrir y por el
- * perfil público del creador («Invitar a colaborar»). Las condiciones opcionales quedan fijadas al enviar.
+ * «Proponer colaboración» de una marca a un creador (hoja con el formulario de solicitud). Compartido por Descubrir y por el
+ * perfil público del creador («Proponer colaboración»). Las condiciones opcionales quedan fijadas al enviar.
  */
 const props = defineProps<{ target: DiscoveryResult | null }>()
 const sheetOpen = defineModel<boolean>({ required: true })
@@ -60,6 +61,21 @@ function applyTemplate(raw: unknown) {
   termsOpen.value = !!(t.scopeNotes || t.usageRights || t.campaignGoal || t.targetAudience || t.tone || t.revisionsIncluded !== null || t.exclusivity)
 }
 
+// Partir de un paquete suyo: importe y entregables salen de él; el mensaje solo si aún está vacío (o era el automático).
+let autoMessage = ''
+function applyPackage(pkg: Package | null) {
+  if (!pkg) {
+    if (message.value === autoMessage) message.value = ''
+    return
+  }
+  budgetEuros.value = Math.round(pkg.priceCents / 100)
+  scopeNotes.value = pkg.deliverables.join(', ')
+  if (scopeNotes.value) termsOpen.value = true
+  const text = `Me interesa tu paquete «${pkg.title}».`
+  if (!message.value.trim() || message.value === autoMessage) message.value = text
+  autoMessage = text
+}
+
 const sendError = ref('')
 const { errors, check, reset: resetCheck } = useFormCheck(() => [
   { id: 'brief', missing: !message.value.trim(), message: 'Cuenta qué necesitas: es lo primero que leerá.' },
@@ -97,7 +113,7 @@ async function send() {
 
   if (insertError) {
     console.error('[contactar] fallo al enviar la solicitud:', insertError.message)
-    sendError.value = 'No se ha podido enviar la solicitud. Inténtalo de nuevo.'
+    sendError.value = 'No se ha podido enviar la propuesta. Inténtalo de nuevo.'
     return
   }
   sheetStage.value = 'sent'
@@ -106,14 +122,15 @@ async function send() {
 </script>
 
 <template>
-  <BottomSheet v-model="sheetOpen" :title="target ? `Contactar a ${target.name}` : 'Contactar'">
+  <BottomSheet v-model="sheetOpen" :title="target ? `Proponer colaboración a ${target.name}` : 'Proponer colaboración'">
       <template v-if="sheetStage === 'form'">
+        <PackagePicker v-if="sheetOpen" :profile-id="target?.profileId ?? null" kind="paquetes" @pick="applyPackage" />
         <ProposalTemplateBar kind="invite" :current="{ ...templateData }" @apply="applyTemplate" />
         <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5" for="campaign-name">Nombre de la campaña <span class="font-normal">(opcional)</span></label>
         <input id="campaign-name" v-model="campaignName" maxlength="80" placeholder="Ej.: Lanzamiento de primavera" class="input w-full h-11 mb-4">
-        <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5" for="brief">Cuéntales tu campaña</label>
+        <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5" for="brief">Qué necesitas</label>
         <textarea
-          id="brief" v-model="message" rows="4" placeholder="Qué necesitas y para cuándo…"
+          id="brief" v-model="message" rows="4" placeholder="Cuéntale la idea y para cuándo…"
           class="textarea w-full resize-none" :aria-invalid="!!errors.brief" aria-describedby="brief-error"
         />
         <FieldError for="brief" :message="errors.brief" />
@@ -193,7 +210,7 @@ async function send() {
           variant="primary" size="lg" class="w-full mt-4" :icon-spin="sending" :disabled="sending"
           @click="send"
         >
-          {{ sending ? 'Enviando…' : 'Enviar solicitud' }}
+          {{ sending ? 'Enviando…' : 'Enviar propuesta' }}
         </BaseButton>
       </template>
       <template v-else>
@@ -201,11 +218,11 @@ async function send() {
           <span class="flex items-center justify-center size-12 rounded-full bg-[var(--color-status-published)]/15 text-[var(--color-status-published)]">
             <Icon name="ph:paper-plane-tilt-fill" class="size-5" />
           </span>
-          <p class="text-base text-[var(--color-text)]">Solicitud enviada a {{ target?.name }}</p>
+          <p class="text-base text-[var(--color-text)]">Propuesta enviada a {{ target?.name }}</p>
           <p class="text-sm text-[var(--color-text-muted)]">Te avisamos en cuanto responda.</p>
           <div class="flex flex-wrap justify-center gap-2 mt-2">
             <BaseButton variant="secondary" @click="sheetOpen = false">Cerrar</BaseButton>
-            <BaseButton to="/partner/requests?vista=solicitudes" variant="outline">Ver mis solicitudes</BaseButton>
+            <BaseButton to="/partner/requests?vista=solicitudes" variant="outline">Ver mis propuestas</BaseButton>
           </div>
         </div>
       </template>

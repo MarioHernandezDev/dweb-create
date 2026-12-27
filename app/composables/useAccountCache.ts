@@ -54,6 +54,13 @@ export function resetAccountCaches() {
   }
 
   useState<boolean | null>('my-public-profile-enabled', () => null).value = null
+  // «Qué me toca» y el contador de la Bandeja: sin esto, la cuenta siguiente veía un momento las tareas de la anterior.
+  useState<string | null>('my-work-profile-id', () => null).value = null
+  useState('my-work-offers', () => []).value = []
+  useState('my-work-chat-offers', () => []).value = []
+  useState<boolean>('my-work-loaded', () => false).value = false
+  useState<number>('my-work-loaded-at', () => 0).value = 0
+  useState<number>('my-work-task-count', () => 0).value = 0
   useState<unknown>('account-state', () => null).value = null
   useState<boolean>('account-state-loaded', () => false).value = false
   useState<boolean>('onboarding-tour-decided', () => false).value = false
