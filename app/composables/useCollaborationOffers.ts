@@ -1,7 +1,8 @@
 import type { Role } from '~/types'
 
 /** Última propuesta de precio de una solicitud (la contraoferta más reciente). */
-export interface LastProposal { by: Role; budgetCents: number; message: string | null }
+/** `previousCents`: la contraoferta anterior; `null` si solo hay una (la cifra anterior es entonces la propuesta inicial). */
+export interface LastProposal { by: Role; budgetCents: number; message: string | null; previousCents: number | null }
 
 export interface CollabOffer {
   id: string
@@ -104,7 +105,7 @@ export function useCollaborationOffers() {
     }
     const out: Record<string, LastProposal> = {}
     for (const row of data as { collaboration_id: string; proposed_by: Role; budget_cents: number; message: string | null }[]) {
-      out[row.collaboration_id] = { by: row.proposed_by, budgetCents: row.budget_cents, message: row.message }
+      out[row.collaboration_id] = { by: row.proposed_by, budgetCents: row.budget_cents, message: row.message, previousCents: out[row.collaboration_id]?.budgetCents ?? null }
     }
     return out
   }

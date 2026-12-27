@@ -248,7 +248,7 @@ function exportCsv() {
         <div class="collab-grid">
           <CollabCard
             v-for="c in pendingShown" :key="c.id"
-            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :created-at="c.createdAt" :expires-at="c.expiresAt"
+            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :previous-cents="c.previousCents" :created-at="c.createdAt" :expires-at="c.expiresAt"
             :hint="hintOf(c)?.text" :hint-tone="hintOf(c)?.tone" @open="navigateTo(`/${role}/collaborations/${c.id}`)"
           />
         </div>
@@ -258,7 +258,7 @@ function exportCsv() {
         <div class="collab-grid">
           <CollabCard
             v-for="c in historyShown" :key="c.id"
-            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :created-at="c.createdAt"
+            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :previous-cents="c.previousCents" :created-at="c.createdAt"
             @open="navigateTo(`/${role}/collaborations/${c.id}`)"
           />
         </div>

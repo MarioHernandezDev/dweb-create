@@ -18,6 +18,8 @@ const props = defineProps<{
   /** Nombre de la campaña, si quien creó la solicitud lo puso: va como título sobre el brief. */
   campaign?: string | null
   budgetCents: number | null
+  /** Cifra anterior de la negociación («antes 950 €»). */
+  previousCents?: number | null
   createdAt: string
   /** Caducidad de la solicitud pendiente. */
   expiresAt?: string | null
@@ -39,7 +41,10 @@ const expiry = computed(() => expiryState(props.status, props.expiresAt))
         <span class="collab-card__name">{{ name }}</span>
         <span class="collab-card__date">{{ relativeTime(createdAt) }}</span>
       </span>
-      <span class="collab-card__price">{{ budgetCents ? formatEuros(budgetCents) : 'Sin precio' }}</span>
+      <span class="collab-card__price">
+        {{ budgetCents ? formatEuros(budgetCents) : 'Sin precio' }}
+        <span v-if="budgetCents && previousCents" class="collab-card__previous">antes {{ formatEuros(previousCents) }}</span>
+      </span>
     </span>
     <span v-if="campaign" class="collab-card__campaign">{{ campaign }}</span>
     <span class="collab-card__brief">{{ brief }}</span>

@@ -89,7 +89,7 @@ const select = 'h-9 px-3 max-w-full min-w-0 truncate rounded-full bg-[var(--colo
       <option value="">Todas las publicaciones</option>
       <option :value="OWN_PROJECT">Contenido propio</option>
       <option v-for="c in collabs" :key="c.id" :value="c.id">
-        {{ c.campaignName ? `${c.campaignName} · ${c.partnerName}` : c.partnerName }} · {{ c.budgetCents ? formatEuros(c.budgetCents) : 'Sin presupuesto' }} · {{ collaborationStatusMeta[c.status].label }}
+        {{ c.campaignName ? `${c.campaignName} · ${c.partnerName}` : c.partnerName }}{{ c.status === 'requested' ? '' : ` · ${c.budgetCents ? formatEuros(c.budgetCents) : 'Sin presupuesto'}` }} · {{ collaborationStatusMeta[c.status].label }}
       </option>
     </select>
 

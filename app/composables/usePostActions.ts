@@ -1,4 +1,5 @@
 import { statusMeta, isApprovalRequiredError } from '~/utils/status'
+import { reviewGapWarning } from '~/utils/delivery-review'
 import type { Post, PostStatus } from '~/types'
 
 export type ChangeStatusResult = 'ok' | 'cancelled' | 'failed'
@@ -37,6 +38,10 @@ export function usePostActions() {
     if (post.status === phase) return 'ok'
     const previous = post.status
 
+    // Entrega sin imagen ni enlace: se avisa antes, porque la marca aprobaría a ciegas.
+    const gap = phase === 'ready_for_review' ? reviewGapWarning(post) : null
+    if (gap && !(await confirm({ ...gap, confirmLabel: 'Enviar igualmente', cancelLabel: 'Volver', icon: 'ph:warning-fill' }))) return 'cancelled'
+
     try {
       await updatePost(post.id, { status: phase })
       toast.success(`«${post.title}» movida a ${statusMeta[phase].label}`, { ms: 7000, action: { label: 'Deshacer', onClick: () => { void undoMove(post, previous, opts.onUndo) } } })
@@ -49,7 +54,7 @@ export function usePostActions() {
         const partnerName = collab?.partnerName ?? 'la marca'
         const ok = await confirm({
           title: 'Necesita la aprobación de la marca',
-          message: `Esta publicación pertenece a una colaboración activa con ${partnerName}, que tiene que aprobarla antes de pasar a "${statusMeta[phase].label}". ¿Enviarla a revisión ahora?`,
+          message: `Esta publicación pertenece a una colaboración activa con ${partnerName}, que tiene que aprobarla antes de pasar a "${statusMeta[phase].label}". ¿Enviarla a revisión ahora?${reviewGapWarning(post) ? ' Ojo: no tiene imagen ni enlace al borrador, así que la marca no podrá verla.' : ''}`,
           confirmLabel: 'Enviar a revisión'
         })
         if (!ok) return 'cancelled'

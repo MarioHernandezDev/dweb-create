@@ -7,6 +7,7 @@ import type { CollaborationTerms } from '~/utils/collaboration-terms'
 import type { CollaborationStatus } from '~/types'
 import { expiryState } from '~/utils/collab-expiry'
 import { collabPhase, collabDisplayName, collabBriefExcerpt, paymentState, COLLAB_PHASES } from '~/utils/collab-phase'
+import { pendingPieces, pendingPiecesLabel } from '~/utils/delivery-review'
 import { formatMoney } from '~/utils/money'
 import { collaborationStatusMeta } from '~/utils/status'
 import { agreementFingerprint, buildAgreementHtml, printHtml, type AgreementData } from '~/utils/agreement-summary'
@@ -93,7 +94,7 @@ const expiry = computed(() => expiryState(view.value?.status ?? '', view.value?.
 
 // Fase, título y resumen de lo acordado (todo deducido de datos reales; ver utils/collab-phase.ts).
 const phase = computed(() => (view.value ? collabPhase(view.value, collabPosts.value, isPartner ? hiddenPosts.value[view.value.id] : null) : null))
-const phaseLabel = computed(() => COLLAB_PHASES.find((p) => p.value === phase.value)?.label ?? null)
+const phaseLabel = computed(() => (view.value?.status === 'completed' && phase.value === 'published') ? 'Completada' : COLLAB_PHASES.find((p) => p.value === phase.value)?.label ?? null)
 const title = computed(() => (view.value ? collabDisplayName(view.value, view.value.counterpartName) : ''))
 const briefExcerpt = computed(() => (view.value ? collabBriefExcerpt(view.value, title.value) : null))
 const { paymentsEnabled } = useLaunchMode()
@@ -134,6 +135,18 @@ const enforceableOpen = computed(() => collabDeliverables.value.filter((d) => d.
 const isLive = computed(() => view.value?.status === 'accepted' || view.value?.status === 'in_progress')
 const hasWork = computed(() => collabPosts.value.length > 0 || collabDeliverables.value.some((d) => d.resolved))
 const canComplete = computed(() => isLive.value && enforceableOpen.value === 0 && hasWork.value)
+// Completar con piezas sin aprobar sigue siendo posible (la regla es del servidor), pero deja de ser el botón principal y
+// se dice qué falta. Con entregables exigibles mandan ellos: si están resueltos (también por renuncia), no queda nada.
+const pending = computed(() => (collabDeliverables.value.some((d) => d.enforceable)
+  ? { count: 0, titles: [] as string[] }
+  : pendingPieces(collabPosts.value, isPartner ? hiddenPosts.value[props.id]?.hidden ?? 0 : 0)))
+const pendingText = computed(() => {
+  const { count, titles } = pending.value
+  const shown = titles.slice(0, 3).map((t) => `«${t}»`)
+  const rest = count - shown.length
+  const names = shown.length ? `: ${shown.join(', ')}${rest > 0 ? ` y ${rest} más` : ''}` : ''
+  return `${pendingPiecesLabel(count)}${names}.`
+})
 // Publicaciones que se pueden asignar a un hueco (creador) o previsualizar: las de esta colaboración y, para asignar, las libres.
 const deliverablePosts = computed(() => posts.value.filter((p) => !p.collaborationId || p.collaborationId === props.id))
 const work = computed(() => {
@@ -239,11 +252,17 @@ async function handleWithdraw() {
   }
 }
 async function handleMarkCompleted() {
-  const ok = await confirm({
-    title: '¿Marcar como completada?',
-    message: 'Indica que el trabajo de esta colaboración ya se ha entregado. No afecta al pago.',
-    confirmLabel: 'Marcar como completada'
-  })
+  const ok = await confirm(pending.value.count
+    ? {
+        title: '¿Completar sin terminar las entregas?',
+        message: `${pendingText.value} Si la completas ahora, la colaboración se cerrará sin ${pending.value.count === 1 ? 'esa entrega' : 'esas entregas'}.`,
+        confirmLabel: 'Completar igualmente', cancelLabel: 'Seguir trabajando', icon: 'ph:warning-fill'
+      }
+    : {
+        title: '¿Marcar como completada?',
+        message: 'Indica que el trabajo de esta colaboración ya se ha entregado. No afecta al pago.',
+        confirmLabel: 'Marcar como completada'
+      })
   if (!ok) return
   actionError.value = ''
   try {
@@ -329,7 +348,7 @@ useHead({ title: computed(() => title.value || 'Colaboración') })
         <CollaborationChatButton :counterpart-profile-id="view.counterpartProfileId" :counterpart-name="view.counterpartName" />
       </CollabHeader>
 
-      <CollabStepper v-if="phase" :phase="phase" :pay-label="payLabel === 'Pago' ? 'Pagada' : 'Cobrada'" />
+      <CollabStepper v-if="phase" :phase="phase" :pay-label="payLabel === 'Pago' ? 'Pagada' : 'Cobrada'" :completed="view.status === 'completed'" />
 
       <p v-if="expiry.label" class="cwork__expiry" :data-expired="expiry.expired" role="status">
         <Icon :name="expiry.expired ? 'ph:clock-countdown-fill' : 'ph:clock'" class="size-4" />
@@ -379,9 +398,10 @@ useHead({ title: computed(() => title.value || 'Colaboración') })
                 <Icon name="ph:info" class="size-4" /> En esta etapa CIBERAN no gestiona pagos ni cobra comisión: el importe acordado te lo paga {{ view.counterpartName }} por el medio que acordéis.
               </p>
 
+              <p v-if="canComplete && pending.count" class="cwork__close-note" data-pending-pieces>{{ pendingText }}</p>
               <BaseButton
                 v-if="canComplete"
-                variant="primary" block :loading="acting === view.id" data-mark-completed @click="handleMarkCompleted"
+                :variant="pending.count ? 'outline' : 'primary'" block :loading="acting === view.id" data-mark-completed @click="handleMarkCompleted"
               >
                 Marcar como completada
               </BaseButton>
@@ -442,7 +462,7 @@ useHead({ title: computed(() => title.value || 'Colaboración') })
                     </span>
                     <Icon name="ph:caret-down-bold" class="deliv__caret size-4" />
                   </button>
-                  <CollabPostPreview v-if="expandedPost?.id === post.id" :post="expandedPost" :checklist="expandedChecklist">
+                  <CollabPostPreview v-if="expandedPost?.id === post.id" :post="expandedPost" :checklist="expandedChecklist" :reviewer="isPartner">
                     <PostReviewActions
                       v-if="isPartner && expandedPost.status === 'ready_for_review'" class="post-preview__actions"
                       :post-id="expandedPost.id" :content-version="expandedPost.contentVersion" @done="() => { expandedPostId = null; reloadAll() }"
@@ -465,7 +485,7 @@ useHead({ title: computed(() => title.value || 'Colaboración') })
               :package-info="{ title: view.packageTitle, description: view.packageDescription, deliverables: view.packageDeliverables }"
               :can-complete-brief="isPartner && (view.status === 'accepted' || view.status === 'in_progress')"
             />
-            <DataList :items="[{ label: 'Pedida', value: relativeTime(view.createdAt) }, ...(view.budgetCents ? [{ label: 'Presupuesto', value: formatEuros(view.budgetCents) }] : [])]" />
+            <DataList :items="[{ label: 'Pedida', value: relativeTime(view.createdAt) }, ...(view.budgetCents ? [{ label: view.status === 'requested' || view.status === 'declined' ? 'Presupuesto inicial' : 'Presupuesto', value: formatEuros(view.budgetCents) }] : [])]" />
             <div v-if="view.status !== 'requested' && view.status !== 'declined'" class="cwork__agreement-actions">
               <BaseButton variant="outline" size="sm" icon="ph:printer-bold" :loading="printing" data-print-agreement @click="printAgreement">Resumen del acuerdo (imprimir o PDF)</BaseButton>
               <BaseButton v-if="datedPosts.length" variant="outline" size="sm" icon="ph:calendar-plus-bold" data-export-ics @click="exportDates">Añadir entregas al calendario</BaseButton>
