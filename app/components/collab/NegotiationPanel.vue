@@ -155,12 +155,12 @@ async function sendReport() {
       <template v-else>
         <div v-if="countering" class="flex flex-col gap-3 mb-4">
           <input
-            v-model.number="counterEuros" type="number" min="1" step="1" placeholder="Nuevo importe (€)"
+            v-model.number="counterEuros" type="number" min="1" step="1" placeholder="Nuevo importe (€)" aria-label="Nuevo importe en euros"
             id="counter-amount" class="input w-full h-11" :aria-invalid="!!counterErrors['counter-amount']" aria-describedby="counter-amount-error"
           >
           <FieldError for="counter-amount" :message="counterErrors['counter-amount']" />
           <textarea
-            v-model="counterMessage" rows="2" placeholder="Mensaje opcional, p. ej. por qué…"
+            v-model="counterMessage" rows="2" placeholder="Mensaje opcional, p. ej. por qué…" aria-label="Mensaje de la contraoferta"
             class="textarea w-full resize-none"
           />
           <div class="flex gap-2.5">
@@ -214,13 +214,13 @@ async function sendReport() {
       <p v-else-if="reportSent" class="text-micro text-[var(--color-text-muted)]">Gracias, la revisaremos. Podemos actuar sobre la cuenta, pero no podemos reclamar ni recuperar importes ni emprender acciones legales.</p>
       <div v-else class="flex flex-col gap-2.5">
         <select
-          v-model="reportReason"
+          v-model="reportReason" aria-label="Motivo del reporte"
           class="select w-full h-9"
         >
           <option v-for="r in reportReasons" :key="r.value" :value="r.value">{{ r.label }}</option>
         </select>
         <textarea
-          v-model="reportDetail" rows="2" placeholder="Detalles (opcional)…"
+          v-model="reportDetail" rows="2" placeholder="Detalles (opcional)…" aria-label="Detalles del reporte"
           class="textarea w-full resize-none"
         />
         <p class="text-micro text-[var(--color-text-muted)]">Revisamos los reportes y podemos avisar o bloquear cuentas, pero no podemos reclamar importes ni emprender acciones legales. Ante un fraude, acude a las autoridades.</p>

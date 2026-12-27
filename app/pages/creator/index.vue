@@ -187,7 +187,7 @@ const firstSteps = computed<FirstStep[]>(() => [
         <h2 class="home-greeting__title">¡Hola! ¿Qué tienes entre manos hoy?</h2>
         <p class="home-greeting__status">{{ statusLine }}</p>
       </div>
-      <!-- En escritorio la acción vive en la cabecera (el botón flotante tapaba contenido); en móvil sigue el flotante. -->
+      <!-- La acción vive aquí en todos los tamaños; en móvil, el botón flotante la acerca solo cuando ya no se ve. -->
       <BaseButton variant="brand" icon="ph:plus-bold" class="home-greeting__action" data-new-post @click="composerOpen = true">Nueva publicación</BaseButton>
     </section>
 

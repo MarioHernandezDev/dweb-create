@@ -44,11 +44,11 @@ const kicker = computed(() => {
       </div>
     </template>
     <template v-else-if="waiting">
-      <h2 id="nextstep-title" class="nextstep__title"><Icon name="ph:hourglass-medium" class="size-5" /> {{ waiting.text }}</h2>
+      <h2 id="nextstep-title" class="nextstep__title"><Icon name="ph:hourglass-medium" class="size-5 shrink-0" /> {{ waiting.text }}</h2>
       <p class="nextstep__detail">{{ waiting.detail ?? 'No hace falta que hagas nada ahora: te avisaremos cuando cambie.' }}</p>
     </template>
     <template v-else>
-      <h2 id="nextstep-title" class="nextstep__title"><Icon name="ph:check-circle-fill" class="size-5" /> {{ closedText ?? 'No tienes nada pendiente aquí' }}</h2>
+      <h2 id="nextstep-title" class="nextstep__title"><Icon name="ph:check-circle-fill" class="size-5 shrink-0" /> {{ closedText ?? 'No tienes nada pendiente aquí' }}</h2>
     </template>
   </section>
 </template>

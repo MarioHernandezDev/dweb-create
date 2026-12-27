@@ -113,13 +113,14 @@
    ========================================================================== */
 @layer components {
   .chead { display: grid; gap: 1rem; }
-  .chead__crumbs { display: flex; align-items: center; gap: 0.5rem; font-size: var(--text-sm); font-weight: 600; color: var(--text-muted);
-    & a, & span[aria-current] { padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); background: var(--surface-sunken); text-decoration: none; color: inherit; }
-    & a:hover { color: var(--text-strong); }
+  .chead__back { display: inline-flex; align-items: center; justify-self: start; gap: 0.375rem; min-height: 2.75rem; font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); text-decoration: none;
+    &:hover { color: var(--text-strong); }
+    /* En móvil ya está la flecha de la cabecera. */
+    @media (width < 48rem) { display: none; }
   }
   .chead__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
   .chead__who { flex: 1; min-width: min(14rem, 100%); }
-  /* Título a lo sumo en dos líneas; el estado y la otra parte van en su propia fila, no dentro del h1. */
+  /* Título a lo sumo en dos líneas; el estado y la otra parte van en su propia fila, no dentro del título. */
   .chead__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .chead__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.5rem; color: var(--text-muted); font-size: var(--text-sm); }
   .chead__brief { margin-top: 0.5rem; max-width: 60ch; color: var(--text-muted); font-size: var(--text-sm); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }

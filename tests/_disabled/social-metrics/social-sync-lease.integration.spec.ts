@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { acquireLease, releaseLease } from '../../server/utils/sync-lease'
-import { hasSupabaseEnv, creatorSession } from './supabase-setup'
+import { acquireLease, releaseLease } from '../../../server/_disabled/social-metrics/utils/sync-lease'
+import { hasSupabaseEnv, creatorSession } from '../../integration/supabase-setup'
 
 /**
  * A-R5 — el cerrojo por cuenta (`social_accounts.sync_lock_until`) es lo que

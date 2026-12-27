@@ -40,7 +40,7 @@ Un **paquete** es lo que ofreces y a qué precio (por ejemplo «Reel + 3 Stories
 ## 4. Encuentra marcas
 
 1. Menú **Descubrir**. Filtra por categoría o presupuesto.
-2. En una tarjeta de marca, pulsa **Proponer**: pon tu tarifa, tus entregables y marca la casilla de que la propuesta es vinculante.
+2. En una tarjeta de marca, pulsa **Proponer colaboración**: pon tu tarifa, tus entregables y marca la casilla de que la propuesta es vinculante.
 3. Pulsa **Enviar propuesta**.
 
 ![Descubrir marcas](img/c-descubrir.jpg)

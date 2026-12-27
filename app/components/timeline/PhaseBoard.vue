@@ -301,7 +301,7 @@ async function bulkDelete() {
           </div>
           <div v-if="wipEditingPhase === phase" class="flex items-center gap-1.5 mt-2 px-0.5">
             <input
-              v-model="wipInput" type="number" min="1" placeholder="Sin límite"
+              v-model="wipInput" type="number" min="1" placeholder="Sin límite" aria-label="Límite de publicaciones en curso en esta fase"
               class="input w-24 h-7"
               @keydown.enter.prevent="saveWipLimit(phase)"
             >

@@ -50,7 +50,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
     <div class="relative h-9">
       <Icon name="ph:magnifying-glass-bold" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[var(--color-text-faint)]" />
       <input
-        v-model="query" type="text" placeholder="Buscar perfiles…"
+        v-model="query" type="text" placeholder="Buscar perfiles…" aria-label="Buscar perfiles"
         class="input w-full h-9 pl-9 pr-3"
         @focus="open = true" @keydown.escape="open = false"
       >
@@ -93,7 +93,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
     <div class="relative h-11 mb-3">
       <Icon name="ph:magnifying-glass-bold" class="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[var(--color-text-faint)]" />
       <input
-        v-model="query" type="text" placeholder="Buscar perfiles…" autofocus
+        v-model="query" type="text" placeholder="Buscar perfiles…" aria-label="Buscar perfiles" autofocus
         class="input w-full h-11 pl-10 pr-3.5"
       >
     </div>

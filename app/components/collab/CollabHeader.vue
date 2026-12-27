@@ -23,18 +23,14 @@ defineProps<{
 
 <template>
   <header class="chead">
-    <nav class="chead__crumbs" aria-label="Migas de pan">
-      <NuxtLink :to="`/${role}/requests`">Colaboraciones</NuxtLink>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ counterpart }}</span>
-    </nav>
+    <NuxtLink :to="`/${role}/requests`" class="chead__back"><Icon name="ph:arrow-left-bold" class="size-4" />Todas las colaboraciones</NuxtLink>
     <div class="chead__row">
       <BaseAvatar :initials="initialsFromName(counterpart)" :hue="hueFromString(counterpart)" size="lg" />
       <div class="chead__who">
-        <h1 class="chead__title">{{ title }}</h1>
+        <h2 class="chead__title">{{ title }}</h2>
         <p class="chead__meta">
           <CollabStatus v-if="!phaseLabel" :status="status" /><span v-else class="hub__chip">{{ phaseLabel }}</span>
-          <span>con {{ counterpart }}</span>
+          <span v-if="!title.includes(counterpart)">con {{ counterpart }}</span>
           <span v-if="meta">{{ meta }}</span>
         </p>
         <p v-if="brief" class="chead__brief">{{ brief }}</p>

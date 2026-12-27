@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 // aplicadas); desde 2026-11-05 es obligatorio.
 const FIRST_MIGRATION_WITH_ROLLBACK = '20261105100000'
 // Versión duplicada heredada (dos migraciones con el mismo sello, ya aplicadas):
-// no se renombra porque cambiaría el historial. No se admiten más.
+// no se renombra porque cambiaría el historial. No se admiten más. La base local la corrige en su copia (scripts/local-db.mjs).
 const KNOWN_DUPLICATE_VERSIONS = new Set(['20261021160000'])
 const dir = path.join(process.cwd(), 'supabase', 'migrations')
 

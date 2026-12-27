@@ -43,7 +43,7 @@ async function send() {
       <p class="text-sm font-medium text-[var(--color-text)] mb-2">¿Cómo fue colaborar con {{ counterpartName }}?</p>
       <RatingStars v-model="stars" class="mb-3" />
       <textarea
-        v-model="comment" rows="2" maxlength="500" placeholder="Comentario opcional (comunicación, cumplimiento de plazos…)"
+        v-model="comment" rows="2" maxlength="500" placeholder="Comentario opcional (comunicación, cumplimiento de plazos…)" aria-label="Comentario de la valoración"
         class="textarea w-full resize-none mb-3"
       />
       <BaseButton
