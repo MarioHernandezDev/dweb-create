@@ -39,12 +39,16 @@ function patch(p: Partial<PostFilters>) {
   filters.value = { ...filters.value, ...p }
 }
 
-const select = 'h-9 px-3 max-w-full min-w-0 truncate rounded-full bg-[var(--color-ink-overlay)] border border-[var(--color-hairline)] text-sm text-[var(--color-text)] focus:outline-none focus:border-[var(--color-primary-500)]/60'
+// Los desplegables van detrás de un botón (con cuántos hay puestos): sueltos llenaban dos filas antes del tablero.
+const activeFilters = computed(() => [props.showStatus && filters.value.status, filters.value.platform, filters.value.label, filters.value.project].filter(Boolean).length)
+const open = ref(activeFilters.value > 0)
+
+const select = 'h-[var(--control-sm)] px-3 max-w-full min-w-0 truncate rounded-full bg-[var(--color-ink-overlay)] border border-[var(--color-hairline)] text-sm text-[var(--color-text)] focus:outline-none focus:border-[var(--color-primary-500)]/60'
 </script>
 
 <template>
   <div class="flex flex-wrap items-center gap-2.5" role="search" data-filter-bar>
-    <div class="flex items-center gap-1.5" role="group" aria-label="Atajos" data-quick-filters>
+    <div class="flex items-center gap-1.5 max-md:-order-2" role="group" aria-label="Atajos" data-quick-filters>
       <button
         v-for="q in quickOptions" :key="q.value" type="button" class="chip chip--sm"
         :class="filters.quick !== q.value && 'chip--outline'" :aria-pressed="filters.quick === q.value"
@@ -59,39 +63,10 @@ const select = 'h-9 px-3 max-w-full min-w-0 truncate rounded-full bg-[var(--colo
       <label class="sr-only" for="post-filter-search">Buscar publicaciones por título, texto o hashtags</label>
       <input
         id="post-filter-search" :value="filters.search" type="search" placeholder="Buscar por título o texto…"
-        class="input w-full h-9 pl-8 pr-3"
+        class="input w-full h-[var(--control-sm)] pl-8 pr-3"
         @input="patch({ search: ($event.target as HTMLInputElement).value })"
       >
     </div>
-
-    <label v-if="showStatus" class="sr-only" for="post-filter-status">Estado</label>
-    <select v-if="showStatus" id="post-filter-status" :class="select" :value="filters.status" @change="patch({ status: ($event.target as HTMLSelectElement).value as PostStatus | '' })">
-      <option value="">Todos los estados</option>
-      <option v-for="s in statusOptions" :key="s.value" :value="s.value">{{ s.label }}</option>
-    </select>
-
-    <label class="sr-only" for="post-filter-platform">Red</label>
-    <select id="post-filter-platform" :class="select" :value="filters.platform" @change="patch({ platform: ($event.target as HTMLSelectElement).value as Platform | '' })">
-      <option value="">Todas las redes</option>
-      <option v-for="p in platformOptions" :key="p.value" :value="p.value">{{ p.label }}</option>
-    </select>
-
-    <template v-if="labels.length">
-      <label class="sr-only" for="post-filter-label">Etiqueta</label>
-      <select id="post-filter-label" :class="select" :value="filters.label" @change="patch({ label: ($event.target as HTMLSelectElement).value })">
-        <option value="">Todas las etiquetas</option>
-        <option v-for="l in labels" :key="l.id" :value="l.id">{{ l.name }}</option>
-      </select>
-    </template>
-
-    <label class="sr-only" for="post-filter-project">Colaboración</label>
-    <select id="post-filter-project" :class="select" :value="filters.project" @change="patch({ project: ($event.target as HTMLSelectElement).value })">
-      <option value="">Todas las publicaciones</option>
-      <option :value="OWN_PROJECT">Contenido propio</option>
-      <option v-for="c in collabs" :key="c.id" :value="c.id">
-        {{ c.campaignName ? `${c.campaignName} · ${c.partnerName}` : c.partnerName }} · {{ c.budgetCents ? formatEuros(c.budgetCents) : 'Sin presupuesto' }} · {{ collaborationStatusMeta[c.status].label }}
-      </option>
-    </select>
 
     <template v-if="showSort && sort">
       <label class="sr-only" for="post-filter-sort">Ordenar por</label>
@@ -100,6 +75,44 @@ const select = 'h-9 px-3 max-w-full min-w-0 truncate rounded-full bg-[var(--colo
       </select>
     </template>
 
-    <div class="ml-auto flex items-center gap-3"><slot name="end" /></div>
+    <button
+      type="button" class="btn btn--outline btn--sm" :aria-expanded="open" aria-controls="post-filters" data-filters-toggle @click="open = !open"
+    >
+      <Icon name="ph:sliders-horizontal-bold" class="btn__icon" />Filtros<span v-if="activeFilters" class="badge badge--on-light">{{ activeFilters }}</span>
+    </button>
+
+    <div class="ml-auto flex items-center gap-3 max-md:-order-1"><slot name="end" /></div>
+
+    <div v-show="open" id="post-filters" class="basis-full flex flex-wrap items-center gap-2.5">
+      <label v-if="showStatus" class="sr-only" for="post-filter-status">Estado</label>
+      <select v-if="showStatus" id="post-filter-status" :class="select" :value="filters.status" @change="patch({ status: ($event.target as HTMLSelectElement).value as PostStatus | '' })">
+        <option value="">Todos los estados</option>
+        <option v-for="s in statusOptions" :key="s.value" :value="s.value">{{ s.label }}</option>
+      </select>
+
+      <label class="sr-only" for="post-filter-platform">Red</label>
+      <select id="post-filter-platform" :class="select" :value="filters.platform" @change="patch({ platform: ($event.target as HTMLSelectElement).value as Platform | '' })">
+        <option value="">Todas las redes</option>
+        <option v-for="p in platformOptions" :key="p.value" :value="p.value">{{ p.label }}</option>
+      </select>
+
+      <template v-if="labels.length">
+        <label class="sr-only" for="post-filter-label">Etiqueta</label>
+        <select id="post-filter-label" :class="select" :value="filters.label" @change="patch({ label: ($event.target as HTMLSelectElement).value })">
+          <option value="">Todas las etiquetas</option>
+          <option v-for="l in labels" :key="l.id" :value="l.id">{{ l.name }}</option>
+        </select>
+      </template>
+
+      <label class="sr-only" for="post-filter-project">Colaboración</label>
+      <select id="post-filter-project" :class="select" :value="filters.project" @change="patch({ project: ($event.target as HTMLSelectElement).value })">
+        <option value="">Todas las publicaciones</option>
+        <option :value="OWN_PROJECT">Contenido propio</option>
+        <option v-for="c in collabs" :key="c.id" :value="c.id">
+          {{ c.campaignName ? `${c.campaignName} · ${c.partnerName}` : c.partnerName }}{{ c.status === 'requested' ? '' : ` · ${c.budgetCents ? formatEuros(c.budgetCents) : 'Sin presupuesto'}` }} · {{ collaborationStatusMeta[c.status].label }}
+        </option>
+      </select>
+      <button v-if="activeFilters" type="button" class="min-h-[var(--control-sm)] px-2 text-sm font-medium text-[var(--color-text-muted)] underline hover:text-[var(--color-text)]" @click="patch({ status: '', platform: '', label: '', project: '' })">Quitar filtros</button>
+    </div>
   </div>
 </template>

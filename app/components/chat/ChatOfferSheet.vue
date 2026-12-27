@@ -22,6 +22,7 @@ watch(
     if (!open) return
     errorMsg.value = ''
     message.value = ''
+    resetCheck()
     // Un único paquete: directo al formulario, sin hacer elegir algo obvio.
     if (props.packages.length === 1) selectPackage(props.packages[0]!)
     else {
@@ -37,8 +38,12 @@ function selectPackage(pkg: Package) {
   stage.value = 'form'
 }
 
+const { errors, check, reset: resetCheck } = useFormCheck(() => [
+  { id: 'chat-offer-price', missing: !priceEuros.value || priceEuros.value <= 0, message: 'Indica el precio que propones.' }
+])
+
 async function send() {
-  if (!selected.value || !priceEuros.value) return
+  if (creating.value || !selected.value || !check() || !priceEuros.value) return
   errorMsg.value = ''
   try {
     const offer = await createOffer({
@@ -59,7 +64,7 @@ async function send() {
 
 <template>
   <BottomSheet
-    :model-value="modelValue" :title="stage === 'pick' ? 'Elige un paquete' : `Ofertar: ${selected?.title}`"
+    :model-value="modelValue" :title="stage === 'pick' ? 'Elige un paquete' : `Oferta por «${selected?.title}»`"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <template v-if="stage === 'pick'">
@@ -90,10 +95,10 @@ async function send() {
       <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5" for="chat-offer-price">Precio propuesto (€)</label>
       <input
         id="chat-offer-price" v-model.number="priceEuros" type="number" min="1" step="1"
-        class="input w-full h-11"
+        class="input w-full h-11" :aria-invalid="!!errors['chat-offer-price']" aria-describedby="chat-offer-price-error"
       >
-      <p v-if="!priceEuros" class="text-micro text-[var(--color-status-alert)] mt-1.5">Indica un precio para poder enviar la oferta.</p>
-      <p v-else class="text-micro text-[var(--color-text-faint)] mt-1.5">Puedes proponer un precio distinto al listado, para negociar.</p>
+      <FieldError for="chat-offer-price" :message="errors['chat-offer-price']" />
+      <p class="text-micro text-[var(--color-text-faint)] mt-1.5">Puedes proponer un precio distinto al listado, para negociar.</p>
 
       <label class="block text-sm font-medium text-[var(--color-text-muted)] mb-1.5 mt-4" for="chat-offer-message">Mensaje (opcional)</label>
       <textarea
@@ -103,7 +108,7 @@ async function send() {
 
       <p v-if="errorMsg" class="text-sm text-[var(--color-status-alert)] mt-3">{{ errorMsg }}</p>
 
-      <BaseButton variant="primary" size="lg" class="w-full mt-5" :icon-spin="creating" :disabled="!priceEuros || creating" @click="send">
+      <BaseButton variant="primary" size="lg" class="w-full mt-5" :icon-spin="creating" :disabled="creating" @click="send">
         {{ creating ? 'Enviando…' : 'Enviar oferta' }}
       </BaseButton>
     </template>

@@ -22,15 +22,15 @@
     position: absolute; inset: 0 0 1.75rem; display: grid; place-items: center;
     margin: 0; padding: 0 1rem; text-align: center; color: var(--text-muted); font-size: var(--text-sm);
   }
-  .week-chart__value { min-height: 1.3em; }
   .week-chart__col { display: grid; gap: 0.375rem; justify-items: center; }
-  .week-chart__value { font-size: var(--text-sm); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-strong); }
+  .week-chart__value { flex: none; padding-bottom: 0.25rem; text-align: center; line-height: 1.2; font-size: var(--text-sm); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-strong); }
   .week-chart__track {
     display: flex;
     align-items: flex-end;
     width: 100%;
     max-width: 3.25rem;
     height: 8rem;
+    margin-top: 1.5rem;
     padding-bottom: 1px;
     border-bottom: 1px solid var(--line-strong);
   }
@@ -44,7 +44,7 @@
     animation: bar-grow var(--dur-sheet) var(--ease-out) backwards;
     animation-delay: calc(var(--i, 0) * 45ms);
   }
-  .week-chart__seg { display: block; width: 100%; }
+  .week-chart__seg { display: block; flex: none; width: 100%; }
   .week-chart__seg--pending {
     height: calc(var(--pending) / var(--max) * 100%);
     background: var(--color-tinta-950);

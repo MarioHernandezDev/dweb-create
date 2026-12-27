@@ -1,14 +1,10 @@
 /* ==========================================================================
    Componente · SegmentedTabs (SegmentedTabs.vue)
-   Pestañas o selector de vista con indicador deslizante. Todas las opciones
-   miden lo mismo (rejilla), así el indicador se calcula solo con CSS a partir
-   de dos variables que pone Vue: --tab-count y --tab-index.
+   Pestañas o selector de vista. La elegida lleva su propio fondo, mida lo que mida.
    ========================================================================== */
 
 @layer components {
   .tabs {
-    --tab-count: 2;
-    --tab-index: 0;
     --tab-pad: 0.25rem;
 
     position: relative;
@@ -29,22 +25,8 @@
   .tabs.has-more-left { mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent); }
   .tabs.has-more-left.has-more-right { mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent); }
 
-  .tabs__indicator {
-    position: absolute;
-    z-index: -1;
-    top: var(--tab-pad);
-    bottom: var(--tab-pad);
-    left: var(--tab-pad);
-    width: calc((100% - 2 * var(--tab-pad)) / var(--tab-count));
-    background: var(--surface-raised);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-1);
-    transform: translateX(calc(var(--tab-index) * 100%));
-    transition: transform var(--dur-slow) var(--ease-out);
-  }
-
   .tabs__tab {
-    min-height: 2.25rem;
+    min-height: var(--control-sm);
     padding-inline: 1rem;
     border-radius: var(--radius-pill);
     color: var(--text-muted);
@@ -52,9 +34,9 @@
     font-weight: 600;
     text-align: center;
     cursor: pointer;
-    transition: color var(--dur) var(--ease-out);
+    transition: color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
 
     &:hover { color: var(--text-strong); }
-    &[aria-selected="true"] { color: var(--text-strong); }
+    &[aria-selected="true"] { background: var(--surface-raised); color: var(--text-strong); box-shadow: var(--shadow-1); }
   }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DiscoveryResult } from '~/composables/useDiscover'
 import { formatEuros } from '~/utils/mock-data'
+import type { Package } from '~/composables/usePackages'
 import { MARKETPLACE_FEE_RATE, platformFeeCents } from '~/utils/fees'
 import { responseLabel } from '~/utils/discover-view'
 import { buildDeliverablesSummary, USAGE_OPTIONS, type UsageOption } from '~/utils/proposal'
@@ -14,7 +15,7 @@ import { sanitizeProposalTemplate, type ProposalTemplateData } from '~/utils/pro
  * Los entregables y el uso se guardan en los campos que ya tiene la colaboración (`scope_notes`,
  * `usage_rights`): quedan fijados al enviar, como el resto de condiciones (un trigger lo garantiza).
  */
-const props = defineProps<{ target: DiscoveryResult | null }>()
+const props = defineProps<{ target: DiscoveryResult | null; packageId?: string | null }>()
 const open = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ sent: [] }>()
 
@@ -75,6 +76,16 @@ function applyTemplate(raw: unknown) {
   termsOpen.value = !!(t.campaignGoal || t.targetAudience || t.tone || t.revisionsIncluded !== null || t.exclusivity)
 }
 
+// Responder a una necesidad suya: el importe que publicó y un mensaje de partida, todo editable.
+// Al cambiarla o quitarla se va lo que ella puso; lo que la persona haya escrito se respeta.
+let auto = { message: '', rate: null as number | null }
+function applyPackage(pkg: Package | null) {
+  const next = pkg ? { message: `Respondo a vuestra necesidad «${pkg.title}».`, rate: Math.round(pkg.priceCents / 100) } : { message: '', rate: null }
+  if (!message.value.trim() || message.value === auto.message) message.value = next.message
+  if (!rateEuros.value || rateEuros.value === auto.rate) rateEuros.value = next.rate
+  auto = next
+}
+
 const loEuros = computed(() => (props.target?.minCents ? Math.round(props.target.minCents / 100) : null))
 const hiEuros = computed(() => (props.target?.maxCents ? Math.round(props.target.maxCents / 100) : null))
 const hasRange = computed(() => loEuros.value != null && hiEuros.value != null && hiEuros.value > loEuros.value)
@@ -101,7 +112,14 @@ const feePct = Math.round(MARKETPLACE_FEE_RATE * 100)
 const responds = computed(() => responseLabel(props.target?.responseHours ?? null))
 
 const totalDeliverables = computed(() => reels.value + posts.value + stories.value)
-const canSend = computed(() => !!rateEuros.value && rateEuros.value > 0 && totalDeliverables.value > 0 && binding.value && !sending.value)
+const { errors, check, reset: resetCheck } = useFormCheck(() => [
+  { id: 'proposal-rate', missing: !rateEuros.value || rateEuros.value <= 0, message: 'Indica tu tarifa.' },
+  { id: 'proposal-deliverables', missing: totalDeliverables.value === 0, message: 'Añade al menos un entregable.' },
+  { id: 'proposal-binding', missing: !binding.value, message: 'Marca la casilla para confirmar el compromiso.' }
+])
+watch(open, (isOpen) => { if (isOpen) resetCheck() })
+// Ejemplo dentro del rango de la marca (antes siempre «350», aunque el suyo fuera 100–300 €).
+const ratePlaceholder = computed(() => String(hasRange.value ? Math.round((loEuros.value! + hiEuros.value!) / 20) * 10 : loEuros.value ?? 350))
 
 const bump = (r: typeof reels, d: number) => { r.value = Math.max(0, Math.min(20, r.value + d)) }
 const deliverableRows = [
@@ -111,9 +129,12 @@ const deliverableRows = [
 ]
 
 async function send() {
-  if (!props.target || !canSend.value) return
+  if (!props.target || sending.value || !check()) return
   const me = creator.value
-  if (!me) return
+  if (!me) {
+    error.value = 'No hemos podido cargar tu cuenta. Recarga la página e inténtalo de nuevo.'
+    return
+  }
   const deliverables = buildDeliverablesSummary({ reels: reels.value, posts: posts.value, stories: stories.value })
   const usageOption = USAGE_OPTIONS.find((o) => o.value === usage.value)!
 
@@ -148,16 +169,18 @@ async function send() {
 </script>
 
 <template>
-  <BottomSheet v-model="open" wide :title="target ? `Proponer a ${target.name}` : 'Proponer colaboración'">
+  <BottomSheet v-model="open" wide :title="target ? `Proponer colaboración a ${target.name}` : 'Proponer colaboración'">
     <div v-if="stage === 'form' && target" class="proposal">
       <div class="proposal__form">
         <p class="proposal__sub">{{ target.categories.slice(0, 2).join(' · ') }}{{ target.categories.length ? ' · ' : '' }}Rango habitual {{ rangeLabel }}</p>
+        <PackagePicker v-if="open" :profile-id="target.profileId" :initial-id="packageId" kind="necesidades" @pick="applyPackage" />
         <ProposalTemplateBar kind="proposal" :current="{ ...templateData }" @apply="applyTemplate" />
 
         <div class="proposal__rate">
           <div class="proposal__field">
             <label for="proposal-rate" class="proposal__label">Tu tarifa (€)</label>
-            <input id="proposal-rate" v-model.number="rateEuros" type="number" min="1" step="10" inputmode="numeric" class="proposal__rate-input" placeholder="350">
+            <input id="proposal-rate" v-model.number="rateEuros" type="number" min="1" step="10" inputmode="numeric" class="proposal__rate-input" :placeholder="ratePlaceholder" :aria-invalid="!!errors['proposal-rate']" aria-describedby="proposal-rate-error">
+            <FieldError for="proposal-rate" :message="errors['proposal-rate']" />
           </div>
           <Icon name="ph:arrow-right-bold" class="proposal__arrow" aria-hidden="true" />
           <div class="proposal__field">
@@ -173,7 +196,7 @@ async function send() {
           <div class="proposal__slider-legend"><span>{{ formatEuros(loEuros! * 100) }}</span><span>{{ rangeHint }}</span><span>{{ formatEuros(hiEuros! * 100) }}</span></div>
         </template>
 
-        <h3 class="proposal__h">Entregables</h3>
+        <h3 id="proposal-deliverables" class="proposal__h" tabindex="-1">Entregables</h3>
         <div class="proposal__counters">
           <div v-for="row in deliverableRows" :key="row.key" class="proposal__counter">
             <span class="proposal__counter-label">{{ row.label }}</span>
@@ -184,7 +207,7 @@ async function send() {
             </div>
           </div>
         </div>
-        <p v-if="!totalDeliverables" class="proposal__warn" role="status">Añade al menos un entregable.</p>
+        <FieldError for="proposal-deliverables" :message="errors['proposal-deliverables']" />
 
         <h3 class="proposal__h">Uso del contenido por la marca</h3>
         <div class="proposal__chips" role="radiogroup" aria-label="Uso del contenido por la marca">
@@ -213,6 +236,7 @@ async function send() {
           <label class="proposal__check"><input v-model="exclusivity" type="checkbox"> Exclusividad (no trabajarán con la competencia mientras dure)</label>
           <p class="proposal__fine">Quedan fijadas tal cual al enviar — no se pueden editar después.</p>
         </div>
+        <ProposalTemplateBar part="save" kind="proposal" :current="{ ...templateData }" class="mt-4" />
       </div>
 
       <aside class="proposal__summary" aria-label="Resumen de la propuesta">
@@ -228,15 +252,16 @@ async function send() {
           <li v-if="responds"><Icon name="ph:clock" class="size-4" />Responden en {{ responds }} de media</li>
         </ul>
         <label class="proposal__binding">
-          <input v-model="binding" type="checkbox">
+          <input id="proposal-binding" v-model="binding" type="checkbox" aria-describedby="proposal-binding-error">
           <span>Entiendo que la propuesta es vinculante: si la marca acepta mi tarifa, me comprometo a los entregables indicados.</span>
         </label>
+        <FieldError for="proposal-binding" :message="errors['proposal-binding']" />
       </aside>
 
       <footer class="proposal__foot">
         <p v-if="error" class="proposal__error" role="alert">{{ error }}</p>
         <button type="button" class="proposal__cancel" @click="open = false">Cancelar</button>
-        <BaseButton variant="primary" size="lg" :loading="sending" :disabled="!canSend" @click="send">Enviar propuesta</BaseButton>
+        <BaseButton variant="primary" size="lg" :loading="sending" @click="send">Enviar propuesta</BaseButton>
       </footer>
     </div>
 
@@ -246,7 +271,10 @@ async function send() {
       </span>
       <p class="text-base text-[var(--color-text)]">Propuesta enviada a {{ target?.name }}</p>
       <p class="text-sm text-[var(--color-text-muted)]">Te avisamos en cuanto responda.</p>
-      <BaseButton variant="secondary" @click="open = false">Cerrar</BaseButton>
+      <div class="flex flex-wrap justify-center gap-2 mt-2">
+        <BaseButton variant="secondary" @click="open = false">Cerrar</BaseButton>
+        <BaseButton to="/creator/requests?vista=solicitudes" variant="outline">Ver mis propuestas</BaseButton>
+      </div>
     </div>
   </BottomSheet>
 </template>

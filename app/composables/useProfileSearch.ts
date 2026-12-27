@@ -47,7 +47,7 @@ export function useProfileSearch() {
 
       results.value = [
         ...creators.map((c): ProfileSearchResult => ({ id: c.id, role: 'creator', name: c.display_name, subtitle: c.niche || 'Creador de contenido' })),
-        ...partners.map((p): ProfileSearchResult => ({ id: p.id, role: 'partner', name: p.company_name, subtitle: p.industry || 'Partner' }))
+        ...partners.map((p): ProfileSearchResult => ({ id: p.id, role: 'partner', name: p.company_name, subtitle: p.industry || 'Marca' }))
       ]
       return results.value
     } finally {

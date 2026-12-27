@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { formatEuros } from '~/utils/mock-data'
 import { formatMoney } from '~/utils/money'
-import { COLLAB_PHASES, readyPostCount, type CollabPhase } from '~/utils/collab-phase'
+import { collabColumn, collabColumns, readyPostCount, type CollabColumn } from '~/utils/collab-phase'
 import { PLATFORM_SHORT } from '~/utils/discover-view'
 import { initialsFromName, hueFromString } from '~/utils/avatar'
 import type { HubItem } from '~/composables/useCollabHub'
 
-/** Lista agrupada por fase (colapsable). Las fases «Publicada» y «Pagada» empiezan plegadas, como en el diseño. */
+/** Lista agrupada por fase (colapsable). Las columnas «Publicada», «Completada» y «Pagada» empiezan plegadas, como en el diseño. */
 const props = defineProps<{
   items: HubItem[]
   role: 'creator' | 'partner'
@@ -15,10 +15,10 @@ const props = defineProps<{
 }>()
 
 const { paymentsEnabled } = useLaunchMode()
-const closed = reactive<Record<string, boolean>>({ published: true, paid: true })
-const groups = computed(() => COLLAB_PHASES
+const closed = reactive<Record<string, boolean>>({ published: true, completed: true, paid: true })
+const groups = computed(() => collabColumns(true, true)
   .map((ph) => {
-    const list = props.items.filter((i) => i.phase === ph.value)
+    const list = props.items.filter((i) => collabColumn(i) === ph.value)
     return { ...ph, list, total: list.reduce((s, i) => s + (i.budgetCents ?? 0), 0) }
   })
   .filter((g) => g.list.length))
@@ -29,7 +29,7 @@ const pct = (c: HubItem) => {
   const total = p ? p.total : c.posts.length
   return { done, total, w: total ? (done / total) * 100 : 0 }
 }
-function toggle(phase: CollabPhase) { closed[phase] = !closed[phase] }
+function toggle(phase: CollabColumn) { closed[phase] = !closed[phase] }
 </script>
 
 <template>

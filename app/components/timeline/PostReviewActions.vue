@@ -81,7 +81,7 @@ async function submitChanges() {
     </template>
     <template v-else>
       <textarea
-        v-if="showApproveComment" v-model="approveComment" rows="2" placeholder="Comentario opcional al aprobar…"
+        v-if="showApproveComment" v-model="approveComment" rows="2" placeholder="Comentario opcional al aprobar…" aria-label="Comentario al aprobar"
         class="textarea w-full resize-none mb-3"
       />
       <button v-else type="button" class="text-micro text-[var(--color-text-muted)] hover:text-[var(--color-text)] underline underline-offset-2 mb-3" @click="showApproveComment = true">

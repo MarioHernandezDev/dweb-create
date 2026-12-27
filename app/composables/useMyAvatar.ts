@@ -81,7 +81,10 @@ export function useMyAvatar() {
 
   const avatarUrl = computed(() => info.value?.avatarUrl ?? null)
   const initials = computed(() => initialsFromName(info.value?.fullName ?? 'Usuario'))
-  const hue = computed(() => hueFromString(info.value?.fullName ?? 'Usuario'))
+  // El color sale del nombre público de la ficha, el mismo con el que te ven los demás: así eres del mismo color en todas partes.
+  const creator = useState<{ displayName: string } | null | undefined>('my-creator', () => undefined)
+  const partner = useState<{ name: string } | null | undefined>('my-partner', () => undefined)
+  const hue = computed(() => hueFromString(creator.value?.displayName ?? partner.value?.name ?? info.value?.fullName ?? 'Usuario'))
 
   return { info, avatarUrl, initials, hue, uploading, ensureAvatar, uploadAvatar, removeAvatar }
 }

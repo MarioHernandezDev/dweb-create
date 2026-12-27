@@ -76,7 +76,7 @@ const bars = computed(() => {
         />
         <text
           :x="group.centerX" :y="height - 4" text-anchor="middle"
-          fill="var(--color-text-faint)" font-size="10"
+          fill="var(--color-text-faint)" font-size="12"
         >
           {{ group.label }}
         </text>

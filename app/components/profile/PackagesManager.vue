@@ -18,12 +18,12 @@ const isCreator = computed(() => props.role === 'creator')
 const copy = computed(() => isCreator.value
   ? {
       title: 'Tus paquetes',
-      description: 'Lo que ofreces: un partner podrá hacer una oferta sobre cualquiera. Arrastra para reordenar.',
+      description: 'Lo que ofreces: una marca podrá hacer una oferta sobre cualquiera. Arrastra para reordenar.',
       add: 'Añadir paquete',
       emptyTitle: 'Sin paquetes todavía',
-      emptyDescription: 'Crea tu primer paquete para que los partners puedan ofertar sobre él.',
+      emptyDescription: 'Crea tu primer paquete para que las marcas puedan hacerte ofertas.',
       emptyCta: 'Crear mi primer paquete',
-      one: 'el paquete', active: ['activo', 'activos']
+      one: 'el paquete', star: 'uno', active: ['activo', 'activos']
     }
   : {
       title: 'Tus necesidades',
@@ -32,7 +32,7 @@ const copy = computed(() => isCreator.value
       emptyTitle: 'Sin necesidades todavía',
       emptyDescription: 'Publica qué necesitas para que un creador pueda ofertar ajustándose a ello.',
       emptyCta: 'Publicar mi primera necesidad',
-      one: 'la necesidad', active: ['activa', 'activas']
+      one: 'la necesidad', star: 'una', active: ['activa', 'activas']
     })
 
 const sheetOpen = ref(false)
@@ -62,7 +62,7 @@ async function run(action: () => Promise<unknown>, failure: string) {
 async function confirmDelete(pkg: Package) {
   const ok = await confirm({
     title: `¿Borrar "${pkg.title}"?`,
-    message: 'Se borrará permanentemente, junto con cualquier oferta que se haya hecho sobre él.',
+    message: 'Se borrará para siempre y se retirarán sus ofertas pendientes. Las que ya se aceptaron o rechazaron se conservan.',
     confirmLabel: 'Borrar', tone: 'danger', icon: 'ph:trash-fill'
   })
   if (ok) await run(() => deletePackage(pkg.id), 'borrar')
@@ -79,7 +79,8 @@ const pendingTotal = computed(() => Object.values(pendingCountByPackage.value).r
   <div>
     <div class="packages-head">
       <div>
-        <SectionTitle :title="copy.title" :description="copy.description" />
+        <h2 class="sr-only">{{ copy.title }}</h2>
+        <p class="packages-intro">{{ copy.description }}</p>
         <p v-if="myPackages?.length" class="packages-summary" data-packages-summary>
           {{ activeCount }} {{ copy.active[activeCount === 1 ? 0 : 1] }}
           <span v-if="pendingTotal"> · {{ pendingTotal }} oferta{{ pendingTotal > 1 ? 's' : '' }} pendiente{{ pendingTotal > 1 ? 's' : '' }}</span>
@@ -88,8 +89,7 @@ const pendingTotal = computed(() => Object.values(pendingCountByPackage.value).r
       <BaseButton variant="primary" size="sm" icon="ph:plus-bold" data-add-package @click="openNew">{{ copy.add }}</BaseButton>
     </div>
     <p v-if="myPackages?.length" class="packages-tip" data-packages-tip>
-      <Icon name="ph:star-bold" class="size-4 shrink-0" />
-      <span>Destaca uno con la estrella: sale primero en tu perfil.</span>
+      <span class="flex items-start gap-2"><Icon name="ph:star-bold" class="size-4 shrink-0 mt-0.5" />Destaca {{ copy.star }} con la estrella: sale primero en tu perfil.</span>
       <NuxtLink v-if="publicHref" :to="publicHref" class="packages-tip__link">Ver cómo te ven {{ isCreator ? 'las marcas' : 'los creadores' }}<Icon name="ph:arrow-up-right-bold" class="size-3.5" /></NuxtLink>
     </p>
     <p v-if="error" class="setting-error mb-3" role="alert">{{ error }}</p>

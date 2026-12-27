@@ -2,10 +2,22 @@ import { collaborationWork, hasRated, type WorkCollab, type WorkRole, type WorkT
 import { formatEuros } from '~/utils/mock-data'
 import { relativeTime } from '~/utils/status'
 
+/** Oferta sobre un paquete enviada por el chat y aún sin respuesta. */
+export interface ChatOffer {
+  id: string
+  counterpart: string
+  title: string
+  cents: number
+  createdAt: string
+  incoming: boolean
+  to: string
+}
+
 interface PendingOfferRow {
   id: string
   conversation_id: string
   from_profile_id: string
+  to_profile_id: string
   proposed_price_cents: number
   package_title: string | null
   created_at: string
@@ -31,6 +43,8 @@ export function useMyWork() {
 
   const myProfileId = useState<string | null>('my-work-profile-id', () => null)
   const offers = useState<WorkTask[]>('my-work-offers', () => [])
+  // Las mismas ofertas, recibidas y enviadas, para verlas en «Solicitudes» junto al resto de propuestas.
+  const chatOffers = useState<ChatOffer[]>('my-work-chat-offers', () => [])
   const loaded = useState<boolean>('my-work-loaded', () => false)
   const loading = useState<boolean>('my-work-loading', () => false)
   const loadedAt = useState<number>('my-work-loaded-at', () => 0)
@@ -75,17 +89,18 @@ export function useMyWork() {
   async function loadOffers(me: string) {
     const { data, error } = await client
       .from('offers')
-      .select('id, conversation_id, from_profile_id, proposed_price_cents, package_title, created_at')
-      .eq('to_profile_id', me)
+      .select('id, conversation_id, from_profile_id, to_profile_id, proposed_price_cents, package_title, created_at')
+      .or(`to_profile_id.eq.${me},from_profile_id.eq.${me}`)
       .eq('status', 'pending')
       .order('created_at', { ascending: false })
-      .limit(50)
+      .limit(100)
     if (error) {
       console.error('[useMyWork] fallo al cargar las ofertas pendientes:', error.message)
       return
     }
     const rows = (data ?? []) as PendingOfferRow[]
-    const senderIds = [...new Set(rows.map((r) => r.from_profile_id))]
+    const other = (r: PendingOfferRow) => (r.from_profile_id === me ? r.to_profile_id : r.from_profile_id)
+    const senderIds = [...new Set(rows.map(other))]
     const names: Record<string, string> = {}
     if (senderIds.length) {
       const [{ data: crs }, { data: prs }] = await Promise.all([
@@ -95,7 +110,11 @@ export function useMyWork() {
       for (const r of (crs ?? []) as { profile_id: string; display_name: string }[]) names[r.profile_id] = r.display_name
       for (const r of (prs ?? []) as { profile_id: string; company_name: string }[]) names[r.profile_id] = r.company_name
     }
-    offers.value = rows.map((r) => {
+    chatOffers.value = rows.map((r) => ({
+      id: r.id, counterpart: names[other(r)] ?? 'Alguien', title: r.package_title ?? 'Paquete', cents: r.proposed_price_cents,
+      createdAt: r.created_at, incoming: r.to_profile_id === me, to: `/chat/${r.conversation_id}`
+    }))
+    offers.value = rows.filter((r) => r.to_profile_id === me).map((r) => {
       const who = names[r.from_profile_id] ?? 'Alguien'
       return {
         id: `offer:${r.id}`, kind: 'respond_offer', collaborationId: null, counterpartName: who, priority: 11,
@@ -142,5 +161,5 @@ export function useMyWork() {
     await load(true)
   }
 
-  return { tasks, waiting, loaded, loading, load, refreshIfStale, hintFor, progressFor, taskCount, myRole, myProfileId, hasRated }
+  return { tasks, waiting, chatOffers, loaded, loading, load, refreshIfStale, hintFor, progressFor, taskCount, myRole, myProfileId, hasRated }
 }

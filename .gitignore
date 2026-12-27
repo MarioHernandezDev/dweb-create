@@ -24,6 +24,9 @@ logs
 .env.example
 !.env.example
 
+# Copia de trabajo de la base local (npm run db:local)
+.local-db/
+
 # Vídeo de la demo (25 MB): se genera con scripts/demo-video, no se versiona
 docs/demo/video/*.mp4
 

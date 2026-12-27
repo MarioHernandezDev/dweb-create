@@ -21,10 +21,10 @@ onMounted(load)
       <div class="relative sm:col-span-2 lg:col-span-3">
         <Icon name="ph:magnifying-glass-bold" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[var(--color-text-faint)]" />
         <label class="sr-only" for="u-q">Buscar cuentas</label>
-        <input id="u-q" v-model="filters.q" type="search" class="input w-full pl-9" placeholder="Buscar por nombre, empresa, correo o id…" data-admin-search>
+        <input id="u-q" v-model="filters.q" type="search" class="input w-full pl-9" placeholder="Buscar por nombre, marca, correo o id…" data-admin-search>
       </div>
       <label class="sr-only" for="u-role">Rol</label>
-      <select id="u-role" v-model="filters.role" class="select"><option value="">Todos los roles</option><option value="creator">Creadores</option><option value="partner">Partners</option></select>
+      <select id="u-role" v-model="filters.role" class="select"><option value="">Todos los roles</option><option value="creator">Creadores</option><option value="partner">Marcas</option></select>
       <label class="sr-only" for="u-plan">Plan</label>
       <select id="u-plan" v-model="filters.plan" class="select"><option value="">Cualquier plan</option><option value="pro">Pro</option><option value="free">Gratis (creadores)</option></select>
       <label class="sr-only" for="u-status">Estado</label>
@@ -38,34 +38,29 @@ onMounted(load)
     <p v-if="error" class="text-sm text-[var(--color-status-alert)]" role="alert">{{ error }}</p>
     <EmptyState v-if="!loading && !items.length && !error" icon="ph:users" :title="filters.q || filters.role || filters.plan || filters.status || filters.verified ? 'Ninguna cuenta con esos filtros' : 'Sin usuarios todavía'" />
 
-    <BaseCard v-for="user in items" :key="user.id" radius="lg" padding="md" data-admin-user-row>
-      <div class="flex items-start justify-between gap-3 mb-2">
+    <ul v-if="items.length" class="admin-users">
+      <li v-for="user in items" :key="user.id" class="admin-users__row" data-admin-user-row>
         <div class="min-w-0">
-          <NuxtLink :to="`/admin/users/${user.id}`" class="text-base font-medium text-[var(--color-text)] truncate block hover:underline">
-            {{ user.displayName ?? user.fullName ?? 'Sin nombre' }}
-          </NuxtLink>
-          <p class="text-sm text-[var(--color-text-muted)] truncate">{{ user.email }}</p>
+          <NuxtLink :to="`/admin/users/${user.id}`" class="block truncate font-semibold hover:underline">{{ user.displayName ?? user.fullName ?? 'Sin nombre' }}</NuxtLink>
+          <p class="truncate text-sm text-[var(--text-muted)]">{{ user.email }}</p>
         </div>
-        <div class="flex flex-wrap justify-end gap-1.5 shrink-0">
-          <span class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)]" :class="user.role === 'creator' ? 'bg-[var(--color-primary-500)]/15 text-[var(--color-primary-500)]' : 'bg-[var(--color-logo-teal)]/15 text-[var(--color-logo-teal)]'">
-            {{ user.role === 'creator' ? 'Creador' : 'Partner' }}
-          </span>
-          <span v-if="user.planId === 'pro'" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-logo-amber)]/20 text-[var(--color-text)]">Pro</span>
-          <span v-if="user.partnerVerified" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-logo-teal)]/15 text-[var(--color-logo-teal)]">Verificada</span>
-          <span v-if="user.banned" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-status-alert)]/15 text-[var(--color-status-alert)]">Bloqueada</span>
-          <span v-if="user.deletionPending" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-status-alert)]/15 text-[var(--color-status-alert)]">Pide eliminarse</span>
+        <div class="flex flex-wrap gap-1.5">
+          <Chip size="sm" :tint="user.role === 'creator' ? 'menta' : 'cielo'">{{ user.role === 'creator' ? 'Creador' : 'Marca' }}</Chip>
+          <Chip v-if="user.planId === 'pro'" size="sm" tint="voltio">Pro</Chip>
+          <Chip v-if="user.partnerVerified" size="sm" outline>Verificada</Chip>
+          <Chip v-if="user.banned" size="sm" class="admin-users__alert">Bloqueada</Chip>
+          <Chip v-if="user.deletionPending" size="sm" class="admin-users__alert">Pide eliminarse</Chip>
         </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-micro text-[var(--color-text-faint)] mb-3">
-        <span>Alta: {{ formatDate(user.createdAt) }}</span>
-        <span>Último acceso: {{ formatDate(user.lastSignInAt) }}</span>
-        <span v-if="user.role === 'creator'">Plan: {{ user.planId ?? 'free' }}<template v-if="user.planExpiresAt"> (hasta {{ formatDate(user.planExpiresAt) }})</template></span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <BaseButton :to="`/admin/users/${user.id}`" variant="outline" size="sm" icon="ph:identification-card-bold">Ver ficha</BaseButton>
-        <AdminUserActions :user="user" :actor-role="actorRole" compact @changed="load" />
-      </div>
-    </BaseCard>
+        <p class="text-sm text-[var(--text-muted)]">
+          Alta: {{ formatDate(user.createdAt) }}<br>Último acceso: {{ formatDate(user.lastSignInAt) }}
+          <template v-if="user.planExpiresAt"><br>Pro hasta {{ formatDate(user.planExpiresAt) }}</template>
+        </p>
+        <div class="admin-users__actions">
+          <BaseButton :to="`/admin/users/${user.id}`" variant="outline" size="sm">Ver ficha</BaseButton>
+          <AdminUserActions :user="user" :actor-role="actorRole" compact @changed="load" />
+        </div>
+      </li>
+    </ul>
 
     <AdminPagination :page="page" :page-size="pageSize" :total="total" :loading="loading" @update:page="setPage" />
   </div>

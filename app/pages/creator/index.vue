@@ -11,7 +11,7 @@ import { weekBars, overdueCount, phaseShares } from '~/utils/home-charts'
 useHead({ title: 'Inicio' })
 
 const { posts, ensureLoaded, loadUntilDue } = useMyPosts()
-const { requests, pendingCount: pendingRequests, activeCount: activeCollaborations, ensureLoaded: ensureRequestsLoaded } = useCollabRequests()
+const { requests, activeCount: activeCollaborations, ensureLoaded: ensureRequestsLoaded } = useCollabRequests()
 const { creator, ensureCreator } = useMyCreator()
 const { myPackages, ensureMyPackages } = usePackages()
 const { resolveMyProfileId } = useMyProfileId()
@@ -49,7 +49,7 @@ runDiscoverSearch('filters', '', { categories: [], minBudgetCents: null, maxBudg
 // El endpoint devuelve hasta 200 candidatos para poder puntuar/ordenar bien
 // — aquí solo hace falta un vistazo, así que se pintan los 3 primeros y se
 // descarta el resto sin pedir un endpoint nuevo (fuera de alcance tocar servidor).
-const suggestedPartners = computed(() => discoverResults.value.slice(0, 3))
+const suggestedPartners = computed(() => discoverResults.value.filter((r) => !isFichaIncomplete(r)).slice(0, 3))
 
 // Primera acción útil cuando todavía no hay nada que mostrar (roadmap,
 // sección 12) — nunca a la vez las dos: sin ficha, publicar un paquete
@@ -104,7 +104,7 @@ const hero = computed(() => {
       title: lastProposers.value[request.id] ? `${request.partnerName} te ha respondido con otro presupuesto` : `${request.partnerName} quiere colaborar contigo`,
       description: lastProposers.value[request.id]
         ? `Propone ${formatEuros(lastProposers.value[request.id]!.budgetCents)}${lastProposers.value[request.id]!.message ? ` · «${lastProposers.value[request.id]!.message!.trim().slice(0, 90)}»` : ''}.`
-        : request.brief, ctaLabel: 'Responder', ctaTo: '/creator/requests'
+        : request.brief, ctaLabel: 'Responder', ctaTo: `/creator/collaborations/${request.id}`
     }
   }
   const next = nextDeliveries.value[0]
@@ -132,11 +132,12 @@ const activity = computed<ActivityItem[]>(() => {
   const items: ActivityItem[] = []
   // Las atrasadas van primero — son la urgencia real, y antes no aparecían
   // en ningún resumen salvo que ganaran el único hueco del panel destacado.
-  for (const p of overdue.value.slice(0, 2)) {
+  // La primera atrasada (o, sin atrasadas, la primera solicitud) ya es el panel destacado: aquí va lo siguiente.
+  for (const p of overdue.value.slice(1, 3)) {
     items.push({ icon: 'ph:warning-fill', title: p.title, subtitle: `Atrasada ${Math.abs(p.dueInDays)} día${Math.abs(p.dueInDays) === 1 ? '' : 's'}`, to: `/creator/post/${p.id}` })
   }
-  for (const r of pendingRequestList.value.slice(0, 2)) {
-    items.push({ icon: 'ph:handshake-fill', title: `${r.partnerName} — nueva solicitud`, subtitle: relativeTime(r.createdAt), to: '/creator/requests' })
+  for (const r of pendingRequestList.value.slice(overdue.value.length ? 0 : 1, overdue.value.length ? 2 : 3)) {
+    items.push({ icon: 'ph:handshake-fill', title: lastProposers.value[r.id] ? `${r.partnerName} propone otro importe` : `${r.partnerName} quiere colaborar contigo`, subtitle: lastProposers.value[r.id] ? formatEuros(lastProposers.value[r.id]!.budgetCents) : relativeTime(r.createdAt), to: `/creator/collaborations/${r.id}` })
   }
   for (const p of nextDeliveries.value.slice(0, 2)) {
     items.push({ icon: 'ph:calendar-check-fill', title: p.title, subtitle: p.dueInDays === 0 ? 'Hoy' : `En ${p.dueInDays} días`, to: `/creator/post/${p.id}` })
@@ -186,7 +187,7 @@ const firstSteps = computed<FirstStep[]>(() => [
         <h2 class="home-greeting__title">¡Hola! ¿Qué tienes entre manos hoy?</h2>
         <p class="home-greeting__status">{{ statusLine }}</p>
       </div>
-      <!-- En escritorio la acción vive en la cabecera (el botón flotante tapaba contenido); en móvil sigue el flotante. -->
+      <!-- La acción vive aquí en todos los tamaños; en móvil, el botón flotante la acerca solo cuando ya no se ve. -->
       <BaseButton variant="brand" icon="ph:plus-bold" class="home-greeting__action" data-new-post @click="composerOpen = true">Nueva publicación</BaseButton>
     </section>
 
@@ -197,11 +198,23 @@ const firstSteps = computed<FirstStep[]>(() => [
       :cta-label="hero.ctaLabel" :cta-to="hero.ctaTo"
     />
 
+    <PanelCard v-if="activity.length" :title="heroUrgent ? 'También necesita tu atención' : 'Necesita tu atención'" padding="sm" class="home-urgent" data-home-attention>
+      <div class="activity">
+        <NuxtLink v-for="(item, i) in activity" :key="i" :to="item.to" class="activity__row">
+          <span class="activity__icon"><Icon :name="item.icon" class="size-4" /></span>
+          <div class="min-w-0 flex-1">
+            <p class="activity__title truncate">{{ item.title }}</p>
+            <p class="activity__sub truncate">{{ item.subtitle }}</p>
+          </div>
+        </NuxtLink>
+      </div>
+    </PanelCard>
+
     <FirstSteps v-if="isFresh" role="creator" :steps="firstSteps" class="home-firststeps" />
 
     <section v-if="!isFresh" class="home-stats">
       <StatTile label="Colaboraciones activas" :value="String(activeCollaborations)" tint="menta" />
-      <StatTile label="Solicitudes pendientes" :value="String(pendingRequests)" tint="mantequilla" />
+      <StatTile label="Por responder" :value="String(pendingRequestList.length)" tint="mantequilla" />
       <StatTile label="Entregas próximas" :value="String(nextDeliveries.length)" tint="cielo" />
       <StatTile label="Objetivo semanal" :value="`${publishedThisWeek}/${weeklyTarget}`" tint="voltio" />
     </section>
@@ -271,18 +284,6 @@ const firstSteps = computed<FirstStep[]>(() => [
       </div>
 
       <div class="home-col">
-        <PanelCard v-if="activity.length" title="Necesita tu atención" padding="sm">
-          <div class="activity">
-            <NuxtLink v-for="(item, i) in activity" :key="i" :to="item.to" class="activity__row">
-              <span class="activity__icon"><Icon :name="item.icon" class="size-4" /></span>
-              <div class="min-w-0 flex-1">
-                <p class="activity__title truncate">{{ item.title }}</p>
-                <p class="activity__sub truncate">{{ item.subtitle }}</p>
-              </div>
-            </NuxtLink>
-          </div>
-        </PanelCard>
-
         <FirstSteps v-if="!isFresh" role="creator" :steps="firstSteps" />
       </div>
     </div>

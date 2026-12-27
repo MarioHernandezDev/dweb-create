@@ -1,16 +1,15 @@
 <script setup lang="ts">
-import { coverPhotos, localPhotos } from '~/utils/images'
+import { coverPhotos } from '~/utils/images'
 
 const creator = coverPhotos.creator
-const metrics = localPhotos.metrics
 </script>
 
 <template>
   <section class="band band--sunken" data-companion data-companion-mood="wow" data-companion-say="Ofertas, chat, archivos y revisión: todo en un sitio.">
     <div class="container">
       <div class="band__head reveal">
-        <h2 class="band__title">Una entrega, cuatro miradas.</h2>
-        <p class="band__intro">Lo mismo se ve distinto según quién lo mira. CIBERAN lo enseña todo a la vez.</p>
+        <h2 class="band__title">Cada uno a lo suyo, los dos al día.</h2>
+        <p class="band__intro">El creador organiza, la marca revisa y nadie tiene que preguntar cómo va.</p>
       </div>
 
       <div class="bento">
@@ -33,11 +32,11 @@ const metrics = localPhotos.metrics
         </article>
 
         <article class="bento__tile bento__tile--d reveal">
-          <NuxtImg
-            :src="metrics.src" :alt="metrics.alt" fit="cover" :width="1000" :height="700"
-            :quality="78" format="webp" class="bento__photo" loading="lazy"
-          />
-          <p class="bento__caption">Y la marca ve crecer el resultado real, no una maqueta.</p>
+          <img
+            src="/img/landing/colaboracion.webp" width="2040" height="1275" loading="lazy" class="bento__photo bento__photo--shot"
+            alt="Pantalla de una colaboración en CIBERAN: qué toca ahora, fases y lo acordado."
+          >
+          <p class="bento__caption">Los dos veis lo mismo: qué se acordó, qué falta y a quién le toca.</p>
         </article>
       </div>
     </div>

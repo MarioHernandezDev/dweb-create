@@ -15,7 +15,7 @@ defineProps<{ claim?: string; sub?: string }>()
         <BrandMark tone="light" :size="40" label="" />
       </NuxtLink>
       <div>
-        <h2 class="auth__claim">{{ claim ?? 'De la primera oferta a la última métrica.' }}</h2>
+        <h2 class="auth__claim">{{ claim ?? 'De la primera oferta a la última entrega.' }}</h2>
         <p class="auth__claim-sub">{{ sub ?? 'Descubre con quién colaborar, acuerda las condiciones y gestiona cada entrega en un solo sitio.' }}</p>
       </div>
       <img src="/img/brand/mark-512.png" alt="" width="512" height="512" class="auth__mark">

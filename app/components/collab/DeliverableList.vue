@@ -169,7 +169,7 @@ const dueLabel = (d: CollabDeliverable) => {
           </template>
         </div>
 
-        <CollabPostPreview v-if="d.postId && expandedPost?.id === d.postId" :post="expandedPost" :checklist="checklist">
+        <CollabPostPreview v-if="d.postId && expandedPost?.id === d.postId" :post="expandedPost" :checklist="checklist" :reviewer="isPartner">
           <PostReviewActions
             v-if="isPartner && expandedPost.status === 'ready_for_review'" class="post-preview__actions"
             :post-id="expandedPost.id" :content-version="expandedPost.contentVersion" @done="emit('changed')"

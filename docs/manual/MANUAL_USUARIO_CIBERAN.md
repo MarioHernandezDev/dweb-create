@@ -2,7 +2,7 @@
 title: Manual de usuario de CIBERAN
 subtitle: Todo lo que necesitas para colaborar entre creadores y marcas, paso a paso y sin tecnicismos.
 etiqueta: Manual de usuario
-kicker: Guía oficial · Creadores y partners
+kicker: Guía oficial · Creadores y marcas
 fecha: 20 de noviembre de 2026
 version: 1.1
 app: CIBERAN, lanzamiento gratuito (nov. 2026)
@@ -20,7 +20,7 @@ Este manual explica CIBERAN como lo vería alguien que nunca ha usado una plataf
 - **Qué sucede después**: lo que verás al terminar.
 - **Consejo**: una recomendación, cuando la hay.
 
-Si eres **creador de contenido**, lee la Parte I, la Parte II y la Parte III. Si eres **marca o empresa (partner)**, lee la Parte I, la Parte II y la Parte IV. La Parte V cuenta una colaboración completa, vista por los dos lados, y es la mejor manera de entender cómo encaja todo.
+Si eres **creador de contenido**, lee la Parte I, la Parte II y la Parte III. Si eres **marca, empresa o agencia**, lee la Parte I, la Parte II y la Parte IV. La Parte V cuenta una colaboración completa, vista por los dos lados, y es la mejor manera de entender cómo encaja todo.
 
 > **Consejo:** si solo tienes cinco minutos, lee la sección «Conceptos básicos» de la Parte I y la Parte V. Con eso entenderás el 80 % de CIBERAN.
 
@@ -64,11 +64,11 @@ Con CIBERAN puedes:
 | Los archivos se pierden entre correos y chats. | Cada colaboración tiene su espacio de archivos y su chat. |
 | Nadie sabe si algo está aprobado. | Cada entrega tiene un estado claro: enviada, aprobada o con cambios pedidos. |
 
-## Creador y partner: dos perfiles
+## Creador y marca: dos perfiles
 
 Al crear tu cuenta eliges uno de los dos perfiles. **No se puede ser los dos a la vez con la misma cuenta.**
 
-| | **Creador de contenido** | **Partner (marca o empresa)** |
+| | **Creador de contenido** | **Marca o agencia** |
 |---|---|---|
 | Quién es | Persona que crea contenido y lo publica en sus redes. | Marca, empresa o agencia que quiere contratar contenido. |
 | Qué hace | Gestiona sus publicaciones, sus colaboraciones y sus resultados. | Contacta con creadores, acuerda la colaboración y aprueba el contenido. |
@@ -78,22 +78,22 @@ Al crear tu cuenta eliges uno de los dos perfiles. **No se puede ser los dos a l
 
 ## Cómo se relacionan ambos perfiles
 
-1. **El partner contacta con un creador** (o el creador propone a una marca). Eso crea una **solicitud** de colaboración.
+1. **La marca contacta con un creador** (o el creador propone a una marca). Eso crea una **solicitud** de colaboración.
 2. **La otra parte responde**: acepta, rechaza o hace una **contraoferta** con otro importe.
 3. Cuando las dos partes están de acuerdo, la colaboración queda **aceptada**.
 4. El creador **produce el contenido** y lo envía a revisión.
-5. El partner **aprueba** o **pide cambios**.
+5. La marca **aprueba** o **pide cambios**.
 6. Con todo aprobado y publicado, la colaboración se **completa** y cada parte puede valorar a la otra.
 
 ## Conceptos básicos
 
 | Palabra | Qué significa |
 |---|---|
-| **Colaboración** | Un acuerdo concreto entre un creador y un partner, con importe, entregables y plazos. |
+| **Colaboración** | Un acuerdo concreto entre un creador y una marca, con importe, entregables y plazos. |
 | **Solicitud** | El primer paso: alguien propone colaborar y espera respuesta. Caduca a los 7 días si nadie responde. |
 | **Contraoferta** | Una respuesta con otro importe, en lugar de aceptar o rechazar. |
 | **Paquete** | Lo que ofrece un creador (por ejemplo «1 Reel + 3 Stories», 300 €). |
-| **Necesidad** | Lo que busca un partner (por ejemplo «Campaña de temporada», 500 €). |
+| **Necesidad** | Lo que busca una marca (por ejemplo «Campaña de temporada», 500 €). |
 | **Entregable** | Cada pieza de contenido que se acuerda entregar. |
 | **Publicación** | Una pieza de contenido que el creador prepara. Si es de una colaboración, es un entregable. |
 | **Siguiente paso** | El aviso que dice qué hay que hacer ahora y quién tiene que hacerlo. |
@@ -127,13 +127,13 @@ Irás a la pantalla de acceso o a la de registro.
 #### Pasos
 
 1. Pulsa **Crear cuenta**.
-2. En el **Paso 1 de 2**, elige tu perfil: (1) **Creador de contenido** o (2) **Partner**.
-3. En el **Paso 2 de 2** (**Crea tu cuenta**), escribe tu nombre. Si eres partner, también el nombre de la empresa.
+2. En el **Paso 1 de 2**, elige tu perfil: (1) **Creador de contenido** o (2) **Marca o agencia**.
+3. En el **Paso 2 de 2** (**Crea tu cuenta**), escribe tu nombre. Si eres una marca, también el nombre de la empresa.
 4. Escribe tu **email** y una **contraseña** de al menos 8 caracteres. Repítela.
 5. Marca la casilla de aceptación de los términos y la política de privacidad (puedes leerlos antes en los enlaces que aparecen).
 6. Pulsa el botón para crear la cuenta.
 
-![Elegir perfil: creador o partner](img/pub-onboarding-rol.jpg)
+![Elegir perfil: creador o marca](img/pub-onboarding-rol.jpg)
 
 #### Qué sucede después
 
@@ -157,7 +157,7 @@ CIBERAN te envía un **correo de confirmación** y te muestra la pantalla **Revi
 
 #### Qué sucede después
 
-Entras en tu página de **Inicio**: la del creador o la del partner según el perfil que elegiste.
+Entras en tu página de **Inicio**: la del creador o la de la marca según el perfil que elegiste.
 
 Si algo falla, verás uno de estos mensajes:
 
@@ -207,7 +207,7 @@ Si ves **«Hay otra sesión abierta»**, pulsa **Cerrar sesión y pedir un enlac
 
 El porcentaje sube. Cuanto más completa esté tu ficha, mejor te muestran los buscadores de **Descubrir**.
 
-Los detalles de cada campo están en la Parte III (creadores) y en la Parte IV (partners).
+Los detalles de cada campo están en la Parte III (creadores) y en la Parte IV (marcas).
 
 ## El primer acceso: el recorrido de bienvenida
 
@@ -250,7 +250,7 @@ Tu avatar lleva a tu **Perfil**. Abajo del menú están **Guardados**, **Ayuda**
 
 Se abre la pantalla elegida. Si escribes algo que no existe, verás «Nada coincide». Además de las pantallas, la paleta busca **colaboraciones** y **perfiles** por su nombre.
 
-> **Aviso:** la paleta ofrece solo las pantallas de tu perfil. Un partner, por ejemplo, no verá «Biblioteca», que es del creador.
+> **Aviso:** la paleta ofrece solo las pantallas de tu perfil. Una marca, por ejemplo, no verá «Biblioteca», que es del creador.
 
 # Parte III · Manual del creador
 
@@ -314,12 +314,12 @@ El perfil tiene cuatro pestañas: **Resumen**, **Ficha pública**, **Paquetes** 
 
 ### La ficha pública
 
-En la pestaña **Ficha pública** completas lo que ve un partner en Descubrir. Cuanto más completa, mejor encajan los resultados.
+En la pestaña **Ficha pública** completas lo que ve una marca en Descubrir. Cuanto más completa, mejor encajan los resultados.
 
 | Apartado | Qué escribes |
 |---|---|
 | **Presentación** | Una **frase de presentación** (hasta 80 caracteres), tu **ubicación** (hasta 80) y tu **biografía** (hasta 500). También tu foto de perfil y tu foto de portada. |
-| **Categorías** | Los temas de tu contenido (Moda, Belleza, Fitness, Viajes, Tecnología…). Los partners te encuentran por ellas. |
+| **Categorías** | Los temas de tu contenido (Moda, Belleza, Fitness, Viajes, Tecnología…). Las marcas te encuentran por ellas. |
 | **Colaboración** | Tu **tarifa orientativa** (desde / hasta, en euros), **qué tipo de marcas buscas** (hasta 300 caracteres) y si quieres **mostrar con quién has colaborado**. |
 | **Audiencia** | Los países, las edades y el género de tu audiencia, en porcentaje. La declaras tú: las marcas la ven marcada como «declarada por el creador». Déjalo en blanco lo que no sepas. |
 
@@ -351,7 +351,7 @@ En la pestaña **Privacidad y cuenta** decides:
 
 #### Pasos
 
-1. Ve a **Perfil → Privacidad y cuenta → Acceso a la cuenta** (en el partner, **Perfil → Privacidad**) y pulsa **Cambiar** junto a «Contraseña».
+1. Ve a **Perfil → Privacidad y cuenta → Acceso a la cuenta** (en la marca, **Perfil → Privacidad**) y pulsa **Cambiar** junto a «Contraseña».
 2. **Paso 1 de 2:** escribe tu **contraseña actual** y pulsa **Enviar código al correo**.
 3. **Paso 2 de 2:** abre el correo que te hemos enviado y escribe el **código de 6 dígitos** (puedes pegarlo tal cual llega, con o sin guiones).
 4. Escribe la **contraseña nueva** y repítela. Mientras escribes, un medidor te dice si es **Muy débil, Débil, Aceptable, Buena o Excelente** y te da un consejo.
@@ -374,7 +374,7 @@ Verás el aviso «Contraseña cambiada». Si dejaste la casilla marcada, se cier
 
 **Qué es:** el buscador de **marcas**. Aquí encuentras empresas interesadas en tu contenido y puedes proponerles una colaboración.
 
-> **Aviso:** esta sección es la misma que el partner ve para buscar creadores, pero con los papeles cambiados. Tú ves marcas; ellos ven creadores.
+> **Aviso:** esta sección es la misma que la marca ve para buscar creadores, pero con los papeles cambiados. Tú ves marcas; ellos ven creadores.
 
 #### Pasos
 
@@ -389,7 +389,7 @@ Verás el aviso «Contraseña cambiada». Si dejaste la casilla marcada, se cier
 
 #### Cómo leer una tarjeta de marca
 
-Cada tarjeta muestra el nombre de la marca, cuántas colaboraciones tiene, si ha publicado **necesidades** (por ejemplo «1 necesidad · desde 500 €»), su **presupuesto** y tres acciones: (4) **Proponer**, el icono de **marcador** para guardarla y el icono de **mensaje** para escribirle.
+Cada tarjeta muestra el nombre de la marca, cuántas colaboraciones tiene, si ha publicado **necesidades** (por ejemplo «1 necesidad · desde 500 €»), su **presupuesto** y tres acciones: (4) **Proponer colaboración**, el icono de **marcador** para guardarla y el icono de **mensaje** para escribirle.
 
 > **Aviso:** si una marca no ha completado su ficha, la tarjeta lo dice («Aún no ha completado su ficha»). Eso no impide proponerle una colaboración.
 
@@ -405,7 +405,7 @@ Con **Guardados** (en el menú, abajo) ves a quienes has marcado. En el buscador
 
 #### Pasos
 
-1. En una tarjeta de marca, pulsa **Proponer**. Se abre la hoja **Proponer a…**.
+1. En una tarjeta de marca, pulsa **Proponer colaboración**. Se abre la hoja **Proponer colaboración a…**.
 2. Escribe (o ajusta con el deslizador) **Tu tarifa (€)**. Si la marca indicó un rango, lo verás al lado.
 3. En **Entregables**, elige cuántos **Reels / vídeos**, **Posts** y **Stories** ofreces, con los botones **+** y **−**. Hace falta al menos uno.
 4. En **Uso del contenido por la marca**, elige: **Sin uso**, **1 mes**, **3 meses**, **6 meses**, **1 año** o **Perpetuo**.
@@ -672,7 +672,7 @@ Cuando una publicación es de una colaboración y la envías a revisión (estado
 3. Si pide cambios, lee su comentario, corrige el contenido y vuelve a enviarla: se crea una **nueva versión** (v2, v3…).
 4. Si la aprueba, aparece **Aprobada** y puedes programarla y publicarla.
 
-> **Captura pendiente:** la pantalla de revisión de la marca (botones **Aprobar** y **Pedir cambios**) se muestra en el apartado del partner. Del lado del creador, el resultado se ve en el **Historial de revisión** y en **Actividad**.
+> **Captura pendiente:** la pantalla de revisión de la marca (botones **Aprobar** y **Pedir cambios**) se muestra en el apartado de la marca. Del lado del creador, el resultado se ve en el **Historial de revisión** y en **Actividad**.
 
 > **Atención:** si cambias una publicación **después** de aprobada, la aprobación puede quedar **invalidada** y la marca tendrá que revisarla de nuevo.
 
@@ -740,7 +740,7 @@ CIBERAN te deja **deshacer** algunas acciones durante unos segundos:
 
 **Qué son:** lo que ofreces. Un paquete describe un servicio y su precio (por ejemplo «Reseña en vídeo · 400 €»). Una marca puede hacerte una **oferta** sobre cualquiera.
 
-> **Aviso:** los partners tienen su propia página, llamada **Necesidades**, que funciona igual pero al revés: describe lo que buscan. Está en la Parte IV.
+> **Aviso:** las marcas tienen su propia página, llamada **Necesidades**, que funciona igual pero al revés: describe lo que buscan. Está en la Parte IV.
 
 ![Paquetes del creador](img/c-paquetes.jpg)
 
@@ -760,7 +760,7 @@ CIBERAN te deja **deshacer** algunas acciones durante unos segundos:
 
 #### Qué sucede después
 
-El paquete aparece en tu lista y en tu perfil público. Los partners pueden hacerte una oferta sobre él.
+El paquete aparece en tu lista y en tu perfil público. Las marcas pueden hacerte una oferta sobre él.
 
 ### Gestionar los paquetes
 
@@ -778,7 +778,7 @@ Cada tarjeta tiene acciones: **Pausar paquete** (deja de aparecer sin borrarlo),
 
 Además de las solicitudes de colaboración, hay otra forma de empezar a trabajar: una **oferta sobre un paquete**.
 
-- Un partner puede ir a tu perfil público y pulsar **Hacer oferta** sobre uno de tus paquetes, o hacerla desde el chat con el botón **Oferta**. Puede proponer un precio distinto al listado, para negociar.
+- Una marca puede ir a tu perfil público y pulsar **Proponer** en uno de tus paquetes, o hacerte una oferta desde el chat con el botón **Oferta**. Puede proponer un precio distinto al listado, para negociar.
 - Tú la ves en el **chat**, en una tarjeta con los botones **Aceptar** y **Rechazar**. Si el paquete ya no existe, la tarjeta dice «Esta oferta ya no está disponible».
 
 El **Chat** (icono de burbuja, arriba) lista tus conversaciones con filtros **Todas**, **No leídas** y **Ofertas**, y un buscador por nombre. Las ofertas que esperan tu respuesta aparecen marcadas. Para iniciar un chat, ve al perfil de alguien en **Descubrir** y pulsa el icono de mensaje. Las conversaciones en las que todavía no se ha escrito nada no aparecen en la lista hasta que haya un mensaje.
@@ -889,11 +889,11 @@ Todo lo de tu cuenta está en **Perfil**, en las pestañas **Resumen**, **Ficha 
 
 > **Consejo:** si usas un ordenador compartido, cierra siempre la sesión al terminar.
 
-# Parte IV · Manual del partner
+# Parte IV · Manual de la marca
 
-Esta parte es para quien eligió el perfil **Partner** (marca, empresa o agencia). El menú del partner tiene cinco apartados: **Inicio, Descubrir, Colaboraciones, Necesidades** y **Resultados**.
+Esta parte es para quien eligió el perfil **Marca o agencia**. El menú de la marca tiene cinco apartados: **Inicio, Descubrir, Colaboraciones, Necesidades** y **Resultados**.
 
-> **Aviso:** el partner **no tiene** Publicaciones, Biblioteca ni Paquetes propios: el contenido lo crea y lo gestiona el creador. Tu papel es contactar, acordar y **revisar**.
+> **Aviso:** la marca **no tiene** Publicaciones, Biblioteca ni Paquetes propios: el contenido lo crea y lo gestiona el creador. Tu papel es contactar, acordar y **revisar**.
 
 ## Inicio
 
@@ -905,7 +905,7 @@ Esta parte es para quien eligió el perfil **Partner** (marca, empresa o agencia
 2. Lee el saludo («¡Hola, … Organiza tus colaboraciones!») y cuántas tareas tienes en la bandeja.
 3. Recorre las tarjetas y los bloques.
 
-![Inicio del partner](img/p-inicio.jpg)
+![Inicio de la marca](img/p-inicio.jpg)
 
 Marcadores: (1) botón **Descubrir creadores**, (2) tarjeta **Por responder**.
 
@@ -934,7 +934,7 @@ Debajo verás **Entregas de los próximos 7 días**, **Publicaciones por fase** 
 
 #### Cómo leer una tarjeta de creador
 
-La tarjeta muestra el nombre, sus categorías, **cuánto tarda en responder** («Responde en ~1 h»), el **número de colaboraciones** que ha hecho, su **paquete destacado** con precio («Destacado: Reseña en vídeo · 400 €») o «1 paquete · desde 250 €», y su **tarifa**. Abajo, (3) **Contactar**.
+La tarjeta muestra el nombre, sus categorías, **cuánto tarda en responder** («Responde en ~1 h»), el **número de colaboraciones** que ha hecho, su **paquete destacado** con precio («Destacado: Reseña en vídeo · 400 €») o «1 paquete · desde 250 €», y su **tarifa**. Abajo, (3) **Proponer colaboración**.
 
 > **Aviso:** «Aún no ha completado su ficha» significa que ese creador no ha rellenado su perfil. Puedes contactarle igualmente, pero tendrás menos información para valorar.
 
@@ -962,7 +962,7 @@ Desde **Guardados** puedes comparar de 2 a 3 perfiles a la vez:
 1. Pulsa el nombre de un creador en una tarjeta o escríbelo en **Buscar perfiles** (arriba).
 2. Se abre su perfil público.
 
-![Perfil público de un creador, visto por un partner](img/p-perfil-creador.jpg)
+![Perfil público de un creador, visto por una marca](img/p-perfil-creador.jpg)
 
 #### Qué puedes consultar
 
@@ -986,13 +986,13 @@ La **audiencia** la declara el propio creador y se marca como «declarada por el
 | **Paquetes y precios** | Qué ofrece y a qué precio. |
 | **Marcas colaboradoras** | Con quién ha trabajado (si decidió mostrarlo). |
 
-Desde el perfil tienes tres botones: **Invitar a colaborar**, **Enviar mensaje** y, en cada paquete, **Hacer oferta**. También hay un icono para **copiar el enlace del perfil**.
+Desde el perfil tienes tres botones: **Proponer colaboración**, **Enviar mensaje** y, en cada paquete, **Proponer**. También hay un icono para **copiar el enlace del perfil**.
 
 ## Colaboraciones
 
 Todo lo que acuerdas con creadores está en **Colaboraciones**. Es igual que la del creador: cuatro vistas (**Tablero**, **Lista**, **Calendario**, **Solicitudes**), buscador, orden y **Exportar CSV**.
 
-![Colaboraciones del partner](img/p-colabs-tablero.jpg)
+![Colaboraciones de la marca](img/p-colabs-tablero.jpg)
 
 ### Iniciar una colaboración (contactar con un creador)
 
@@ -1000,7 +1000,7 @@ Todo lo que acuerdas con creadores está en **Colaboraciones**. Es igual que la 
 
 #### Pasos
 
-1. En **Descubrir**, pulsa **Contactar** en la tarjeta del creador (o **Invitar a colaborar** en su perfil). Se abre la hoja **Contactar a…**.
+1. En **Descubrir**, pulsa **Proponer colaboración** en la tarjeta del creador (también está en su perfil). Se abre la hoja **Proponer colaboración a…**.
 2. Si quieres, escribe un **Nombre de la campaña** (opcional).
 3. En **Cuéntales tu campaña**, explica qué necesitas y para cuándo.
 4. Escribe tu **Presupuesto (€)**.
@@ -1021,8 +1021,8 @@ Hay tres caminos para proponer trabajo a un creador. Elige el que mejor encaje:
 
 | Camino | Cuándo usarlo |
 |---|---|
-| **Contactar / Invitar a colaborar** | Quieres proponer una campaña propia, con tu presupuesto y tus condiciones. |
-| **Hacer oferta** (sobre un paquete) | Te interesa un paquete concreto del creador y quieres ofertar sobre él, con el precio del listado u otro distinto. |
+| **Proponer colaboración** | Quieres proponer una campaña propia, con tu presupuesto y tus condiciones. |
+| **Proponer** (en un paquete) | Te interesa un paquete concreto: se abre la misma propuesta con su precio y sus entregables ya puestos, y puedes cambiarlos. |
 | **Enviar mensaje** | Quieres hablar antes de proponer nada. |
 
 Si el creador tiene la privacidad del chat en «Solo tras oferta aceptada», no podrás escribirle en texto libre hasta que acepte una oferta tuya, pero sí mandarle una oferta.
@@ -1043,9 +1043,9 @@ El aviso **Siguiente paso** te dice siempre a quién le toca. Se calcula según 
 
 ### Completar el brief y definir los entregables
 
-Una vez aceptada la colaboración, el **Siguiente paso** del partner suele ser **Completar brief**.
+Una vez aceptada la colaboración, el **Siguiente paso** de la marca suele ser **Completar brief**.
 
-![Detalle de una colaboración, visto por un partner](img/p-colab-resumen.jpg)
+![Detalle de una colaboración, visto por una marca](img/p-colab-resumen.jpg)
 
 #### Completar el brief
 
@@ -1061,7 +1061,7 @@ Una vez aceptada la colaboración, el **Siguiente paso** del partner suele ser *
 2. Pulsa **Definir entregables**.
 3. Escribe **un entregable por línea** (por ejemplo «1 reel de 30 s» y «3 stories») y pulsa **Definir**.
 
-![Entregables, vista del partner](img/p-colab-entregables.jpg)
+![Entregables, vista de la marca](img/p-colab-entregables.jpg)
 
 El creador tendrá que **confirmarlos** antes de que sean exigibles para completar la colaboración.
 
@@ -1116,7 +1116,7 @@ CIBERAN no tiene un módulo de «campañas» como tal. Lo que sí ofrece para or
 
 **Qué son:** lo que buscas. Una necesidad describe un encargo y su presupuesto (por ejemplo «Campaña de temporada · 500 €»). Un creador puede hacerte una **oferta** ajustándose a ella. Es el equivalente a los **paquetes** del creador.
 
-![Necesidades del partner](img/p-necesidades.jpg)
+![Necesidades de la marca](img/p-necesidades.jpg)
 
 #### Publicar una necesidad
 
@@ -1134,7 +1134,7 @@ Como en los paquetes del creador, cada tarjeta permite **Pausar**, **Editar**, *
 
 Igual que en el creador, **Resultados** muestra cómo van tus colaboraciones **dentro de CIBERAN**, por periodos de **3 meses**, **6 meses**, **12 meses** o **Todo**.
 
-![Resultados del partner](img/p-resultados.jpg)
+![Resultados de la marca](img/p-resultados.jpg)
 
 Incluye **Completadas con éxito**, **Entregas recibidas a tiempo**, **Valoración recibida**, **Presupuesto medio**, el recorrido de las colaboraciones, los **tiempos y revisiones** («Tú respondes en…», «Los creadores te responden en…»), la **Evolución por mes** y **Tu fiabilidad**: lo que dice tu historial en CIBERAN, que hoy solo ves tú y el equipo.
 
@@ -1142,7 +1142,7 @@ Incluye **Completadas con éxito**, **Entregas recibidas a tiempo**, **Valoraci�
 
 Pulsa tu avatar para ir a **Perfil**. Tiene cuatro pestañas: **Resumen**, **Ficha pública**, **Necesidades** y **Privacidad**.
 
-![Perfil del partner](img/p-perfil.jpg)
+![Perfil de la marca](img/p-perfil.jpg)
 
 | Quiero… | Dónde |
 |---|---|
@@ -1157,9 +1157,9 @@ Pulsa tu avatar para ir a **Perfil**. Tiene cuatro pestañas: **Resumen**, **Fic
 
 También tienes **Chat**, **Bandeja de entrada**, **Guardados** y la **paleta de comandos (Ctrl o Cmd + K)**, que funcionan igual que en el creador.
 
-![Paleta de comandos del partner](img/p-paleta.jpg)
+![Paleta de comandos de la marca](img/p-paleta.jpg)
 
-> **Aviso:** como partner, la paleta te ofrece tus pantallas (Inicio, Descubrir, Colaboraciones, Necesidades, Resultados…) y busca colaboraciones y perfiles. No muestra «Biblioteca», que es del creador.
+> **Aviso:** como marca, la paleta te ofrece tus pantallas (Inicio, Descubrir, Colaboraciones, Necesidades, Resultados…) y busca colaboraciones y perfiles. No muestra «Biblioteca», que es del creador.
 
 # Parte V · Una colaboración de principio a fin
 
@@ -1183,7 +1183,7 @@ También tienes **Chat**, **Bandeja de entrada**, **Guardados** y la **paleta de
 
 | La marca hace | La creadora ve |
 |---|---|
-| Pulsa **Contactar**. Escribe «Campaña de otoño» como nombre de campaña, cuenta que busca un Reel y dos Stories para el 30 de noviembre, pone **300 €** de presupuesto y envía. Ve «Solicitud enviada». | Nada aún: el aviso llega al paso siguiente. |
+| Pulsa **Proponer colaboración**. Escribe «Campaña de otoño» como nombre de campaña, cuenta que busca un Reel y dos Stories para el 30 de noviembre, pone **300 €** de presupuesto y envía. Ve «Solicitud enviada». | Nada aún: el aviso llega al paso siguiente. |
 
 ## Paso 4 · La creadora recibe la solicitud
 
@@ -1291,8 +1291,8 @@ La aprobación puede quedar **invalidada** y la marca tendrá que revisarla otra
 
 ## Sobre mi cuenta
 
-**¿Qué diferencia hay entre creador y partner?**
-El creador crea contenido y lo entrega; el partner (marca, empresa o agencia) contacta, acuerda y revisa. Cada cuenta tiene un único perfil, que se elige al registrarse. Mira la tabla de la Parte I.
+**¿Qué diferencia hay entre creador y marca?**
+El creador crea contenido y lo entrega; la marca (o empresa o agencia) contacta, acuerda y revisa. Cada cuenta tiene un único perfil, que se elige al registrarse. Mira la tabla de la Parte I.
 
 **¿Qué ocurre si tengo un problema de acceso?**
 Si olvidaste la contraseña, usa **¿Olvidaste tu contraseña?**. Si no te llega el correo, mira el spam y pide otro; usa siempre el último. Si ves «Todavía no has confirmado tu email», abre el correo de confirmación. Si ves «Demasiados intentos seguidos», espera unos minutos. Si nada de esto funciona, escribe al equipo de CIBERAN.
@@ -1301,7 +1301,7 @@ Si olvidaste la contraseña, usa **¿Olvidaste tu contraseña?**. Si no te llega
 No. Por ahora solo se entra con email y contraseña.
 
 **¿Puedo cambiar mi contraseña o mi email?**
-Sí, en **Perfil → Privacidad y cuenta → Acceso a la cuenta** (en el partner, **Perfil → Privacidad**). Para la contraseña te pedimos la actual y un código de 6 dígitos que enviamos a tu correo. Si cambias el email, te pide tu contraseña actual y tendrás que abrir el enlace que enviamos al correo nuevo para que se aplique.
+Sí, en **Perfil → Privacidad y cuenta → Acceso a la cuenta** (en la marca, **Perfil → Privacidad**). Para la contraseña te pedimos la actual y un código de 6 dígitos que enviamos a tu correo. Si cambias el email, te pide tu contraseña actual y tendrás que abrir el enlace que enviamos al correo nuevo para que se aplique.
 
 **¿Puedo borrar mi cuenta?**
 Sí, en **Perfil → Privacidad y cuenta → Eliminar mi cuenta**. No se puede deshacer. Antes puedes **Descargar** una copia de tus datos.
@@ -1318,10 +1318,10 @@ Sí. En lugar de aceptar o rechazar, pulsa **Hacer contraoferta** y propón otro
 La colaboración queda **Rechazada** y la otra parte lo ve. Rechazar **no se puede deshacer**: CIBERAN te pide confirmación antes.
 
 **¿Cómo sé cuándo tengo que actuar?**
-Mira el **Siguiente paso** de cada colaboración («te toca a ti» o «le toca a…»), la tarjeta **Por responder** (partner) o **Solicitudes pendientes** (creador) de Inicio y la pestaña **Qué me toca** de la **Bandeja de entrada**.
+Mira el **Siguiente paso** de cada colaboración («te toca a ti» o «le toca a…»), la tarjeta **Por responder** (marca) o **Solicitudes pendientes** (creador) de Inicio y la pestaña **Qué me toca** de la **Bandeja de entrada**.
 
 **¿Cómo se aprueba un entregable?**
-Lo aprueba el partner, en la pestaña **Entregables** de la colaboración o desde **Por revisar** en su Inicio, con el botón **Aprobar**. Si algo no encaja, **Pedir cambios** con un comentario.
+Lo aprueba la marca, en la pestaña **Entregables** de la colaboración o desde **Por revisar** en su Inicio, con el botón **Aprobar**. Si algo no encaja, **Pedir cambios** con un comentario.
 
 **¿Qué significa cada estado?**
 Hay estados de **colaboración** (Pendiente de respuesta, Aceptada, En curso, Completada, Rechazada, Cancelada, Terminada por incumplimiento) y fases de **publicación** (Idea, En producción, Para revisar, Programado, Publicado). Están explicados en la Parte III y en el glosario.
@@ -1368,30 +1368,30 @@ En **Privacidad del chat** eliges: **Cualquiera**, o **Solo tras oferta aceptada
 | Término | Qué significa |
 |---|---|
 | **Acuerdo** | Lo que las dos partes han pactado en una colaboración: brief, condiciones e importe. Se consulta en la pestaña **Acuerdo y archivos**. |
-| **Aprobación** | Cuando el partner da el visto bueno a un entregable. Se muestra como **Aprobada**. |
+| **Aprobación** | Cuando la marca da el visto bueno a un entregable. Se muestra como **Aprobada**. |
 | **Bandeja de entrada** | El lugar donde ves lo que te toca hacer y tus avisos. |
 | **Biblioteca** | Tu almacén de imágenes para reutilizar como portada (solo creadores). |
 | **Borrador** | Lo que escribes en «Nueva publicación» y todavía no has guardado. CIBERAN lo conserva en tu navegador hasta 14 días. |
 | **Brief** | La descripción de lo que se quiere conseguir con una colaboración: objetivo, público, tono y alcance. |
 | **Campaña** | El conjunto de contenido que una marca encarga con un mismo objetivo. En CIBERAN se identifica con el **nombre de campaña**. |
-| **Colaboración** | Un acuerdo entre un creador y un partner, con importe, entregables y plazos. |
+| **Colaboración** | Un acuerdo entre un creador y una marca, con importe, entregables y plazos. |
 | **Contraoferta** | Una respuesta a una propuesta con otro importe, en lugar de aceptar o rechazar. |
 | **Creador** | Persona que crea contenido y lo publica en sus redes. |
 | **Descubrir** | El buscador: los creadores buscan marcas y las marcas buscan creadores. |
 | **Entregable** | Cada pieza de contenido que se acuerda entregar. |
 | **Ficha** | La información de tu perfil (presentación, categorías, tarifa…). Tiene un porcentaje de completado. |
 | **Métricas** | Datos de rendimiento de tus redes (alcance, likes…). **Todavía no disponibles en CIBERAN.** |
-| **Necesidad** | Lo que busca un partner, con un presupuesto. Es el equivalente a los paquetes del creador. |
+| **Necesidad** | Lo que busca una marca, con un presupuesto. Es el equivalente a los paquetes del creador. |
 | **Oferta** | Una propuesta de precio sobre un paquete (o necesidad) concreto. |
 | **Paquete** | Lo que ofrece un creador: un servicio con descripción, entregables y precio. |
 | **Paleta de comandos** | La ventana que se abre con **Ctrl + K** (o **Cmd + K**) para ir a cualquier pantalla o buscar colaboraciones y perfiles. |
-| **Partner** | Marca, empresa o agencia que contrata contenido. |
+| **Marca** | Marca, empresa o agencia que contrata contenido. |
 | **Plantilla** | Un formulario guardado (de publicación, de propuesta o de paquete) para no escribirlo de nuevo. |
 | **Propuesta** | El primer paso de una colaboración: alguien plantea trabajar junto con unas condiciones. También se llama **solicitud**. |
 | **Publicación** | Una pieza de contenido que el creador prepara y lleva de la idea a publicarla. Si es de una colaboración, es un entregable. |
 | **Raya** | La mantarraya mascota de CIBERAN. Forma parte de la identidad visual: aparece en la página de inicio y en algunas pantallas vacías. **No es una herramienta.** |
 | **Resultados** | La pantalla donde ves cómo van tus colaboraciones dentro de CIBERAN (plazos, respuestas, valoraciones). |
-| **Revisión** | Cuando el partner examina un contenido y decide aprobarlo o pedir cambios. |
+| **Revisión** | Cuando la marca examina un contenido y decide aprobarlo o pedir cambios. |
 | **Siguiente paso** | El aviso de cada colaboración que dice qué hay que hacer ahora y a quién le toca. |
 | **Solicitud** | Una propuesta de colaboración que espera respuesta. Caduca a los 7 días. |
 | **Studio** | Término que se usa para las herramientas de creación del creador. **En la aplicación no existe una sección con ese nombre**; esas herramientas son Publicaciones, Biblioteca, Paquetes, plantillas y deshacer. |
@@ -1406,7 +1406,7 @@ En **Privacidad del chat** eliges: **Cualquiera**, o **Solo tras oferta aceptada
 | **Fecha de elaboración** | 20 de noviembre de 2026 (v1.1; primera edición: 19 de noviembre) |
 | **Versión del manual** | 1.1 |
 | **Aplicación documentada** | CIBERAN en su lanzamiento gratuito (noviembre de 2026). La aplicación no muestra un número de versión. |
-| **Cómo se ha elaborado** | Recorriendo la aplicación con una cuenta de creador y otra de partner de prueba, y contrastando cada pantalla con su comportamiento real. Las capturas son reales; los datos personales se han sustituido por datos ficticios. |
+| **Cómo se ha elaborado** | Recorriendo la aplicación con una cuenta de creador y otra de marca de prueba, y contrastando cada pantalla con su comportamiento real. Las capturas son reales; los datos personales se han sustituido por datos ficticios. |
 
 ## Lo que no se ha podido comprobar
 
@@ -1427,7 +1427,7 @@ Métricas de redes sociales, pagos y cobros dentro de CIBERAN, predicción de re
 
 | Versión | Fecha | Cambios |
 |---|---|---|
-| **1.0** | 19-11-2026 | Primera edición completa: creador y partner, colaboración de principio a fin, preguntas frecuentes y glosario. Incluye biblioteca de archivos, plantillas y duplicado, paleta de comandos, deshacer, enlaces de entrega, nombre de campaña, varias redes por publicación, paquetes y necesidades destacados, recuperación de contraseña y rechazo con confirmación. |
+| **1.0** | 19-11-2026 | Primera edición completa: creador y marca, colaboración de principio a fin, preguntas frecuentes y glosario. Incluye biblioteca de archivos, plantillas y duplicado, paleta de comandos, deshacer, enlaces de entrega, nombre de campaña, varias redes por publicación, paquetes y necesidades destacados, recuperación de contraseña y rechazo con confirmación. |
 | **1.1** | 20-11-2026 | Cambio de contraseña (con código al correo, medidor de fortaleza y cierre de otras sesiones) y de email desde el perfil, enlace «Ayuda» dentro de la app, subida de imágenes desde el selector de la biblioteca, borrador automático de publicaciones, comparación de perfiles guardados, suscripción al calendario con enlace privado y renovable, avance de entregables «listas», perfiles sin ficha al final en Descubrir y tope de 50 imágenes en la biblioteca. |
 
 > **Aviso:** cuando CIBERAN incorpore una función nueva o cambie una pantalla, este manual debe actualizarse y subir de versión. Las fuentes editables están en `docs/manual/` y se regeneran con `node docs/manual/_build/build.mjs`.

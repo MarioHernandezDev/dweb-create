@@ -33,7 +33,7 @@ withDefaults(defineProps<{ message: ChatMessage; mine: boolean; showTime?: boole
     <div
       v-else
       class="max-w-[85%] md:max-w-[70%] px-3.5 py-2.5 rounded-[var(--radius-md)] text-base"
-      :class="mine ? 'bg-[var(--color-ink-overlay)] text-[var(--color-text)]' : 'bg-[var(--color-primary-500)] text-[var(--color-on-primary)]'"
+      :class="mine ? 'bg-[var(--color-primary-500)] text-[var(--color-on-primary)]' : 'bg-[var(--color-ink-overlay)] text-[var(--color-text)]'"
     >
       <p class="whitespace-pre-wrap break-words">{{ message.body }}</p>
       <p v-if="showTime" class="text-micro mt-1 opacity-70">{{ relativeTime(message.createdAt) }}</p>

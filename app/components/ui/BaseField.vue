@@ -17,14 +17,17 @@ const props = defineProps<{
   /** Contador «n/max»; solo se muestra si hay `max`. */
   count?: number
   max?: number
+  /** Id propio, si algo de fuera necesita encontrarlo (useFormCheck). Se pone aquí, no en el control: la etiqueta apunta a él. */
+  fieldId?: string
 }>()
 
-const id = useId()
+const autoId = useId()
+const id = computed(() => props.fieldId ?? autoId)
 const describedBy = computed(() => {
   const ids: string[] = []
-  if (props.error) ids.push(`${id}-error`)
-  else if (props.success) ids.push(`${id}-success`)
-  if (props.hint) ids.push(`${id}-hint`)
+  if (props.error) ids.push(`${id.value}-error`)
+  else if (props.success) ids.push(`${id.value}-success`)
+  if (props.hint) ids.push(`${id.value}-hint`)
   return ids.join(' ') || undefined
 })
 </script>

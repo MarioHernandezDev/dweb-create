@@ -122,7 +122,7 @@ function changeEmail() {
                 <Icon :name="roleMeta[role].icon" class="size-5" />
               </span>
               <div class="min-w-0 flex-1">
-                <p class="font-display text-lg font-bold">{{ roleMeta[role].label }}</p>
+                <p class="font-display text-lg font-bold">{{ role === 'partner' ? 'Marca o agencia' : roleMeta[role].label }}</p>
                 <p class="mt-0.5 text-sm text-[var(--text-muted)]">{{ roleMeta[role].description }}</p>
               </div>
               <Icon name="ph:arrow-right-bold" class="size-4 shrink-0 text-[var(--text-muted)]" />
@@ -138,13 +138,13 @@ function changeEmail() {
           <p class="text-sm font-semibold text-[var(--text-muted)]">Paso 2 de 2</p>
         </div>
         <h1 class="auth__title">Crea tu cuenta</h1>
-        <p class="auth__sub">Como {{ selectedRole ? roleMeta[selectedRole].label.toLowerCase() : '' }}.</p>
+        <p class="auth__sub">Como {{ selectedRole === 'partner' ? 'marca o agencia' : 'creador de contenido' }}.</p>
 
         <div class="auth__form">
           <BaseField label="Tu nombre" v-slot="f">
             <BaseInput v-bind="f" v-model="fullName" required autocomplete="name" />
           </BaseField>
-          <BaseField v-if="needsOrgName" label="Nombre de la empresa" v-slot="f">
+          <BaseField v-if="needsOrgName" label="Nombre de la marca o agencia" v-slot="f">
             <BaseInput v-bind="f" v-model="orgName" required />
           </BaseField>
           <BaseField :label="detailLabel" optional v-slot="f">

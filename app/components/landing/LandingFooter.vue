@@ -8,7 +8,7 @@ const year = new Date().getFullYear()
       <div class="land-foot__grid">
         <div class="land-foot__brand">
           <BrandMark tone="light" :size="36" label="" />
-          <p class="mt-4 max-w-[30ch] text-sm">Creadores y marcas, de la primera oferta a la última métrica.</p>
+          <p class="mt-4 max-w-[30ch] text-sm">Creadores y marcas, de la primera oferta a la última entrega.</p>
         </div>
 
         <div>

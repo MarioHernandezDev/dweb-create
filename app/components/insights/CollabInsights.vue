@@ -149,10 +149,7 @@ const fmtInt = (v: number) => String(v)
           <figure v-if="showEvolution" class="insights__chart">
             <div role="img" :aria-label="`Colaboraciones por mes. ${monthSummary}`">
               <BarChart :labels="monthLabels" :series="monthSeries" :format-value="fmtInt" :height="200" />
-            </div>
-            <figcaption class="insights__legend">
-              <span v-for="s in monthSeries" :key="s.label"><i :style="{ background: s.color }" />{{ s.label }}</span>
-            </figcaption>
+            </div>
           </figure>
           <p v-else class="insights__foot">Hace falta actividad en al menos dos meses para dibujar una evolución.</p>
         </PanelCard>

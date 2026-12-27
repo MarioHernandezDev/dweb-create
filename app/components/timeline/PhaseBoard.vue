@@ -230,7 +230,7 @@ async function bulkDelete() {
     <PostFilterBar v-if="posts.length" v-model:filters="filters" :collabs="collabRequests" :posts="posts" class="mb-5">
       <template #end>
         <button
-          type="button" class="text-sm font-medium transition-colors"
+          type="button" class="min-h-[var(--control-sm)] px-2 text-sm font-medium transition-colors"
           :class="selectionMode ? 'text-[var(--color-text)]' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'"
           @click="selectionMode ? cancelSelection() : (selectionMode = true)"
         >
@@ -253,12 +253,12 @@ async function bulkDelete() {
     >
       <BaseButton variant="secondary" size="sm" icon="ph:x-bold" @click="clearFilters">Quitar filtros</BaseButton>
     </EmptyState>
-    <div v-else class="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-4 lg:items-start select-none">
+    <div v-else class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-4 md:items-start xl:grid-cols-5 select-none">
       <!-- Solo en móvil: las 5 columnas se apilan en vertical (hallazgo #15
            de la auditoría de usabilidad) — bajar hasta "Publicado" a mano
            puede ser mucho scroll si "Idea" tiene varias cards. Un salto
            directo además de plegar las columnas vacías (más abajo). -->
-      <div class="lg:hidden flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 nx-scroll">
+      <div class="md:hidden flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 nx-scroll">
         <button
           v-for="phase in phases" :key="phase" type="button"
           class="chip chip--outline chip--sm shrink-0"
@@ -268,9 +268,9 @@ async function bulkDelete() {
         </button>
       </div>
 
-      <section v-for="phase in phases" :key="phase" :ref="(el) => setPhaseSectionRef(phase, el)" class="board-col flex flex-col min-w-0 lg:max-w-[20rem]" :data-status="phase">
+      <section v-for="phase in phases" :key="phase" :ref="(el) => setPhaseSectionRef(phase, el)" class="board-col flex flex-col min-w-0 xl:max-w-[20rem]" :data-status="phase">
         <div class="mb-3">
-          <div class="flex items-center gap-2 px-0.5">
+          <div class="flex items-center gap-1.5 px-0.5">
             <h2 class="board-col__title">{{ statusMeta[phase].label }}</h2>
             <span
               class="flex items-center justify-center size-4 rounded-full text-[var(--color-text-faint)] cursor-help" role="img" tabindex="0"
@@ -285,13 +285,13 @@ async function bulkDelete() {
               </span>
               <button
                 type="button" aria-label="Límite de la columna"
-                class="size-5 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
+                class="size-11 md:size-6 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
                 @click="toggleWipEditor(phase)"
               >
                 <Icon name="ph:gear-six-bold" class="size-3" />
               </button>
               <button
-                type="button" class="lg:hidden size-5 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
+                type="button" class="md:hidden size-11 md:size-6 flex items-center justify-center rounded-full text-[var(--color-text-faint)] hover:text-[var(--color-text)] hover:bg-[var(--color-ink-overlay)]"
                 :aria-label="isPhaseOpen(phase) ? `Plegar ${statusMeta[phase].label}` : `Desplegar ${statusMeta[phase].label}`" :aria-expanded="isPhaseOpen(phase)"
                 @click="togglePhaseOpen(phase)"
               >
@@ -301,7 +301,7 @@ async function bulkDelete() {
           </div>
           <div v-if="wipEditingPhase === phase" class="flex items-center gap-1.5 mt-2 px-0.5">
             <input
-              v-model="wipInput" type="number" min="1" placeholder="Sin límite"
+              v-model="wipInput" type="number" min="1" placeholder="Sin límite" aria-label="Límite de publicaciones en curso en esta fase"
               class="input w-24 h-7"
               @keydown.enter.prevent="saveWipLimit(phase)"
             >
@@ -323,7 +323,7 @@ async function bulkDelete() {
           :bubble-scroll="true"
           :force-fallback="true"
           ghost-class="nx-phase-ghost"
-          class="lg:!flex flex-col gap-2.5 min-h-[3.5rem] max-h-[calc(100vh-18rem)] overflow-y-auto nx-scroll rounded-[var(--radius-md)] p-1.5 -m-1.5"
+          class="md:!flex flex-col gap-2.5 min-h-[3.5rem] max-h-[calc(100vh-18rem)] overflow-y-auto nx-scroll rounded-[var(--radius-md)] p-1.5 -m-1.5"
           :class="isPhaseOpen(phase) ? 'flex' : 'hidden'"
           @change="(e: { added?: { element: Post } }) => onChange(phase, e)"
         >

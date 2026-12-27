@@ -149,7 +149,7 @@ function rangeLabel(profile: PublicProfile) {
           <BaseCard v-for="c in compared" :key="c.entry.savedId" padding="sm" class="compare__col">
             <ProfileHeaderCard
               compact
-              :name="c.profile.name" :role-label="c.entry.kind === 'creator' ? 'Creador de contenido' : 'Partner'"
+              :name="c.profile.name" :role-label="c.entry.kind === 'creator' ? 'Creador de contenido' : 'Marca'"
               :avatar-url="c.profile.avatarUrl" :cover-url="c.profile.coverUrl" :cover-seed="c.profile.profileId"
               :categories="c.profile.categories" :bio="c.profile.bio"
               :range-label="rangeLabel(c.profile)" :range-field-label="c.entry.kind === 'creator' ? 'Tarifa orientativa' : 'Presupuesto'"

@@ -75,7 +75,7 @@ function onDeliverableKeydown(e: KeyboardEvent) {
 }
 const suggestions = computed(() => DELIVERABLE_SUGGESTIONS.filter((s) => !deliverables.value.includes(s)))
 
-const sheetTitle = computed(() => (props.editing ? `Editar ${noun.value}` : `Nuevo ${noun.value}`))
+const sheetTitle = computed(() => (props.editing ? `Editar ${noun.value}` : `${isCreator.value ? 'Nuevo' : 'Nueva'} ${noun.value}`))
 
 // ---- Portada ----
 const coverInputEl = ref<HTMLInputElement | null>(null)
@@ -133,8 +133,14 @@ const preview = computed<Package>(() => ({
   createdAt: ''
 }))
 
+const { errors, check, reset: resetCheck } = useFormCheck(() => [
+  { id: 'pkg-title', missing: !title.value.trim(), message: 'Ponle un título.' },
+  { id: 'pkg-price', missing: !priceEuros.value || priceEuros.value <= 0, message: isCreator.value ? 'Indica cuánto cobras por el paquete.' : 'Indica tu presupuesto.' }
+])
+watch(() => props.modelValue, (isOpen) => { if (isOpen) resetCheck() })
+
 async function save() {
-  if (!title.value || !priceEuros.value) return
+  if (saving.value || !check() || !priceEuros.value) return
   errorMsg.value = ''
   addDeliverable()
 
@@ -179,7 +185,7 @@ async function save() {
           </div>
         </section>
 
-        <BaseField label="Título" v-slot="f">
+        <BaseField label="Título" field-id="pkg-title" :error="errors['pkg-title']" v-slot="f">
           <BaseInput v-bind="f" v-model="title" :placeholder="isCreator ? 'Ej. 1 Reel + 3 Stories' : 'Ej. Lanzamiento de producto'" maxlength="80" />
         </BaseField>
 
@@ -204,7 +210,7 @@ async function save() {
           </div>
         </div>
 
-        <BaseField :label="isCreator ? 'Precio del paquete' : 'Presupuesto'" :hint="isCreator ? 'Lo que cobras por el paquete completo.' : 'Lo que estás dispuesto a invertir.'" v-slot="f">
+        <BaseField field-id="pkg-price" :label="isCreator ? 'Precio del paquete' : 'Presupuesto'" :hint="isCreator ? 'Lo que cobras por el paquete completo.' : 'Lo que estás dispuesto a invertir.'" :error="errors['pkg-price']" v-slot="f">
           <BaseInput v-bind="f" v-model="priceInput" type="number" min="1" step="1" suffix="€" placeholder="300" />
         </BaseField>
 
@@ -223,7 +229,7 @@ async function save() {
 
         <p v-if="errorMsg" class="field__error" role="alert">{{ errorMsg }}</p>
 
-        <BaseButton variant="primary" size="lg" block :loading="saving" :disabled="!title || !priceEuros || saving" data-save-package @click="save">
+        <BaseButton variant="primary" size="lg" block :loading="saving" :disabled="saving" data-save-package @click="save">
           {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : `Publicar ${noun}` }}
         </BaseButton>
       </div>

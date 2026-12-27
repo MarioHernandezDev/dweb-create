@@ -15,8 +15,8 @@ const fmt = (d: string) => new Date(d.length > 10 ? d : `${d}T00:00:00`).toLocal
 </script>
 
 <template>
-  <section class="csum" aria-label="Resumen">
-    <h2 class="csum__title">Resumen</h2>
+  <section class="csum" aria-label="Lo acordado">
+    <h2 class="csum__title">Lo acordado</h2>
     <dl class="csum__lines">
       <div v-if="budgetCents"><dt>Tarifa acordada</dt><dd>{{ formatEuros(budgetCents) }}</dd></div>
       <div v-if="deliverables"><dt>Entregables</dt><dd>{{ deliverables }}</dd></div>

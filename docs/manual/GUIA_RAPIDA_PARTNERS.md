@@ -1,12 +1,12 @@
 ---
-title: Guía rápida para partners
+title: Guía rápida para marcas
 subtitle: Empieza a colaborar con creadores en pocos minutos.
 etiqueta: Guía rápida
 kicker: Marcas, empresas y agencias
 fecha: 20 de noviembre de 2026
 version: 1.1
 app: CIBERAN, lanzamiento gratuito (nov. 2026)
-pie: CIBERAN · Guía rápida para partners · v1.1
+pie: CIBERAN · Guía rápida para marcas · v1.1
 ---
 
 # Empieza en 6 pasos
@@ -16,7 +16,7 @@ CIBERAN te ayuda a encontrar creadores, acordar las condiciones y revisar el con
 ## 1. Crea tu cuenta
 
 1. Abre CIBERAN y pulsa **Crear cuenta**.
-2. Elige **Partner**, escribe tu nombre, el nombre de la empresa, tu email y una contraseña de al menos 8 caracteres.
+2. Elige **Marca o agencia**, escribe tu nombre, el nombre de la empresa, tu email y una contraseña de al menos 8 caracteres.
 3. Abre el correo de confirmación y pulsa el enlace. **Sin confirmar el email no podrás entrar.**
 
 > **Consejo:** si no ves el correo, mira el spam. Si olvidas la contraseña: **¿Olvidaste tu contraseña?** en la pantalla de acceso. Usa siempre el último correo recibido.
@@ -26,7 +26,7 @@ CIBERAN te ayuda a encontrar creadores, acordar las condiciones y revisar el con
 1. Pulsa tu avatar → **Perfil → Editar ficha**.
 2. Añade logo, portada, biografía, categorías, presupuesto y **qué tipo de creador buscas**.
 
-![Inicio del partner](img/p-inicio.jpg)
+![Inicio de la marca](img/p-inicio.jpg)
 
 ## 3. Encuentra creadores
 
@@ -38,11 +38,11 @@ CIBERAN te ayuda a encontrar creadores, acordar las condiciones y revisar el con
 
 ## 4. Contacta y propón
 
-1. En la tarjeta del creador, pulsa **Contactar** (o **Invitar a colaborar** en su perfil).
+1. En la tarjeta del creador, pulsa **Proponer colaboración** (también está en su perfil).
 2. Cuenta tu campaña, pon tu **presupuesto** y, si quieres, objetivo, público, tono y condiciones.
 3. Pulsa enviar. **Las condiciones quedan fijadas al enviar.**
 
-También puedes **Hacer oferta** sobre un paquete concreto, o **Enviar mensaje**.
+También puedes pulsar **Proponer** en un paquete concreto, o **Enviar mensaje**.
 
 ## 5. Negocia y acepta
 

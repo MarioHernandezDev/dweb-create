@@ -2,6 +2,7 @@
 import { initialsFromName, hueFromString } from '~/utils/avatar'
 import { formatEuros } from '~/utils/mock-data'
 import { isFichaIncomplete } from '~/utils/ficha'
+import { collaborationOfPost } from '~/utils/delivery-review'
 import { relativeTime, isUnresolvedCollaborationStatus } from '~/utils/status'
 import type { Creator, Post } from '~/types'
 import type { FirstStep } from '~/components/onboarding/FirstSteps.vue'
@@ -13,7 +14,7 @@ useHead({ title: 'Inicio' })
 
 const { partner, ensurePartner } = useMyPartner()
 const { collaborations, activeCount: activeCollaborations, awaitingMyResponseCount, ensureLoaded: ensureCollaborationsLoaded } = useMyCollaborations()
-const { posts, ensureLoaded: ensurePostsLoaded, approvePost } = usePartnerPosts()
+const { posts, ensureLoaded: ensurePostsLoaded } = usePartnerPosts()
 const { conversations, ensureConversations } = useChat()
 
 // En paralelo, no en serie — cuatro consultas independientes.
@@ -25,7 +26,7 @@ ensureConversations()
 // primer pintado — mismo criterio que creator/index.vue.
 const { results: discoverResults, loading: discoverLoading, error: discoverError, search: runDiscoverSearch } = useDiscover()
 runDiscoverSearch('filters', '', { categories: [], minBudgetCents: null, maxBudgetCents: null })
-const suggestedCreators = computed(() => discoverResults.value.slice(0, 3))
+const suggestedCreators = computed(() => discoverResults.value.filter((r) => !isFichaIncomplete(r)).slice(0, 3))
 // Paquetes de cada sugerencia («2 paquetes · desde 150 €»): lo que de verdad decide a quién contactar.
 const { summarizePackagesOf } = usePackages()
 const suggestedPackages = ref<Record<string, { count: number; minCents: number }>>({})
@@ -40,24 +41,6 @@ watch(suggestedCreators, async (list) => {
 const fichaIncomplete = computed(() => partner.value
   ? isFichaIncomplete({ bio: partner.value.bio, categories: partner.value.categories, minCents: partner.value.minBudgetCents, maxCents: partner.value.maxBudgetCents })
   : false)
-
-// La demo de mock-data asumía una sola colaboración; en real puede haber
-// varias (un partner puede trabajar con más de un creador a la vez) — de
-// momento mostramos la más reciente como "la" colaboración de la cabecera,
-// y el tablero de abajo ya agrega los posts de todas.
-const primaryCollaboration = computed(() => collaborations.value[0] ?? null)
-const collaborator = computed<Creator | null>(() => {
-  const c = primaryCollaboration.value
-  if (!c?.creatorName) return null
-  return {
-    id: c.creatorId,
-    name: c.creatorName,
-    niche: '',
-    initials: initialsFromName(c.creatorName),
-    hue: hueFromString(c.creatorName),
-    weeklyTarget: 0
-  }
-})
 
 // Solo las que de verdad esperan una respuesta TUYA — una que tú mismo
 // propusiste y sigue 'requested' está esperando al creador, no a ti. Mismo
@@ -86,23 +69,17 @@ const reviewedPct = computed(() => (posts.value.length ? Math.round(((posts.valu
 // avisa de que ya terminó.
 const detailOpen = ref(false)
 const detailPost = ref<Post | null>(null)
+// De quién es la pieza: sale de SU colaboración. Antes se usaba siempre la colaboración más reciente y, con dos
+// creadores a la vez, la hoja enseñaba el nombre equivocado.
+const detailCreator = computed<Creator | undefined>(() => {
+  const c = collaborationOfPost(detailPost.value, collaborations.value)
+  if (!c?.creatorName) return undefined
+  return { id: c.creatorId, name: c.creatorName, niche: '', initials: initialsFromName(c.creatorName), hue: hueFromString(c.creatorName), weeklyTarget: 0 }
+})
 
 function openDetail(post: Post) {
   detailPost.value = posts.value.find((p) => p.id === post.id) ?? post
   detailOpen.value = true
-}
-
-// Aprobar directo desde la fila del calendario, sin abrir la hoja — no
-// necesita texto, a diferencia de "Pedir cambios" (que sí lo exige, así que
-// abre la hoja con el formulario de PostReviewActions.vue).
-const quickApproving = ref<string | null>(null)
-async function quickApprove(postId: string) {
-  quickApproving.value = postId
-  try {
-    await approvePost(postId)
-  } finally {
-    quickApproving.value = null
-  }
 }
 
 // Panel destacado: fuera de plazo de revisión > solicitud de un creador sin
@@ -125,10 +102,10 @@ const hero = computed(() => {
       eyebrow: 'Solicitud pendiente',
       title: lastProposers.value[request.id] ? `${request.creatorName ?? 'El creador'} te ha respondido con otro presupuesto` : `${request.creatorName ?? 'Un creador'} quiere colaborar contigo`,
       description: proposalLine(request.id, request.budgetCents, request.brief),
-      ctaLabel: 'Responder', ctaTo: '/partner/requests', actionPostId: undefined
+      ctaLabel: 'Responder', ctaTo: `/partner/collaborations/${request.id}`, actionPostId: undefined
     }
   }
-  if (!collaborator.value) {
+  if (!collaborations.value[0]?.creatorName) {
     return {
       coverUrl: null, coverSeed: 'home-hero-partner-discover', icon: 'ph:magnifying-glass-bold',
       eyebrow: 'Siguiente paso', title: 'Descubre un creador de contenido para empezar',
@@ -246,10 +223,8 @@ const firstSteps = computed<FirstStep[]>(() => [
           </SectionTitle>
           <WeekBoard :posts="posts" @open="openDetail">
             <template #actions="{ post }">
-              <div v-if="post.status === 'ready_for_review'" class="mt-3 flex flex-wrap gap-2">
-                <BaseButton variant="secondary" size="sm" icon="ph:arrow-counter-clockwise-bold" @click="openDetail(post)">Pedir cambios</BaseButton>
-                <BaseButton variant="primary" size="sm" icon="ph:check-bold" :disabled="!!quickApproving" :icon-spin="quickApproving === post.id" @click="quickApprove(post.id)">Aprobar</BaseButton>
-              </div>
+              <!-- Una sola vía para decidir: la hoja de detalle, con el borrador delante. Aprobar en un clic desde aquí era aprobar a ciegas. -->
+              <BaseButton v-if="post.status === 'ready_for_review'" class="mt-3" variant="primary" size="sm" icon="ph:eye-bold" data-review-from-calendar @click="openDetail(post)">Revisar</BaseButton>
             </template>
           </WeekBoard>
         </section>
@@ -305,7 +280,7 @@ const firstSteps = computed<FirstStep[]>(() => [
       </div>
     </div>
 
-    <PostDetailSheet v-model="detailOpen" :post="detailPost" :creator="collaborator ?? undefined">
+    <PostDetailSheet v-model="detailOpen" :post="detailPost" :creator="detailCreator">
       <template #actions="{ post }">
         <PostReviewActions v-if="post.status === 'ready_for_review'" class="mt-5" :post-id="post.id" :content-version="post.contentVersion" @done="detailOpen = false" />
       </template>

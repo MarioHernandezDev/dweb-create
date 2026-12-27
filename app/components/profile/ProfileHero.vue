@@ -41,7 +41,7 @@ const pendingHidden = computed(() => Math.max(0, pending.value.length - PENDING_
   <!-- A sangre: el banner toca los bordes superior y laterales del contenedor
        (compensa el relleno de la página con márgenes negativos). -->
   <section class="profile-hero yt-reveal" data-profile-hero>
-    <div class="profile-hero__cover">
+    <div class="profile-hero__cover" :class="!coverUrl && 'is-empty'">
       <div class="profile-hero__art" aria-hidden="true">
         <SmartImage v-if="coverUrl" :src="coverUrl" :width="1600" :height="480" priority class="profile-hero__img" />
         <CoverArt v-else :seed="coverSeed" />

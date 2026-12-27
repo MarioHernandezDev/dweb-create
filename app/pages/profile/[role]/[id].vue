@@ -105,15 +105,14 @@ async function startChat() {
   }
 }
 
-const offerSheetOpen = ref(false)
-const offerTarget = ref<Package | null>(null)
-
-function openOffer(pkg: Package) {
-  offerTarget.value = pkg
-  offerSheetOpen.value = true
+// «Proponer colaboración» y el botón de cada paquete abren la misma propuesta; desde un paquete, ya elegido.
+const dialogPackageId = ref<string | null>(null)
+function openProposal(pkg?: Package) {
+  dialogPackageId.value = pkg?.id ?? null
+  dialogOpen.value = true
 }
 
-// «Invitar a colaborar» (marca → creador) y «Proponer» (creador → marca) reutilizan los diálogos de Descubrir.
+// Marca → creador y creador → marca reutilizan los diálogos de Descubrir.
 const dialogOpen = ref(false)
 const dialogTarget = computed<DiscoveryResult>(() => ({
   id: shown.id, name: shown.name, bio: shown.bio, categories: shown.categories, lookingFor: shown.lookingFor,
@@ -143,10 +142,9 @@ function copyProfileLink() {
       :profile="shown" :packages="packages" :rating-summary="ratingSummary" :is-own-profile="isOwnProfile" :my-role="myRole ?? null"
       :starting-chat="startingChat" :chat-error="chatError" :link-copied="linkCopied" :copy-error="copyError"
       :content="content" :collabs="collabs" :activity="activity" :similar="similar"
-      @chat="startChat" @offer="openOffer" @copy="copyProfileLink" @collaborate="dialogOpen = true"
+      @chat="startChat" @offer="openProposal($event)" @copy="copyProfileLink" @collaborate="openProposal()"
     />
-    <InviteDialog v-if="myRole === 'partner' && shown.role === 'creator'" v-model="dialogOpen" :target="dialogTarget" />
-    <ProposalDialog v-else-if="myRole === 'creator' && shown.role === 'partner'" v-model="dialogOpen" :target="dialogTarget" />
-    <ChatOfferSheet v-model="offerSheetOpen" :packages="offerTarget ? [offerTarget] : []" />
+    <InviteDialog v-if="myRole === 'partner' && shown.role === 'creator'" v-model="dialogOpen" :target="dialogTarget" :package-id="dialogPackageId" />
+    <ProposalDialog v-else-if="myRole === 'creator' && shown.role === 'partner'" v-model="dialogOpen" :target="dialogTarget" :package-id="dialogPackageId" />
   </AppShell>
 </template>

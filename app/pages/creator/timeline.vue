@@ -70,7 +70,7 @@ async function onMove(post: Post, status: PostStatus) {
   await changeStatus(post, status)
 }
 
-// El resumen y el calendario trabajan sobre lo mismo que el tablero: mismos filtros, sin el de estado.
+// La semana y el calendario trabajan sobre lo mismo que el tablero: mismos filtros, sin el de estado.
 const visiblePosts = computed(() => filterPosts(posts.value, filters.value, { ignoreStatus: true }))
 
 // Ficha rápida al pulsar una publicación del resumen semanal o del calendario (el tablero tiene la suya).
@@ -89,9 +89,9 @@ async function onRemove(post: Post) {
     role="creator" title="Publicaciones" full-width
     :subtitle="view === 'tablero' ? 'Arrastra una tarjeta para cambiarla de fase' : view === 'calendario' ? 'Arrastra una entrega a otro día para reprogramarla' : 'Busca, ordena y gestiona todas tus publicaciones'"
   >
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <SegmentedTabs :model-value="view" :options="viewOptions" label="Vista de las publicaciones" @update:model-value="setView" />
-      <BaseButton variant="brand" icon="ph:plus-bold" class="hidden md:inline-flex" data-new-post @click="composerOpen = true">Nueva publicación</BaseButton>
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <SegmentedTabs class="min-w-0 max-md:flex-1" :model-value="view" :options="viewOptions" label="Vista de las publicaciones" @update:model-value="setView" />
+      <BaseButton variant="brand" icon="ph:plus-bold" class="shrink-0 max-md:w-11 max-md:px-0 max-md:gap-0" data-new-post @click="composerOpen = true"><span class="sr-only md:not-sr-only">Nueva publicación</span></BaseButton>
       <p v-if="activeCollab" class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--color-text-muted)]" data-project-stats>
         <span class="font-medium text-[var(--color-text)]">{{ activeCollab.partnerName }}</span>
         <span>{{ stats.total }} entrega{{ stats.total === 1 ? '' : 's' }}</span>
@@ -102,12 +102,11 @@ async function onRemove(post: Post) {
       </p>
     </div>
 
-    <PostSummary v-if="view !== 'lista' && posts.length" :posts="visiblePosts" @open="openEdit" />
-
     <PhaseBoard v-if="view === 'tablero'" v-model:filters="filters" @create="composerOpen = true" />
 
     <template v-else-if="view === 'calendario'">
       <PostFilterBar v-if="posts.length" v-model:filters="filters" :collabs="collabRequests" :posts="posts" class="mb-4" />
+      <PostSummary v-if="posts.length" :posts="visiblePosts" @open="openEdit" />
       <PostCalendar :posts="visiblePosts" @open="openEdit" @reschedule="reschedule" @create="createOn" />
     </template>
 

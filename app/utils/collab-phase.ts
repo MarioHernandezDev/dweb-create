@@ -27,6 +27,16 @@ export function visiblePhases(paymentsEnabled: boolean) {
   return paymentsEnabled ? COLLAB_PHASES : COLLAB_PHASES.filter((p) => p.value !== 'paid')
 }
 
+/** Columnas del tablero, la lista y el CSV: las fases más «Completada», que antes se quedaba dentro de «Publicada». */
+export type CollabColumn = CollabPhase | 'completed'
+export function collabColumn(c: { status: string; phase: CollabPhase | null }): CollabColumn | null {
+  return c.status === 'completed' && c.phase === 'published' ? 'completed' : c.phase
+}
+export function collabColumns(paymentsEnabled: boolean, withCompleted: boolean): { value: CollabColumn; label: string }[] {
+  const phases = visiblePhases(paymentsEnabled)
+  return withCompleted ? [...phases, { value: 'completed', label: 'Completada' }] : phases
+}
+
 export interface PhaseSubject { status: string; paidAt: string | null }
 export interface PhasePost { status: PostStatus }
 

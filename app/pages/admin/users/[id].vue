@@ -57,9 +57,9 @@ const actionLabel = (a: Detail['audit'][number]) => a.action
               <p class="text-sm text-[var(--color-text-muted)] break-all">{{ detail.account.email }}</p>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <span class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-primary-500)]/15 text-[var(--color-primary-500)]">{{ detail.account.role === 'creator' ? 'Creador' : 'Partner' }}</span>
+              <span class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-primary-500)]/15 text-[var(--color-primary-500)]">{{ detail.account.role === 'creator' ? 'Creador' : 'Marca' }}</span>
               <span v-if="detail.account.planId === 'pro'" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-logo-amber)]/20 text-[var(--color-text)]">Pro</span>
-              <span v-if="detail.account.partnerVerified" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-logo-teal)]/15 text-[var(--color-logo-teal)]">Verificada</span>
+              <span v-if="detail.account.partnerVerified" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-logo-teal)]/15 text-[var(--text-strong)]">Verificada</span>
               <span v-if="detail.account.banned" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-status-alert)]/15 text-[var(--color-status-alert)]">Bloqueada</span>
               <span v-if="detail.account.deletionPending" class="text-micro font-medium px-2 py-1 rounded-[var(--radius-xs)] bg-[var(--color-status-alert)]/15 text-[var(--color-status-alert)]">Pide eliminarse</span>
             </div>

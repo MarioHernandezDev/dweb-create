@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { collabBriefExcerpt, collabDisplayName, collabPhase, collabTitle, paymentState, readyPostCount } from '../../app/utils/collab-phase'
+import { collabBriefExcerpt, collabColumn, collabColumns, collabDisplayName, collabPhase, collabTitle, paymentState, readyPostCount } from '../../app/utils/collab-phase'
 
 const c = (o: Partial<{ status: string; paidAt: string | null }> = {}) => ({ status: 'accepted', paidAt: null, ...o })
 
@@ -84,5 +84,15 @@ describe('fase vista por el partner con borradores ocultos', () => {
   })
   it('sin ocultas, igual que antes', () => {
     expect(collabPhase(c, [{ status: 'published' }], null)).toBe('published')
+  })
+})
+
+describe('columnas del tablero de colaboraciones', () => {
+  it('una colaboración completada sale en su propia columna, no en «Publicada»', () => {
+    expect(collabColumn({ status: 'completed', phase: 'published' })).toBe('completed')
+    expect(collabColumn({ status: 'in_progress', phase: 'published' })).toBe('published')
+    expect(collabColumn({ status: 'completed', phase: 'paid' })).toBe('paid')
+    expect(collabColumns(false, true).map((c) => c.value)).toEqual(['accepted', 'in_production', 'brand_review', 'published', 'completed'])
+    expect(collabColumns(false, false).map((c) => c.value)).not.toContain('completed')
   })
 })

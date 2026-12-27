@@ -44,7 +44,7 @@ const { avatarUrl, initials: myInitials, hue: myHue } = useMyAvatar()
 <template>
   <header class="topbar">
     <IconButton v-if="showBack" icon="ph:arrow-left-bold" label="Volver" class="md:hidden -ml-1" @click="router.back()" />
-    <BrandMark v-else :wordmark="false" :size="32" label="" class="md:hidden" />
+    <BrandMark v-else :wordmark="false" :size="32" label="" class="md:hidden mr-2" />
 
     <div class="min-w-0 flex-1">
       <h1 class="topbar__title">{{ title }}</h1>
@@ -70,7 +70,7 @@ const { avatarUrl, initials: myInitials, hue: myHue } = useMyAvatar()
       <span v-if="unreadCount" class="badge badge--on-light badge--corner">{{ badgeText(unreadCount) }}</span>
     </NuxtLink>
 
-    <NuxtLink :to="`/${role}/profile`" class="shrink-0" title="Perfil">
+    <NuxtLink :to="`/${role}/profile`" class="shrink-0 grid place-items-center size-11" title="Perfil">
       <BaseAvatar :initials="myInitials" :src="avatarUrl" :hue="myHue" size="sm" />
       <span class="sr-only">Perfil</span>
     </NuxtLink>

@@ -69,7 +69,7 @@ const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('es-
           <select
             :id="`row-status-${p.id}`" class="h-9 shrink-0 max-w-[9.5rem] rounded-full border border-[var(--color-hairline)] bg-transparent px-3 text-sm font-semibold"
             :style="{ color: statusMeta[p.status].color }" :value="p.status"
-            @change="emit('move', p, ($event.target as HTMLSelectElement).value as PostStatus)"
+            @change="emit('move', p, takeSelected($event, p.status))"
           >
             <option v-for="s in phases" :key="s" :value="s" class="bg-[var(--color-ink-raised)] text-[var(--color-text)]">{{ statusMeta[s].label }}</option>
           </select>

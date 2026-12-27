@@ -99,7 +99,7 @@ const planLabel = computed(() => {
   return subscription.value.status === 'active' || subscription.value.status === 'trialing' ? name : `${name} (${subscription.value.status})`
 })
 
-// Ficha pública — lo que ve un partner en /partner/discover y lo que cruza
+// Ficha pública — lo que ve una marca en /partner/discover y lo que cruza
 // el matching por IA. Un solo guardado para todo el bloque (barra fija).
 function fichaFromCreator() {
   return {
@@ -168,7 +168,7 @@ onBeforeUnmount(() => { if (savedTimer) clearTimeout(savedTimer) })
 const fichaTexts = {
   bioPlaceholder: 'Quién eres y qué tipo de contenido haces…',
   categoriesLabel: 'Categorías',
-  categoriesHint: 'Los partners te encuentran por ellas en Descubrir.',
+  categoriesHint: 'Las marcas te encuentran por ellas en Descubrir.',
   rangeLabel: 'Tarifa orientativa (€)',
   minLabel: 'Desde',
   maxLabel: 'Hasta',
@@ -315,7 +315,7 @@ async function saveWeeklyTarget() {
         <Transition name="profile-tab">
           <div v-show="activeTab === 'ficha'" id="profile-panel-ficha" role="tabpanel" aria-labelledby="profile-tab-ficha" class="ficha-layout">
             <div class="min-w-0">
-              <p class="ficha-intro">Esto es lo que ve un partner en «Descubrir»: cuanto más completa, mejor encajan los resultados.</p>
+              <p class="ficha-intro">Esto es lo que ve una marca en «Descubrir»: cuanto más completa, mejor encajan los resultados.</p>
               <BaseButton variant="secondary" size="sm" icon="ph:eye-fill" block class="ficha-preview-btn" @click="previewSheetOpen = true">Ver vista previa</BaseButton>
               <BaseCard radius="lg" padding="lg">
                 <ProfileFichaForm :ficha="ficha" :errors="fichaErrors" :texts="fichaTexts">
@@ -384,7 +384,7 @@ async function saveWeeklyTarget() {
                 <div class="setting-row">
                   <div class="setting-row__text">
                     <p class="setting-row__label">Cuenta de pagos</p>
-                    <p class="setting-row__meta">{{ connectOnboarded ? 'Verificada: ya puedes cobrar colaboraciones' : 'Necesaria para cobrar cuando un partner te contrata' }}</p>
+                    <p class="setting-row__meta">{{ connectOnboarded ? 'Verificada: ya puedes cobrar colaboraciones' : 'Necesaria para cobrar cuando una marca te contrata' }}</p>
                   </div>
                   <span v-if="connectOnboarded" class="state-ok"><Icon name="ph:check-circle-fill" class="size-4" /> Verificada</span>
                   <BaseButton v-else variant="primary" size="sm" :loading="redirecting" @click="connectPayouts">Conectar</BaseButton>

@@ -23,7 +23,7 @@ export default defineConfig({
   // Un reintento: el servidor de desarrollo compila bajo demanda y, en una pasada larga, alguna prueba puede ir lenta.
   retries: process.env.CI ? 2 : 1,
   timeout: 45_000,
-  expect: { timeout: 10_000 },
+  expect: { timeout: 10_000, toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: 0.01 } },
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: { baseURL, channel: 'chrome', trace: 'retain-on-failure', screenshot: 'only-on-failure', locale: 'es-ES' },
   webServer: {
@@ -34,6 +34,12 @@ export default defineConfig({
   },
   projects: [
     { name: 'public', testMatch: /public\.spec\.ts/, use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    // Regresión visual de páginas públicas (capturas de referencia en tests/e2e/visual.spec.ts-snapshots/, solo Linux).
+    // Se lanza aparte: `npm run test:visual`; tras un cambio de diseño intencionado, `npm run test:visual:update`.
+    {
+      name: 'visual', testMatch: /visual\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], channel: 'chrome', reducedMotion: 'reduce' }
+    },
     { name: 'setup', testMatch: /auth\.setup\.ts/, use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
     {
       name: 'creator', testMatch: /creator\.spec\.ts/, dependencies: ['setup'],

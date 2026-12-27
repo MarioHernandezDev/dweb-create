@@ -1,9 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { recordAccountSnapshot } from '../../server/utils/account-snapshot'
-import { removeExternalLink, saveExternalLink } from '../../server/utils/post-link-store'
-import { buildMetricsRow, mapYoutubeMetrics, recordPostMetrics } from '../../server/utils/post-metrics'
-import { creatorSession, hasSupabaseEnv, partnerSession, unrelatedCreatorSession } from './supabase-setup'
+import { recordAccountSnapshot } from '../../../server/_disabled/social-metrics/utils/account-snapshot'
+import { removeExternalLink, saveExternalLink } from '../../../server/_disabled/social-metrics/utils/post-link-store'
+import { buildMetricsRow, mapYoutubeMetrics, recordPostMetrics } from '../../../server/_disabled/social-metrics/utils/post-metrics'
+import { creatorSession, hasSupabaseEnv, partnerSession, unrelatedCreatorSession } from '../../integration/supabase-setup'
 
 /**
  * M2 (A-R7) y M3 (A-R8a/b):

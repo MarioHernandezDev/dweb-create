@@ -13,7 +13,7 @@ if (typeof target === 'string') {
 </script>
 
 <template>
-  <AppShell role="creator" title="Colaboraciones" subtitle="Sigue cada colaboración desde que se acepta hasta que cobras" full-width>
+  <AppShell role="creator" title="Colaboraciones" subtitle="Sigue cada colaboración desde que se acepta hasta que se publica" full-width>
     <CollabHub role="creator" />
   </AppShell>
 </template>

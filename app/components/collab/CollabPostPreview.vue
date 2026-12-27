@@ -5,8 +5,10 @@
  * llegan por el slot por defecto, porque cambian según el rol.
  */
 defineProps<{
-  post: { id: string; title: string; status: import('~/types').PostStatus; caption?: string | null; mediaUrl?: string | null }
+  post: { id: string; title: string; status: import('~/types').PostStatus; caption?: string | null; mediaUrl?: string | null; draftUrl?: string | null; resultUrl?: string | null }
   checklist: { id: string; text: string; done: boolean }[]
+  /** Quien mira es la marca (enseña el aviso de entrega sin nada que ver). */
+  reviewer?: boolean
 }>()
 </script>
 
@@ -22,6 +24,7 @@ defineProps<{
         <PhaseChip :status="post.status" compact />
       </div>
     </div>
+    <PostDeliveryLinks :post="post" :reviewer="reviewer" />
     <p v-if="post.caption" class="post-preview__caption">{{ post.caption }}</p>
     <ul v-if="checklist.length" class="checklist">
       <li v-for="item in checklist" :key="item.id" class="checklist__item" :class="item.done && 'is-done'">

@@ -65,7 +65,7 @@ const dateLine = computed(() => {
           <select
             :value="post.status" aria-label="Cambiar de fase"
             @click.stop
-            @change="$emit('move', ($event.target as HTMLSelectElement).value as PostStatus)"
+            @change="$emit('move', takeSelected($event, post.status))"
           >
             <option v-for="p in phases" :key="p" :value="p">{{ statusMeta[p].label }}</option>
           </select>

@@ -166,19 +166,6 @@ const doneCount = computed(() => checklistItems.value.filter((i) => i.done).leng
             />
           </PanelCard>
 
-          <PanelCard v-if="revisionNotes.length" title="Historial de revisión" description="Lo que ha dicho la marca sobre esta pieza.">
-            <PostRevisionHistory :notes="revisionNotes" />
-          </PanelCard>
-        </div>
-
-        <aside class="pdetail__col">
-          <PanelCard title="Imagen" description="Se ve en el tablero y es lo que revisa la marca.">
-            <CoverUploader
-              :post-id="post.id" :media-url="post.mediaUrl" :cover="post.cover" :icon="contentTypeMeta[post.contentType].icon"
-              @update:media-url="(url) => { if (post) post.mediaUrl = url }"
-            />
-          </PanelCard>
-
           <PanelCard title="Entrega" description="Enlaces para que la marca vea el borrador y, al final, el resultado.">
             <BaseField class="mb-4" data-delivery-links label="Enlace al borrador (opcional)" hint="Un vídeo o archivo pesado en Drive, WeTransfer o un enlace privado. La marca lo verá al revisar." :error="draftUrlError" v-slot="f">
               <BaseInput v-bind="f" v-model="draftUrl" type="url" inputmode="url" placeholder="Pega aquí el enlace" autocomplete="off" />
@@ -192,6 +179,19 @@ const doneCount = computed(() => checklistItems.value.filter((i) => i.done).leng
               <template v-if="post.draftUrl && post.resultUrl"> · </template>
               <a v-if="post.resultUrl" :href="post.resultUrl" target="_blank" rel="noopener noreferrer nofollow" class="underline font-semibold text-[var(--text-strong)]">publicación ({{ linkHost(post.resultUrl) }})</a>
             </p>
+          </PanelCard>
+
+          <PanelCard v-if="revisionNotes.length" title="Historial de revisión" description="Lo que ha dicho la marca sobre esta pieza.">
+            <PostRevisionHistory :notes="revisionNotes" />
+          </PanelCard>
+        </div>
+
+        <aside class="pdetail__col">
+          <PanelCard title="Imagen" description="Se ve en el tablero y es lo que revisa la marca.">
+            <CoverUploader
+              :post-id="post.id" :media-url="post.mediaUrl" :cover="post.cover" :icon="contentTypeMeta[post.contentType].icon"
+              @update:media-url="(url) => { if (post) post.mediaUrl = url }"
+            />
           </PanelCard>
 
           <PanelCard title="Planificación">
@@ -211,11 +211,11 @@ const doneCount = computed(() => checklistItems.value.filter((i) => i.done).leng
             </dl>
           </PanelCard>
 
-          <PanelCard title="Checklist" :description="checklistItems.length ? `${doneCount} de ${checklistItems.length} hechas` : undefined">
+          <PanelCard foldable :start-open="!!checklistItems.length" title="Checklist" :description="checklistItems.length ? `${doneCount} de ${checklistItems.length} hechas` : undefined">
             <PostChecklistPanel v-model:new-text="newItemText" :items="checklistItems" :pct="checklistPct" @toggle="toggleItem" @remove="deleteItem" @add="addItem" />
           </PanelCard>
 
-          <PanelCard title="Etiquetas">
+          <PanelCard foldable :start-open="!!attachedLabels.length" title="Etiquetas">
             <PostLabelsPanel
               v-model:open="labelsPickerOpen" v-model:new-name="newLabelName" v-model:new-color="newLabelColor"
               :labels="labels" :attached="attachedLabels" :is-attached="isLabelAttached" @toggle="toggleLabel" @create="createAndAttachLabel"
@@ -241,7 +241,7 @@ const doneCount = computed(() => checklistItems.value.filter((i) => i.done).leng
             </PanelCard>
           </template>
 
-          <PanelCard title="Reutilizar" description="Empieza otra pieza sin escribirlo todo de nuevo.">
+          <PanelCard foldable title="Reutilizar" description="Empieza otra pieza sin escribirlo todo de nuevo.">
             <div class="grid gap-2" data-reuse>
               <BaseButton variant="secondary" icon="ph:copy-bold" :loading="duplicating" :disabled="duplicating" data-duplicate-post @click="duplicate">Duplicar publicación</BaseButton>
               <BaseButton v-if="!naming" variant="ghost" icon="ph:floppy-disk-bold" data-save-as-template @click="startTemplate">Guardar como plantilla</BaseButton>

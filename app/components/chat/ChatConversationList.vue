@@ -52,7 +52,7 @@ onUnmounted(() => {
   document.removeEventListener('visibilitychange', onVisibility)
 })
 
-const roleLabel = (r: string) => (r === 'partner' ? 'Empresa' : 'Creador')
+const roleLabel = (r: string) => (r === 'partner' ? 'Marca' : 'Creador')
 </script>
 
 <template>

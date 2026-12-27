@@ -6,7 +6,7 @@ import { errorMessage } from '~/utils/error-message'
  * Barra de plantillas de una propuesta: aplicar una guardada (rellena el formulario, que se puede retocar) y
  * guardar lo que hay escrito como plantilla. El formulario que la usa decide qué datos entran (`current`).
  */
-const props = withDefaults(defineProps<{ kind: TemplateKind; current: Record<string, unknown>; applyHint?: string }>(), { applyHint: 'revisa los datos antes de enviar' })
+const props = withDefaults(defineProps<{ kind: TemplateKind; current: Record<string, unknown>; applyHint?: string; /** `apply` arriba del formulario (solo si hay plantillas) y `save` al final, cuando ya hay algo que guardar. */ part?: 'apply' | 'save' }>(), { applyHint: 'revisa los datos antes de enviar', part: 'apply' })
 const emit = defineEmits<{ apply: [data: unknown] }>()
 
 const { templates, load, save, remove } = useProposalTemplates(props.kind)
@@ -63,9 +63,9 @@ async function removeSelected() {
 </script>
 
 <template>
-  <div class="ptpl" data-proposal-templates>
+  <div v-if="part === 'save' || templates.length" class="ptpl" data-proposal-templates>
     <div v-if="!naming" class="ptpl__row">
-      <template v-if="templates.length">
+      <template v-if="part === 'apply'">
         <label class="sr-only" :for="`ptpl-${kind}`">Plantilla</label>
         <select :id="`ptpl-${kind}`" v-model="selectedId" class="input ptpl__select" @change="apply">
           <option value="">Usar una plantilla…</option>
@@ -73,7 +73,7 @@ async function removeSelected() {
         </select>
         <IconButton v-if="selected" icon="ph:trash-bold" :label="`Borrar la plantilla ${selected.name}`" size="sm" :disabled="busy" @click="removeSelected" />
       </template>
-      <BaseButton variant="ghost" size="sm" icon="ph:floppy-disk-bold" data-template-save @click="startNaming">Guardar como plantilla</BaseButton>
+      <BaseButton v-else variant="ghost" size="sm" icon="ph:floppy-disk-bold" data-template-save @click="startNaming">Guardar como plantilla</BaseButton>
     </div>
     <form v-else class="ptpl__row" @submit.prevent="saveCurrent">
       <label class="sr-only" :for="`ptpl-name-${kind}`">Nombre de la plantilla</label>

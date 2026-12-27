@@ -178,7 +178,12 @@ test.describe('Creador · paquetes', () => {
     await page.goto('/creator/packages')
     await page.waitForLoadState('networkidle')
     await page.locator('[data-add-package]').first().click()
-    await expect(page.locator('[data-save-package]')).toBeDisabled()
+    // El botón no se apaga: al pulsarlo se señala cada campo que falta y el foco va al primero.
+    await page.locator('[data-save-package]').click()
+    await expect(page.getByText('Ponle un título.')).toBeVisible()
+    await expect(page.getByText('Indica cuánto cobras por el paquete.')).toBeVisible()
+    await expect(page.locator('#pkg-title')).toBeFocused()
+    await expect(page.locator('[data-save-package]')).toBeVisible()
   })
 })
 

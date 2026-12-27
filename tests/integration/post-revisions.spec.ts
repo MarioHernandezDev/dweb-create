@@ -33,6 +33,7 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('post_revision_notes (Supaba
         creator_id: creatorRowId,
         collaboration_id: collaborationId,
         title,
+        caption: 'Texto de prueba',
         content_type: 'image',
         platform: 'instagram',
         status: 'ready_for_review',

@@ -1,4 +1,6 @@
 import type { CollaborationStatus, Platform, Post } from '~/types'
+import { currentAmount } from '~/utils/delivery-review'
+import type { LastProposal } from '~/composables/useCollaborationOffers'
 import { collabPhase, collabTitle, paymentState, type CollabPhase } from '~/utils/collab-phase'
 
 /**
@@ -15,7 +17,10 @@ export interface HubItem {
   title: string
   /** Nombre de campaña elegido por quien envió la solicitud (si lo puso). */
   campaignName: string | null
+  /** Importe vigente: la última propuesta mientras se negocia; el acordado una vez aceptada. */
   budgetCents: number | null
+  /** Cifra anterior de la negociación, si la hubo. */
+  previousCents: number | null
   paidAt: string | null
   createdAt: string
   expiresAt: string | null
@@ -35,11 +40,16 @@ export function useCollabHub(role: 'creator' | 'partner') {
   const creatorSide = useCollabRequests()
   const partnerPosts = usePartnerPosts()
   const myPosts = useMyPosts()
+  const { loadLastProposers } = useCollaborationOffers()
+  const lastProposals = useState<Record<string, LastProposal>>('collab-hub-last-proposals', () => ({}))
 
   async function load() {
     await Promise.all(role === 'partner'
       ? [partnerSide.ensureLoaded(), partnerPosts.ensureLoaded()]
       : [creatorSide.ensureLoaded(), myPosts.ensureLoaded()])
+    // `budget_cents` guarda la propuesta INICIAL hasta que se acepta: el importe vigente sale de la última contraoferta.
+    const list = role === 'partner' ? partnerSide.collaborations.value : creatorSide.requests.value
+    lastProposals.value = await loadLastProposers(list.filter((c) => c.status === 'requested' || c.status === 'declined').map((c) => c.id))
   }
 
   const items = computed<HubItem[]>(() => {
@@ -55,6 +65,7 @@ export function useCollabHub(role: 'creator' | 'partner') {
       const mine = (byCollab.get(c.id) ?? []).sort((a, b) => a.dueDate.localeCompare(b.dueDate))
       const open = mine.filter((p) => p.status !== 'published')
       const due = (open[0] ?? mine[mine.length - 1])?.dueDate ?? null
+      const amount = currentAmount(c, lastProposals.value[c.id])
       return {
         id: c.id,
         counterpart: c.counterpart,
@@ -63,7 +74,8 @@ export function useCollabHub(role: 'creator' | 'partner') {
         brief: c.brief,
         title: collabTitle(c),
         campaignName: c.campaignName?.trim() || null,
-        budgetCents: c.budgetCents,
+        budgetCents: amount.cents,
+        previousCents: amount.previousCents,
         paidAt: c.paidAt,
         createdAt: c.createdAt,
         expiresAt: c.expiresAt,

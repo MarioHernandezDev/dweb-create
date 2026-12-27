@@ -59,6 +59,14 @@ async function createDemoUser({ email, role, fullName }) {
   return data.user
 }
 
+// Sesión normal de una cuenta demo, para lo que solo puede hacer esa persona (aprobar es de la marca).
+async function signInAs(email) {
+  const client = createClient(SUPABASE_URL, process.env.SUPABASE_ANON_KEY ?? SERVICE_ROLE_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
+  const { error } = await client.auth.signInWithPassword({ email, password: DEMO_PASSWORD })
+  if (error) throw error
+  return client
+}
+
 async function main() {
   const creatorUser = await createDemoUser({
     email: 'creator@feedma.test',
@@ -228,8 +236,23 @@ async function main() {
       continue
     }
 
-    const { error: postError } = await admin.from('posts').insert({ creator_id: creator.id, ...post })
+    // Lo de una colaboración no puede nacer programado ni publicado: pasa por la aprobación de la marca, como en la app.
+    const needsApproval = !!post.collaboration_id && ['scheduled', 'published'].includes(post.status)
+    const { data: created, error: postError } = await admin
+      .from('posts')
+      .insert({ creator_id: creator.id, ...post, status: needsApproval ? 'ready_for_review' : post.status })
+      .select('id, content_version')
+      .single()
     if (postError) throw postError
+    if (needsApproval) {
+      const brand = await signInAs('partner@feedma.test')
+      const { error: approveError } = await brand.rpc('approve_post', { target_post_id: created.id, p_comment: null, p_content_version: created.content_version })
+      if (approveError) throw approveError
+      if (post.status === 'published') {
+        const { error: publishError } = await admin.from('posts').update({ status: 'published' }).eq('id', created.id)
+        if (publishError) throw publishError
+      }
+    }
     console.log(`✓ Post creado: ${post.title} (${post.status})`)
   }
 

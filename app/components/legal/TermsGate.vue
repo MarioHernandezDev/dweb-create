@@ -9,6 +9,8 @@ import { TERMS_VERSION } from '~/utils/legal'
 const client = useSupabaseClient()
 const { termsPending, ensureLoaded, acceptTerms } = useAccountState()
 const { logout } = useLogout()
+// La animación de entrada va primero; después los términos, el recorrido y el aviso, de uno en uno.
+const { pending: welcomePending, phase: welcomePhase } = useLoginWelcome()
 
 const show = ref(false)
 const saving = ref(false)
@@ -35,7 +37,7 @@ async function accept() {
 
 <template>
   <Teleport to="body">
-    <div v-if="show" class="fixed inset-0 z-[95] flex items-center justify-center p-5 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" data-terms-gate>
+    <div v-if="show && !welcomePending && welcomePhase !== 'intro'" class="fixed inset-0 z-[95] flex items-center justify-center p-5 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" data-terms-gate>
       <div class="w-full max-w-md rounded-[var(--radius-lg)] bg-[var(--color-ink-raised)] border border-[var(--color-hairline)] shadow-[var(--shadow-float)] p-6">
         <h2 id="terms-gate-title" class="font-display text-title leading-tight text-[var(--color-text)] mb-2">Términos y privacidad</h2>
         <p class="text-base text-[var(--color-text-muted)] leading-relaxed mb-4">

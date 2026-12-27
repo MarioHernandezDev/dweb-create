@@ -14,3 +14,8 @@ export interface FichaCompleteness {
 export function isFichaIncomplete(f: FichaCompleteness): boolean {
   return !f.bio || f.categories.length === 0 || (!f.minCents && !f.maxCents)
 }
+
+/** Mismo orden, con las fichas a medias al final. */
+export function completeFirst<T extends FichaCompleteness>(list: T[]): T[] {
+  return [...list.filter((f) => !isFichaIncomplete(f)), ...list.filter(isFichaIncomplete)]
+}

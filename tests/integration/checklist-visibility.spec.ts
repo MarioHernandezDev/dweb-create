@@ -43,6 +43,7 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('checklist_items: visibilida
       .select('id')
       .eq('creator_id', creatorRowId)
       .eq('partner_id', partnerRowId)
+      .in('status', ['accepted', 'in_progress'])
       .limit(1)
       .maybeSingle()
     collaborationId = (collab as { id: string } | null)?.id ?? null
@@ -55,7 +56,8 @@ describe.skipIf(!hasSupabaseEnv || !hasServiceRole)('checklist_items: visibilida
         title: '[TEST checklist-visibility] post',
         content_type: 'image',
         platform: 'instagram',
-        status: 'in_production',
+        // La marca ve la publicación (y su checklist) desde que se le envía a revisión: 20261124100000_partner_posts_visibility.sql.
+        status: 'ready_for_review',
         due_date: new Date(Date.now() + 86_400_000).toISOString()
       })
       .select('id')

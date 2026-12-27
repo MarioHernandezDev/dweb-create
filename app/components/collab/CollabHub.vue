@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { collaborationStatusMeta } from '~/utils/status'
 import { formatMoney } from '~/utils/money'
-import { COLLAB_PHASES, readyPostCount } from '~/utils/collab-phase'
+import { collabColumn, collabColumns, readyPostCount } from '~/utils/collab-phase'
 import { toCsv, downloadCsv } from '~/utils/csv'
 import { buildIcs } from '~/utils/ics'
 import { downloadIcs } from '~/utils/ics-download'
@@ -27,7 +27,7 @@ await load()
 const work = useMyWork()
 onMounted(() => work.refreshIfStale(15_000))
 const fallbackHint = (c: HubItem) =>
-  c.status !== 'requested' ? null : c.initiatedBy === props.role ? { text: `Esperando al ${isPartner ? 'creador' : 'partner'}`, tone: 'waiting' as const } : { text: 'Te toca responder', tone: 'action' as const }
+  c.status !== 'requested' ? null : c.initiatedBy === props.role ? { text: `Esperando ${isPartner ? 'al creador' : 'a la marca'}`, tone: 'waiting' as const } : { text: 'Te toca responder', tone: 'action' as const }
 const hintOf = (c: HubItem) => work.hintFor(c.id) ?? fallbackHint(c)
 
 const who = isPartner ? { one: 'creador', all: 'Todos los creadores', cobro: 'Por pagar', cobrado: 'Pagado', cobroCol: 'Pago' } : { one: 'marca', all: 'Todas las marcas', cobro: 'Por cobrar', cobrado: 'Cobrado', cobroCol: 'Cobro' }
@@ -53,11 +53,13 @@ function setView(v: string) {
   view.value = v as View
   router.replace({ query: { ...route.query, vista: v, tab: undefined } })
 }
+// Las ofertas del chat también son propuestas sin responder: cuentan y se ven aquí.
+const requestCount = computed(() => pending.value.length + work.chatOffers.value.length)
 const viewOptions = computed(() => [
   { value: 'tablero', label: 'Tablero' },
   { value: 'lista', label: 'Lista' },
   { value: 'calendario', label: 'Calendario' },
-  { value: 'solicitudes', label: pending.value.length ? `Solicitudes (${pending.value.length})` : 'Solicitudes' }
+  { value: 'solicitudes', label: requestCount.value ? `Solicitudes (${requestCount.value})` : 'Solicitudes' }
 ])
 
 // ---- Filtros ----
@@ -78,6 +80,10 @@ function applyFilters(list: HubItem[]) {
 const activeShown = computed(() => applyFilters(active.value))
 const pendingShown = computed(() => applyFilters(pending.value))
 const historyShown = computed(() => applyFilters(history.value))
+const offersShown = computed(() => {
+  const q = norm(search.value.trim())
+  return work.chatOffers.value.filter((o) => (!counterpartFilter.value || o.counterpart === counterpartFilter.value) && (!q || norm(`${o.title} ${o.counterpart}`).includes(q)))
+})
 const filtering = computed(() => !!counterpartFilter.value || !!search.value.trim())
 
 // ---- Cabecera: resumen de las activas ----
@@ -135,7 +141,7 @@ function exportIcs() {
 function exportCsv() {
   const list = view.value === 'solicitudes' ? [...pendingShown.value, ...historyShown.value] : activeShown.value
   const rows = list.map((c) => [
-    c.counterpart, c.title, collaborationStatusMeta[c.status].label, COLLAB_PHASES.find((p) => p.value === c.phase)?.label ?? '',
+    c.counterpart, c.title, collaborationStatusMeta[c.status].label, collabColumns(true, true).find((p) => p.value === collabColumn(c))?.label ?? '',
     c.budgetCents != null ? c.budgetCents / 100 : '', c.payment === 'paid' ? 'Pagado' : c.payment === 'pending' ? 'Por pagar' : '',
     c.createdAt.slice(0, 10), c.expiresAt?.slice(0, 10) ?? '', c.dueDate ?? '', c.scopeNotes ?? '', c.usageRights ?? ''
   ])
@@ -237,9 +243,9 @@ function exportCsv() {
     <!-- SOLICITUDES -->
     <template v-else>
       <EmptyState
-        v-if="!pendingShown.length && !historyShown.length" icon="ph:handshake" :mascot="filtering ? undefined : 'sleepy'"
+        v-if="!pendingShown.length && !historyShown.length && !offersShown.length" icon="ph:handshake" :mascot="filtering ? undefined : 'sleepy'"
         :title="filtering ? 'Ninguna solicitud con estos filtros' : 'Sin solicitudes'"
-        :description="isPartner ? 'Contacta a un creador desde «Descubrir», o espera a que te encuentren ellos.' : 'Cuando contactes a una marca (o te contacten) desde «Descubrir», aparecerá aquí.'"
+        :description="isPartner ? 'Propón una colaboración desde «Descubrir», o espera a que te encuentren ellos.' : 'Las propuestas que envíes o recibas aparecerán aquí.'"
       >
         <BaseButton v-if="!filtering" :to="`/${role}/discover`" variant="primary" size="sm" icon="ph:compass-bold">{{ isPartner ? 'Descubrir creadores' : 'Descubrir marcas' }}</BaseButton>
       </EmptyState>
@@ -248,8 +254,18 @@ function exportCsv() {
         <div class="collab-grid">
           <CollabCard
             v-for="c in pendingShown" :key="c.id"
-            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :created-at="c.createdAt" :expires-at="c.expiresAt"
+            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :previous-cents="c.previousCents" :created-at="c.createdAt" :expires-at="c.expiresAt"
             :hint="hintOf(c)?.text" :hint-tone="hintOf(c)?.tone" @open="navigateTo(`/${role}/collaborations/${c.id}`)"
+          />
+        </div>
+      </section>
+      <section v-if="offersShown.length" class="hub__section" aria-labelledby="hub-offers" data-hub-offers>
+        <h2 id="hub-offers" class="hub__h">Ofertas por chat <span class="hub__count">{{ offersShown.length }}</span></h2>
+        <div class="collab-grid">
+          <CollabCard
+            v-for="o in offersShown" :key="o.id" :name="o.counterpart" status="requested" :campaign="o.title" brief="Oferta sobre un paquete. Se responde en el chat."
+            :budget-cents="o.cents" :created-at="o.createdAt" :hint="o.incoming ? 'Responde en el chat' : `Esperando a ${o.counterpart}`" :hint-tone="o.incoming ? 'action' : 'waiting'"
+            @open="navigateTo(o.to)"
           />
         </div>
       </section>
@@ -258,7 +274,7 @@ function exportCsv() {
         <div class="collab-grid">
           <CollabCard
             v-for="c in historyShown" :key="c.id"
-            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :created-at="c.createdAt"
+            :name="c.counterpart" :status="c.status" :campaign="c.campaignName" :brief="c.brief" :budget-cents="c.budgetCents" :previous-cents="c.previousCents" :created-at="c.createdAt"
             @open="navigateTo(`/${role}/collaborations/${c.id}`)"
           />
         </div>

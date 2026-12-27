@@ -5,7 +5,7 @@ import type { CollaborationStatus, ContentType, Post, PostStatus } from '~/types
 export const phaseDescription: Record<PostStatus, string> = {
   idea: 'Solo una idea anotada — todavía no has empezado a producirla.',
   in_production: 'La estás grabando, editando o preparando.',
-  ready_for_review: 'Lista por tu parte. Si es de una colaboración, el partner la aprueba o pide cambios aquí.',
+  ready_for_review: 'Lista por tu parte. Si es de una colaboración, la marca la aprueba o pide cambios aquí.',
   scheduled: 'Ya aprobada (o sin colaboración de por medio) — lista para publicarse.',
   published: 'Ya ha salido de verdad en la red social.',
   overdue: 'Fuera de plazo.'
@@ -93,16 +93,16 @@ export function creatorNextStepHint(post: Pick<Post, 'status' | 'collaborationId
   switch (post.status) {
     case 'idea':
       return post.collaborationId
-        ? 'Empieza a producirla cuando quieras — todavía no la ve el partner.'
+        ? 'Empieza a producirla cuando quieras — todavía no la ve la marca.'
         : 'Es contenido propio: solo tú la ves. Empieza a producirla cuando quieras.'
     case 'in_production':
       if (hasPendingChangeRequest) return 'Hay cambios pedidos — resuélvelos antes de volver a mandarla a revisión.'
       return post.collaborationId
-        ? 'Cuando esté lista, muévela a "Para revisar" para que el partner la vea y la apruebe.'
+        ? 'Cuando esté lista, muévela a "Para revisar" para que la marca la vea y la apruebe.'
         : 'Cuando esté lista, muévela a "Programado".'
     case 'ready_for_review':
       return post.collaborationId
-        ? 'A la espera de que el partner la apruebe o pida cambios — no necesitas hacer nada más por ahora.'
+        ? 'A la espera de que la marca la apruebe o pida cambios — no necesitas hacer nada más por ahora.'
         : 'Puedes programarla cuando quieras.'
     case 'scheduled':
       return 'Lista — muévela a "Publicado" en cuanto salga de verdad.'
@@ -111,7 +111,7 @@ export function creatorNextStepHint(post: Pick<Post, 'status' | 'collaborationId
   }
 }
 
-/** Lo mismo que `creatorNextStepHint`, pero visto desde el partner — solo tiene sentido para una publicación ligada a su colaboración. */
+/** Lo mismo que `creatorNextStepHint`, pero visto desde la marca — solo tiene sentido para una publicación ligada a su colaboración. */
 export function partnerNextStepHint(status: PostStatus): string {
   switch (status) {
     case 'idea':

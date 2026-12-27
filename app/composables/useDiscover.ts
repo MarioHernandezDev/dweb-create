@@ -28,6 +28,7 @@ interface DiscoverResponse {
   results: DiscoveryResult[]
   aiSummary: string | null
   aiCategories: string[]
+  aiStatus: 'off' | 'ok' | 'no_match' | 'unavailable'
 }
 
 /**
@@ -45,6 +46,9 @@ interface DiscoverResponse {
  * `results` otra vez, ya puntuado y reordenado — FeaturedDeck.vue anima la
  * aparición de esos puestos en vez de esperar a tenerlos todos de golpe.
  */
+const AI_UNAVAILABLE = 'La IA no está disponible ahora mismo, así que la lista no está ordenada por lo que has escrito. Prueba con los filtros de «Explorar».'
+const AI_NO_MATCH = 'Ningún perfil encaja bien con lo que has escrito. Prueba a decir una categoría, una ciudad o un presupuesto.'
+
 export function useDiscover() {
   // Las dos páginas de "Descubrir" lanzan la primera búsqueda en el `await`
   // de nivel superior de la página, así que esto también corre en el
@@ -65,6 +69,8 @@ export function useDiscover() {
   const aiLoading = ref(false)
   const aiSummary = ref<string | null>(null)
   const aiCategories = ref<string[]>([])
+  /** Aviso cuando la IA no ha podido ordenar, o no ha encontrado a qué agarrarse. */
+  const aiNotice = ref('')
 
   // Caché en memoria de la pestaña (hallazgo #6: "cachear consultas
   // repetidas") — si se repite exactamente la misma búsqueda de IA (texto +
@@ -104,6 +110,7 @@ export function useDiscover() {
     error.value = ''
     aiSummary.value = null
     aiCategories.value = []
+    aiNotice.value = ''
 
     try {
       // Siempre se lanza primero el modo filtros, aunque se haya pedido IA:
@@ -129,6 +136,7 @@ export function useDiscover() {
       results.value = cached.results
       aiSummary.value = cached.aiSummary
       aiCategories.value = cached.aiCategories
+      if (cached.aiStatus === 'no_match') aiNotice.value = AI_NO_MATCH
       return
     }
 
@@ -140,10 +148,16 @@ export function useDiscover() {
       results.value = enriched.results
       aiSummary.value = enriched.aiSummary
       aiCategories.value = enriched.aiCategories
+      if (enriched.aiStatus === 'unavailable') {
+        aiNotice.value = AI_UNAVAILABLE
+        return
+      }
+      if (enriched.aiStatus === 'no_match') aiNotice.value = AI_NO_MATCH
       if (aiCache.size >= 20) aiCache.delete(aiCache.keys().next().value as string)
       aiCache.set(key, enriched)
     } catch (err) {
       const aborted = err instanceof Error && (err.name === 'AbortError' || /abort/i.test(err.message))
+      if (!aborted && requestId === latestRequestId) aiNotice.value = AI_UNAVAILABLE
       if (!aborted) console.error('[useDiscover] fallo al enriquecer con IA (se queda el orden por filtros):', err)
     } finally {
       if (requestId === latestRequestId) aiLoading.value = false
@@ -157,5 +171,5 @@ export function useDiscover() {
     aiAbort?.abort()
   }
 
-  return { results, loading, searched, error, aiLoading, aiSummary, aiCategories, search, cancelAi }
+  return { results, loading, searched, error, aiLoading, aiSummary, aiCategories, aiNotice, search, cancelAi }
 }

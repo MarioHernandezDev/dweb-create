@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     .select('id, verified_at')
     .maybeSingle<{ id: string; verified_at: string | null }>()
   if (error) throw createError({ statusCode: 500, statusMessage: error.message })
-  if (!data) throw createError({ statusCode: 404, statusMessage: 'La verificación solo se puede dar a cuentas de marca (partner).' })
+  if (!data) throw createError({ statusCode: 404, statusMessage: 'La verificación solo se puede dar a cuentas de marca.' })
 
   await logAdminAction(event, actor, { action: body.verified ? 'verificó la marca' : 'quitó la verificación a la marca', targetType: 'user', targetId: profileId, targetLabel: await accountLabel(event, profileId) })
   return { ok: true, verifiedAt: data.verified_at }

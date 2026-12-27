@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
     .select('id')
     .eq('profile_id', user.sub)
     .maybeSingle<{ id: string }>()
-  if (!partner) throw createError({ statusCode: 403, statusMessage: 'Solo un partner puede pagar una colaboración.' })
+  if (!partner) throw createError({ statusCode: 403, statusMessage: 'Solo una marca puede pagar una colaboración.' })
 
   const { data: collaboration } = await client
     .from('collaborations')
