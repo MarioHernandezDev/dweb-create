@@ -148,6 +148,9 @@ flowchart TB
 
 **Requisitos:** Node.js 22+ y un proyecto de [Supabase](https://supabase.com/) (ver [`docs/6-SUPABASE-SETUP.md`](docs/6-SUPABASE-SETUP.md)).
 
+> [!TIP]
+> ¿Te incorporas al equipo? Con `npm run db:local` y `npm run dev:local` tienes la app con datos de ejemplo sin tocar la base compartida: [`docs/20-PONERSE-AL-DIA.md`](docs/20-PONERSE-AL-DIA.md).
+
 ```bash
 git clone https://github.com/MarioHernandezDev/dweb-create.git
 cd dweb-create
@@ -160,6 +163,7 @@ npm run dev               # http://localhost:3000
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` / `npm run preview` | Compilación de producción y vista previa |
+| `npm run db:local` / `npm run dev:local` | Base de datos en tu equipo (Docker) y servidor conectado a ella |
 | `npm run typecheck` | Comprobación de tipos con `vue-tsc` |
 | `npm test` | Pruebas unitarias (Vitest) |
 | `npm run test:e2e` | Pruebas de extremo a extremo y de accesibilidad (Playwright + axe); ver [`docs/18-TESTS-E2E.md`](docs/18-TESTS-E2E.md) |
@@ -188,6 +192,7 @@ CIBERAN_LEGAL/       Documentación jurídica de trabajo (borradores NO publicab
 
 | Tema | Documento |
 |---|---|
+| **Ponerse al día** | [`docs/20-PONERSE-AL-DIA.md`](docs/20-PONERSE-AL-DIA.md) |
 | Arquitectura | [`docs/1-ARCHITECTURE.md`](docs/1-ARCHITECTURE.md) |
 | Esquema de la base de datos y RLS | [`docs/2-DATABASE-SCHEMA.md`](docs/2-DATABASE-SCHEMA.md) |
 | Pruebas E2E y accesibilidad | [`docs/18-TESTS-E2E.md`](docs/18-TESTS-E2E.md) |

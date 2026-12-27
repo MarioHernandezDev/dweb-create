@@ -18,6 +18,8 @@ npm run test:e2e:report   # abre el informe HTML (trazas y capturas de los fallo
 
 La app se reutiliza si ya corre en `localhost:3000`; si no, Playwright lanza `npm run dev`.
 
+**Sin tocar la base compartida:** `npm run db:local`, `npm run dev:local` y `npm run test:e2e:local` (ver [20-PONERSE-AL-DIA](20-PONERSE-AL-DIA.md)); trae ya sus cuentas.
+
 ## Cuentas de prueba
 
 Crea `.env.e2e` (ignorado por git; **nunca** lo subas) con cuentas de PRUEBA, una por rol:

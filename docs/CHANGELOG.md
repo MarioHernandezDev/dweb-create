@@ -4,6 +4,16 @@ Registro de qué se hizo, por qué, y qué queda pendiente de verificar — pens
 
 ---
 
+## 2026-12-27 (Alex-74) — [Alex] Rama `mejoras-ux`: interfaz más clara, propuestas unificadas y base local de un comando
+
+Resumen, cómo arrancar y pendientes: [`20-PONERSE-AL-DIA.md`](20-PONERSE-AL-DIA.md).
+- **Migraciones:** `20261228100000_acceptance_turn_and_amount.sql` aplicada en la compartida; `20261228110000_completion_needs_delivery.sql` **PREPARADA, NO aplicada en la compartida**.
+- **Nuevo para desarrollar:** `npm run db:local`, `dev:local`, `test:integration:local` y `test:e2e:local`; `lint:a11y` y `test:visual`. La semilla de cuentas demo vuelve a funcionar (se había quedado anterior a la regla de aprobación).
+- Dos pruebas de integración de métricas de redes pasan a `tests/_disabled`, junto al código que prueban.
+- **Sin verificar:** búsqueda con IA con el servicio real; soltar una tarjeta a medio arrastrar en el tablero.
+
+---
+
 ## 2026-11-05 (Alex-73) — [Alex] Perfil público rediseñado (`perfil-publico.png`) con sus datos en la edición del perfil
 
 Migración **`20261105140000_public_profile_data.sql` — PREPARADA, aplicada solo en el Supabase local, NO en la compartida** (aplicar ANTES de subir el código: la ficha pública lee columnas nuevas).
